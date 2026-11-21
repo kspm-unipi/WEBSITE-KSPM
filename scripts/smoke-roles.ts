@@ -92,7 +92,7 @@ async function main(): Promise<void> {
   const email = process.env.ADMIN_EMAIL ?? "";
   const password = process.env.ADMIN_PASSWORD ?? "";
   const stamp = Date.now();
-  const strongPassword = "RahasiaUji12345";
+  const strongPassword = process.env.SMOKE_TEST_PASSWORD ?? `Smoke-${stamp}-Aa1!`;
   const editorEmail = `smoke.editor.${stamp}@contoh.test`;
   const adminEmail = `smoke.admin.${stamp}@contoh.test`;
   const viewerEmail = `smoke.viewer2.${stamp}@contoh.test`;

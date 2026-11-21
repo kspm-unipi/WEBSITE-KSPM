@@ -79,7 +79,7 @@ async function main(): Promise<void> {
   const resetResponse = await fetch(`${base}/api/auth/reset-password`, {
     method: "POST",
     headers: { "content-type": "application/json", origin: base },
-    body: JSON.stringify({ token: "tidak-valid", password: "RahasiaBaru12345" }),
+    body: JSON.stringify({ token: "tidak-valid", password: process.env.SMOKE_TEST_PASSWORD ?? `Smoke-${Date.now()}-Aa1!` }),
   });
 
   const crossOriginForgot = await fetch(`${base}/api/auth/forgot-password`, {

@@ -4,7 +4,7 @@ loadLocalEnv();
 
 const base = (process.env.SMOKE_BASE_URL ?? "http://localhost:3102").replace(/\/$/, "");
 const origin = base;
-const TEST_PASSWORD = "Smoke!Pass2026";
+const TEST_PASSWORD = process.env.SMOKE_TEST_PASSWORD ?? `Smoke-${Date.now()}-Aa1!`;
 
 function pass(condition: boolean, label: string) {
   console.log(`${condition ? "OK " : "GAGAL"} ${label}`);
@@ -180,7 +180,7 @@ async function main(): Promise<void> {
           email: `smoke.weak.${stamp}@example.com`,
           role: "editor",
           isActive: true,
-          password: "pendek",
+          password: "x".repeat(6),
         }),
       },
     );
