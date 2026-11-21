@@ -1,7 +1,39 @@
 import type { NextAuthConfig } from "next-auth";
 import type { AdminRole } from "@/lib/validation/common";
 
+/**
+ * Nilai NEXTAUTH_URL yang tersalin dari .env.local (localhost) akan membuat
+ * NextAuth menulis ulang origin request sehingga redirect di production
+ * mengarah ke localhost. Abaikan URL lokal saat berjalan di production agar
+ * host diambil dari request (trustHost).
+ */
+function dropLocalhostAuthUrl() {
+  if (process.env.NODE_ENV !== "production") return;
+
+  for (const key of ["AUTH_URL", "NEXTAUTH_URL"] as const) {
+    const value = process.env[key]?.trim();
+    if (!value) continue;
+
+    try {
+      const { hostname } = new URL(value);
+      if (
+        hostname === "localhost" ||
+        hostname === "127.0.0.1" ||
+        hostname === "::1" ||
+        hostname === "[::1]"
+      ) {
+        delete process.env[key];
+      }
+    } catch {
+      delete process.env[key];
+    }
+  }
+}
+
+dropLocalhostAuthUrl();
+
 const secureCookies = process.env.NODE_ENV === "production";
+const authSecret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
 
 /**
  * Konfigurasi dasar yang aman untuk Edge (dipakai middleware).
@@ -9,6 +41,7 @@ const secureCookies = process.env.NODE_ENV === "production";
  */
 export const authConfig = {
   trustHost: true,
+  secret: authSecret,
   pages: {
     signIn: "/admin/login",
   },

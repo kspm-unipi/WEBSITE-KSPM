@@ -10,6 +10,22 @@ const publicAdminPaths = new Set([
   "/admin/reset-password",
 ]);
 
+/** Pakai host asli request (Netlify) agar redirect tidak memakai origin env. */
+function requestOrigin(request: {
+  headers: Headers;
+  nextUrl: URL;
+}): string {
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+
+  if (!host) return request.nextUrl.origin;
+
+  const proto =
+    request.headers.get("x-forwarded-proto") ??
+    request.nextUrl.protocol.replace(":", "");
+  return `${proto}://${host}`;
+}
+
 export default auth((request) => {
   const { nextUrl } = request;
   const pathname = nextUrl.pathname;
@@ -27,7 +43,7 @@ export default auth((request) => {
     const isPublic = publicAdminPaths.has(pathname);
 
     if (!isLoggedIn && !isPublic) {
-      const loginUrl = new URL("/admin/login", nextUrl);
+      const loginUrl = new URL("/admin/login", requestOrigin(request));
       loginUrl.searchParams.set(
         "callbackUrl",
         `${pathname}${nextUrl.search ?? ""}`,
@@ -36,7 +52,7 @@ export default auth((request) => {
     }
 
     if (isLoggedIn && pathname === "/admin/login") {
-      return NextResponse.redirect(new URL("/admin", nextUrl));
+      return NextResponse.redirect(new URL("/admin", requestOrigin(request)));
     }
   }
 
