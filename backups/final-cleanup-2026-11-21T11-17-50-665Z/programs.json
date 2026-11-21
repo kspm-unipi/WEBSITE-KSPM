@@ -1,0 +1,166 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa4"
+    },
+    "seedKey": "program:sekolah-pasar-modal",
+    "category": "Edukasi",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459839"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Kelas dasar pasar modal yang membahas saham, reksa dana, obligasi, hingga cara membaca laporan keuangan.",
+    "highlights": [
+      "Kelas dasar investasi dan pasar modal",
+      "Praktik membaca laporan keuangan emiten",
+      "Studi kasus dan diskusi kelompok"
+    ],
+    "image": "/images/programs/sekolah-pasar-modal.jpg",
+    "longDescription": "Sekolah Pasar Modal adalah program edukasi unggulan KSPM UNIPI. Dirancang untuk mahasiswa yang baru mengenal investasi, program ini membangun fondasi yang kuat sebelum anggota melangkah ke analisis yang lebih kompleks. Materi disampaikan oleh pengurus, alumni, dan praktisi dengan pendekatan diskusi yang interaktif.",
+    "order": {
+      "$numberInt": "1"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "schedule": "4 pertemuan setiap batch",
+    "slug": "sekolah-pasar-modal",
+    "status": "published",
+    "title": "Sekolah Pasar Modal",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478491"
+      }
+    },
+    "updatedBy": null,
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa5"
+    },
+    "seedKey": "program:stock-trading-competition",
+    "category": "Kompetisi",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459861"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Kompetisi simulasi trading antarperguruan tinggi untuk mengasah strategi dan pengelolaan risiko.",
+    "highlights": [
+      "Periode simulasi trading selama satu bulan",
+      "Analisis dan presentasi portofolio",
+      "Hadiah serta pendampingan dari praktisi"
+    ],
+    "image": "/images/programs/trading-competition.jpg",
+    "longDescription": "Stock Trading Competition menjadi wadah bagi mahasiswa untuk menerapkan ilmu yang telah dipelajari dalam simulasi pasar yang kompetitif. Peserta mengelola portofolio virtual, membuat laporan strategi, dan mempresentasikan keputusan investasinya di hadapan dewan juri.",
+    "order": {
+      "$numberInt": "2"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "schedule": "Tahunan, September - Oktober",
+    "slug": "stock-trading-competition",
+    "status": "published",
+    "title": "Stock Trading Competition",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478514"
+      }
+    },
+    "updatedBy": null,
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa6"
+    },
+    "seedKey": "program:seminar-investasi",
+    "category": "Seminar",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459883"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Diskusi bersama praktisi pasar modal tentang tren investasi, karier, dan peluang di industri keuangan.",
+    "highlights": [
+      "Narasumber praktisi dan analis pasar modal",
+      "Diskusi tren pasar yang aktual",
+      "Sesi tanya jawab dan networking"
+    ],
+    "image": "/images/events/seminar-nasional.jpg",
+    "longDescription": "Seminar dan talkshow KSPM UNIPI menghadirkan praktisi pasar modal, analis, investor, serta akademisi untuk membahas isu aktual seputar investasi. Forum ini terbuka bagi seluruh mahasiswa dan menjadi ruang tanya jawab yang membumi tentang kondisi pasar terkini.",
+    "order": {
+      "$numberInt": "3"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "schedule": "Dua kali dalam satu kepengurusan",
+    "slug": "seminar-investasi",
+    "status": "published",
+    "title": "Seminar & Talkshow Investasi",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478535"
+      }
+    },
+    "updatedBy": null,
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa7"
+    },
+    "seedKey": "program:kunjungan-bursa",
+    "category": "Kunjungan",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459909"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Kunjungan lapangan ke Bursa Efek Indonesia dan lembaga keuangan untuk melihat pasar secara langsung.",
+    "highlights": [
+      "Kunjungan ke Bursa Efek Indonesia",
+      "Dialog dengan pelaku industri keuangan",
+      "Dokumentasi dan laporan kunjungan"
+    ],
+    "image": "/images/programs/kunjungan-bursa.jpg",
+    "longDescription": "Kunjungan bursa memberikan pengalaman langsung kepada anggota untuk memahami bagaimana pasar modal beroperasi. Peserta berkesempatan berdialog dengan pelaku industri, melihat proses perdagangan, dan memahami ekosistem investasi di Indonesia.",
+    "order": {
+      "$numberInt": "4"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "schedule": "Satu kali dalam satu kepengurusan",
+    "slug": "kunjungan-bursa",
+    "status": "published",
+    "title": "Kunjungan Bursa & Industri Keuangan",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478556"
+      }
+    },
+    "updatedBy": null,
+    "visible": true
+  }
+]

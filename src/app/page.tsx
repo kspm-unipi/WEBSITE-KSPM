@@ -1,0 +1,216 @@
+import { Fragment } from "react";
+import { Hero } from "@/components/home/Hero";
+import { BannerSlot } from "@/components/banners/BannerSlot";
+import { Ticker } from "@/components/home/Ticker";
+import {
+  AboutBlock,
+  ArticlesBlock,
+  CtaBlock,
+  EventsBlock,
+  GalleryBlock,
+  LeadershipBlock,
+  ProgramsBlock,
+  TestimonialsBlock,
+} from "@/components/site/HomeBlocks";
+import {
+  getAboutContent,
+  getEvents,
+  getGalleryAlbums,
+  getHomeSections,
+  getLeaders,
+  getPrograms,
+  getPublishedArticles,
+  getPublishedPageSections,
+  getTestimonials,
+  getUpcomingEvents,
+  hasPageSections,
+} from "@/lib/cms";
+import { siteSettings } from "@/lib/cms/public";
+import { sectionIntroSchema } from "@/lib/validation/pages";
+import { ctaContentSchema } from "@/lib/validation/pages";
+import type { SectionIntro } from "@content/types";
+
+function introFor(content: unknown, fallback: SectionIntro): SectionIntro {
+  const parsed = sectionIntroSchema.safeParse(content);
+  return parsed.success && content && Object.keys(content as Record<string, unknown>).length > 0
+    ? parsed.data
+    : fallback;
+}
+
+const defaultOrder = [
+  "hero",
+  "ticker",
+  "about",
+  "programs",
+  "leadership",
+  "events",
+  "gallery",
+  "articles",
+  "testimonials",
+  "cta",
+] as const;
+
+export default async function HomePage() {
+  const [
+    settings,
+    home,
+    about,
+    programs,
+    leaders,
+    events,
+    upcomingEvents,
+    galleryAlbums,
+    publishedArticles,
+    testimonials,
+    builderSections,
+    homeHasSections,
+  ] = await Promise.all([
+    siteSettings(),
+    getHomeSections(),
+    getAboutContent(),
+    getPrograms(),
+    getLeaders(),
+    getEvents(),
+    getUpcomingEvents(),
+    getGalleryAlbums(),
+    getPublishedArticles(),
+    getTestimonials(),
+    getPublishedPageSections("home"),
+    hasPageSections("home"),
+  ]);
+
+  const upcoming = upcomingEvents.slice(0, 2);
+  const featuredPrograms = programs
+    .filter((program) => program.visible)
+    .sort((a, b) => a.order - b.order)
+    .slice(0, 3);
+  const featuredLeaders = [...leaders].sort((a, b) => a.order - b.order).slice(0, 4);
+  const latestArticles = publishedArticles.slice(0, 3);
+  const pastEventCount = events.filter((event) => event.status === "completed").length;
+
+  const entries =
+    builderSections.length > 0
+      ? builderSections
+      : homeHasSections
+        ? []
+        : defaultOrder.map((type) => ({
+            id: type,
+            type,
+            content: null as unknown,
+            design: undefined,
+          }));
+
+  const seen = new Set<string>();
+  const blocks = entries
+    .filter((section) => {
+      if (seen.has(section.type)) return false;
+      seen.add(section.type);
+      return true;
+    })
+    .map((section, index) => {
+      const type = section.type;
+      switch (type) {
+        case "hero":
+          return (
+            <Fragment key={`${type}-${index}`}>
+              <Hero content={section.content} design={section.design} />
+              <BannerSlot placement="hero" />
+            </Fragment>
+          );
+        case "ticker":
+          return (
+            <Fragment key={`${type}-${index}`}>
+              <Ticker design={section.design} />
+              <BannerSlot placement="homepage" />
+            </Fragment>
+          );
+        case "about":
+          return (
+            <AboutBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.about)}
+              about={about}
+              settings={settings}
+              design={section.design}
+            />
+          );
+        case "programs":
+          return (
+            <ProgramsBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.programs)}
+              programs={featuredPrograms}
+              labels={settings.labels}
+              design={section.design}
+            />
+          );
+        case "leadership":
+          return (
+            <LeadershipBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.leadership)}
+              leaders={featuredLeaders}
+              labels={settings.labels}
+              design={section.design}
+            />
+          );
+        case "events":
+          return (
+            <EventsBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.events)}
+              upcoming={upcoming}
+              pastEventCount={pastEventCount}
+              labels={settings.labels}
+              fallbackPhone={settings.whatsapp}
+              design={section.design}
+            />
+          );
+        case "gallery":
+          return (
+            <GalleryBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.gallery)}
+              albums={galleryAlbums}
+              labels={settings.labels}
+              design={section.design}
+            />
+          );
+        case "articles":
+          return (
+            <ArticlesBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.articles)}
+              articles={latestArticles}
+              labels={settings.labels}
+              design={section.design}
+            />
+          );
+        case "testimonials":
+          return (
+            <TestimonialsBlock
+              key={`${type}-${index}`}
+              intro={introFor(section.content, home.testimonials)}
+              items={testimonials}
+              design={section.design}
+            />
+          );
+        case "cta": {
+          const parsed = ctaContentSchema.safeParse(section.content);
+          return (
+            <CtaBlock
+              key={`${type}-${index}`}
+              cta={parsed.success ? parsed.data : settings.cta}
+              labels={settings.labels}
+              whatsapp={settings.whatsapp}
+              design={section.design}
+            />
+          );
+        }
+        default:
+          return null;
+      }
+    });
+
+  return <>{blocks}</>;
+}

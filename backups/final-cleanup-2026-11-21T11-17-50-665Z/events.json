@@ -1,0 +1,342 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa9f"
+    },
+    "seedKey": "event:seminar-nasional-pasar-modal-2026",
+    "agenda": [
+      {
+        "time": "08.30",
+        "title": "Registrasi dan pembukaan"
+      },
+      {
+        "time": "09.00",
+        "title": "Sambutan Ketua Umum KSPM UNIPI"
+      },
+      {
+        "time": "09.30",
+        "title": "Keynote: Peta Pasar Modal Indonesia 2026"
+      },
+      {
+        "time": "10.30",
+        "title": "Talkshow: Strategi Investor Muda"
+      },
+      {
+        "time": "11.45",
+        "title": "Sesi tanya jawab"
+      },
+      {
+        "time": "12.15",
+        "title": "Penutupan dan dokumentasi"
+      }
+    ],
+    "category": "Seminar",
+    "content": [
+      "Seminar Nasional Pasar Modal 2026 merupakan agenda tahunan KSPM UNIPI yang mempertemukan mahasiswa dengan praktisi pasar modal, analis, dan investor. Tahun ini kami mengangkat tema besar tentang cara membaca peluang dan risiko pasar di tengah dinamika ekonomi yang cepat berubah.",
+      "Peserta akan mendapatkan pemaparan mengenai kondisi makroekonomi Indonesia, sektor-sektor yang berpotensi tumbuh, serta pendekatan analisis yang dapat digunakan investor pemula. Sesi talkshow akan dilanjutkan dengan tanya jawab interaktif bersama para narasumber.",
+      "Kegiatan ini terbuka untuk seluruh mahasiswa UNIPI maupun mahasiswa dari kampus lain. Peserta yang mengikuti sesi penuh akan mendapatkan e-sertifikat dan materi presentasi dari narasumber."
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459715"
+      }
+    },
+    "createdBy": null,
+    "date": "2026-12-06",
+    "deletedAt": null,
+    "description": "Membaca peluang dan risiko pasar modal di tengah dinamika ekonomi 2026 bersama praktisi dan analis pasar.",
+    "featured": true,
+    "location": "Aula Utama Kampus UNIPI, Tangerang",
+    "order": {
+      "$numberInt": "1"
+    },
+    "poster": "/images/events/seminar-nasional.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1796515200000"
+      }
+    },
+    "quota": "300 peserta",
+    "registrationNote": "Pendaftaran dibuka hingga 3 Desember 2026 atau sampai kuota terpenuhi.",
+    "registrationStatus": "open",
+    "slug": "seminar-nasional-pasar-modal-2026",
+    "status": "published",
+    "statusLabel": "Pendaftaran Dibuka",
+    "time": "08.30 - 12.30 WIB",
+    "title": "Seminar Nasional Pasar Modal 2026",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478371"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa0"
+    },
+    "seedKey": "event:workshop-analisis-fundamental",
+    "agenda": [
+      {
+        "time": "12.30",
+        "title": "Registrasi peserta"
+      },
+      {
+        "time": "13.00",
+        "title": "Membaca laporan keuangan emiten"
+      },
+      {
+        "time": "14.15",
+        "title": "Praktik analisis rasio dan valuasi"
+      },
+      {
+        "time": "15.30",
+        "title": "Presentasi hasil analisis"
+      },
+      {
+        "time": "16.00",
+        "title": "Penutupan"
+      }
+    ],
+    "category": "Workshop",
+    "content": [
+      "Workshop Analisis Fundamental dirancang untuk anggota yang ingin naik ke tingkat berikutnya setelah memahami dasar-dasar pasar modal. Peserta akan mempelajari cara membaca laporan keuangan, menghitung rasio penting, dan menilai apakah harga sebuah saham masih masuk akal.",
+      "Sesi berlangsung di laboratorium komputer dengan pendekatan praktik menggunakan studi kasus emiten nyata. Setiap peserta akan didampingi pengurus dan mentor untuk menyusun analisis sederhana terhadap satu emiten pilihan.",
+      "Kuota workshop dibatasi agar proses pendampingan berjalan efektif. Prioritas diberikan kepada anggota aktif KSPM UNIPI, dengan sisa kuota dibuka untuk mahasiswa umum."
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459742"
+      }
+    },
+    "createdBy": null,
+    "date": "2026-12-13",
+    "deletedAt": null,
+    "description": "Belajar membaca laporan keuangan, menghitung rasio, dan menentukan nilai wajar saham secara langsung.",
+    "featured": false,
+    "location": "Lab Komputer Kampus UNIPI, Tangerang",
+    "order": {
+      "$numberInt": "2"
+    },
+    "poster": "/images/events/workshop-fundamental.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1797120000000"
+      }
+    },
+    "quota": "60 peserta",
+    "registrationNote": "Kuota terbatas. Pendaftaran ditutup 11 Desember 2026.",
+    "registrationStatus": "closing-soon",
+    "slug": "workshop-analisis-fundamental",
+    "status": "published",
+    "statusLabel": "Segera Ditutup",
+    "time": "13.00 - 16.00 WIB",
+    "title": "Workshop Analisis Fundamental",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478397"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa1"
+    },
+    "seedKey": "event:open-recruitment-kspm-unipi-2026",
+    "agenda": [
+      {
+        "time": "08.00",
+        "title": "Registrasi dan pembukaan booth"
+      },
+      {
+        "time": "09.00",
+        "title": "Sosialisasi organisasi dan divisi"
+      },
+      {
+        "time": "11.00",
+        "title": "Wawancara calon anggota"
+      },
+      {
+        "time": "14.00",
+        "title": "Pengumuman tahap awal"
+      },
+      {
+        "time": "15.00",
+        "title": "Penutupan"
+      }
+    ],
+    "category": "Rekrutmen",
+    "content": [
+      "Open Recruitment KSPM UNIPI 2026/2027 membuka kesempatan bagi mahasiswa UNIPI yang ingin tumbuh bersama komunitas pasar modal. Tidak diperlukan pengalaman investasi sebelumnya. Yang dibutuhkan adalah rasa ingin tahu, komitmen untuk belajar, dan semangat berkolaborasi.",
+      "Proses rekrutmen mencakup pendaftaran berkas, wawancara singkat, dan sesi penyambutan anggota baru. Seluruh rangkaian berlangsung ramah dan dirancang agar kamu mengenal budaya organisasi KSPM UNIPI sebelum memutuskan untuk bergabung.",
+      "Tersedia pilihan divisi sesuai minat, mulai dari Edukasi & Riset, Pengembangan Anggota, Media & Informasi, hingga Hubungan Eksternal. Hubungi pengurus melalui WhatsApp untuk mendapatkan panduan pendaftaran."
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459766"
+      }
+    },
+    "createdBy": null,
+    "date": "2027-01-10",
+    "deletedAt": null,
+    "description": "Bergabunglah dengan keluarga besar KSPM UNIPI dan mulai perjalanan belajarmu di dunia pasar modal.",
+    "featured": false,
+    "location": "Kampus UNIPI, Cikupa, Tangerang",
+    "order": {
+      "$numberInt": "3"
+    },
+    "poster": "/images/events/open-recruitment.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1799539200000"
+      }
+    },
+    "quota": "Terbuka untuk mahasiswa aktif UNIPI",
+    "registrationNote": "Pendaftaran dibuka hingga 20 Januari 2027.",
+    "registrationStatus": "open",
+    "slug": "open-recruitment-kspm-unipi-2026",
+    "status": "published",
+    "statusLabel": "Pendaftaran Dibuka",
+    "time": "08.00 - 15.00 WIB",
+    "title": "Open Recruitment Anggota 2026/2027",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478420"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa2"
+    },
+    "seedKey": "event:stock-trading-competition-2026",
+    "agenda": [
+      {
+        "time": "08.30",
+        "title": "Registrasi dan briefing peserta"
+      },
+      {
+        "time": "09.00",
+        "title": "Pembukaan kompetisi"
+      },
+      {
+        "time": "09.30",
+        "title": "Periode simulasi trading"
+      },
+      {
+        "time": "13.30",
+        "title": "Presentasi strategi finalis"
+      },
+      {
+        "time": "15.00",
+        "title": "Pengumuman pemenang"
+      }
+    ],
+    "category": "Kompetisi",
+    "content": [
+      "Stock Trading Competition 2026 telah selesai dilaksanakan. Sebanyak lebih dari 150 peserta dari berbagai perguruan tinggi berkompetisi dalam simulasi perdagangan saham selama satu bulan penuh.",
+      "Peserta tidak hanya dinilai dari return portofolio, tetapi juga dari kualitas laporan strategi dan kemampuan mempresentasikan keputusan investasi di hadapan dewan juri. Kegiatan ini menjadi bukti bahwa pengelolaan risiko sama pentingnya dengan mengejar keuntungan.",
+      "Dokumentasi dan daftar pemenang telah dipublikasikan melalui Instagram resmi KSPM UNIPI. Terima kasih kepada seluruh peserta, juri, dan mitra yang telah mendukung kegiatan ini."
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459789"
+      }
+    },
+    "createdBy": null,
+    "date": "2026-09-19",
+    "deletedAt": null,
+    "description": "Kompetisi simulasi trading antarperguruan tinggi yang menantang strategi, disiplin, dan pengelolaan risiko.",
+    "featured": false,
+    "location": "Kampus UNIPI dan platform simulasi online",
+    "order": {
+      "$numberInt": "4"
+    },
+    "poster": "/images/programs/trading-competition.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1789776000000"
+      }
+    },
+    "quota": "150+ peserta",
+    "registrationNote": "Kegiatan telah selesai dilaksanakan.",
+    "registrationStatus": "completed",
+    "slug": "stock-trading-competition-2026",
+    "status": "published",
+    "statusLabel": "Kegiatan Selesai",
+    "time": "09.00 - 15.00 WIB",
+    "title": "Stock Trading Competition 2026",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478446"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa3"
+    },
+    "seedKey": "event:sekolah-pasar-modal-batch-2",
+    "agenda": [
+      {
+        "time": "09.00",
+        "title": "Dasar pasar modal dan instrumen investasi"
+      },
+      {
+        "time": "10.30",
+        "title": "Membaca laporan keuangan"
+      },
+      {
+        "time": "13.00",
+        "title": "Simulasi portofolio kelompok"
+      },
+      {
+        "time": "14.30",
+        "title": "Presentasi dan penutupan"
+      }
+    ],
+    "category": "Edukasi",
+    "content": [
+      "Sekolah Pasar Modal Batch 2 telah selesai dilaksanakan pada awal 2026. Program ini menjadi fondasi bagi anggota baru untuk memahami cara kerja pasar modal, jenis instrumen investasi, dan prinsip pengelolaan risiko.",
+      "Rangkaian kelas mencakup materi saham, reksa dana, obligasi, analisis laporan keuangan, serta simulasi penyusunan portofolio sederhana. Peserta menyelesaikan studi kasus kelompok dan mempresentasikan hasilnya pada sesi terakhir.",
+      "Materi dan dokumentasi kegiatan dapat diakses melalui pengurus Divisi Edukasi & Riset. Nantikan batch berikutnya melalui halaman kegiatan ini."
+    ],
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459813"
+      }
+    },
+    "createdBy": null,
+    "date": "2026-03-08",
+    "deletedAt": null,
+    "description": "Program kelas intensif untuk membangun fondasi investasi bagi anggota baru KSPM UNIPI.",
+    "featured": false,
+    "location": "Ruang Kelas Kampus UNIPI, Tangerang",
+    "order": {
+      "$numberInt": "5"
+    },
+    "poster": "/images/programs/sekolah-pasar-modal.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1772928000000"
+      }
+    },
+    "quota": "80 peserta",
+    "registrationNote": "Kegiatan telah selesai dilaksanakan.",
+    "registrationStatus": "completed",
+    "slug": "sekolah-pasar-modal-batch-2",
+    "status": "published",
+    "statusLabel": "Kegiatan Selesai",
+    "time": "09.00 - 15.00 WIB",
+    "title": "Sekolah Pasar Modal Batch 2",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478468"
+      }
+    },
+    "updatedBy": null
+  }
+]

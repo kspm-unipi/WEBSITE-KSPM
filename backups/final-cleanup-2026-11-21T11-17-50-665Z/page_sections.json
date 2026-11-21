@@ -1,0 +1,2104 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa92"
+    },
+    "seedKey": "section:home:hero",
+    "content": {
+      "eyebrow": "Kelompok Studi Pasar Modal - UNIPI",
+      "title": "Wadah Edukasi Pasar Modal untuk Mahasiswa UNIPI.",
+      "highlight": "Pasar Modal",
+      "description": "KSPM UNIPI membuka ruang belajar investasi, analisis saham, dan literasi keuangan melalui kelas, riset, serta simulasi trading yang aplikatif.",
+      "background": "/images/banners/hero-bg.jpg",
+      "image": "/images/banners/hero-students.jpg",
+      "imagePublicId": "",
+      "imageAlt": "Mahasiswa KSPM UNIPI berdiskusi mengenai pasar modal di ruang kelas",
+      "primaryCta": {
+        "label": "Gabung Sekarang",
+        "href": "/bergabung"
+      },
+      "secondaryCta": {
+        "label": "Jelajahi Program",
+        "href": "/program-kerja"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459414"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "hero",
+    "order": {
+      "$numberInt": "0"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Hero",
+    "type": "hero",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258989422"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true,
+    "design": {
+      "preset": "default",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "auto",
+      "mediaAspect": "auto",
+      "mediaRadius": "inherit",
+      "mediaObjectX": {
+        "$numberInt": "50"
+      },
+      "mediaObjectY": {
+        "$numberInt": "50"
+      },
+      "mediaZoom": {
+        "$numberInt": "100"
+      },
+      "mediaObjectFit": "cover",
+      "imageOverlay": {
+        "$numberInt": "0"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "0"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {}
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa93"
+    },
+    "seedKey": "section:home:ticker",
+    "content": {
+      "label": "Fokus kami",
+      "items": [
+        "Literasi Keuangan",
+        "Analisis Fundamental",
+        "Simulasi Trading",
+        "Riset Pasar Modal",
+        "Investasi Saham",
+        "Diskusi Portofolio",
+        "Kompetisi Investasi",
+        "Jaringan Profesional"
+      ]
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459439"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "ticker",
+    "order": {
+      "$numberInt": "1"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Ticker",
+    "type": "ticker",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa94"
+    },
+    "seedKey": "section:home:about",
+    "content": {
+      "eyebrow": "Tentang KSPM UNIPI",
+      "title": "Lebih dari sekadar komunitas investasi.",
+      "highlight": "komunitas investasi",
+      "description": "Kami percaya bahwa literasi pasar modal adalah bekal penting bagi mahasiswa. Karena itu KSPM UNIPI merancang ruang belajar yang suportif, terstruktur, dan dekat dengan praktik nyata."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459461"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "about",
+    "order": {
+      "$numberInt": "2"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Tentang (Ringkasan)",
+    "type": "about",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258989674"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true,
+    "design": {
+      "preset": "default",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "auto",
+      "mediaAspect": "auto",
+      "mediaRadius": "inherit",
+      "mediaObjectX": {
+        "$numberInt": "50"
+      },
+      "mediaObjectY": {
+        "$numberInt": "50"
+      },
+      "mediaZoom": {
+        "$numberInt": "100"
+      },
+      "mediaObjectFit": "cover",
+      "imageOverlay": {
+        "$numberInt": "0"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "0"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {}
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa95"
+    },
+    "seedKey": "section:home:programs",
+    "content": {
+      "eyebrow": "Program Unggulan",
+      "title": "Belajar pasar modal dengan alur yang jelas.",
+      "highlight": "alur yang jelas",
+      "description": "Dari kelas dasar hingga kompetisi trading, setiap program dirancang untuk membangun pemahaman yang bertahap dan pengalaman yang membekas."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459484"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "programs",
+    "order": {
+      "$numberInt": "3"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Program Unggulan",
+    "type": "programs",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa96"
+    },
+    "seedKey": "section:home:leadership",
+    "content": {
+      "eyebrow": "Kepengurusan",
+      "title": "Orang-orang di balik KSPM UNIPI.",
+      "highlight": "KSPM UNIPI",
+      "description": "Tim yang berdedikasi untuk menghadirkan program edukasi pasar modal yang relevan, inklusif, dan berdampak bagi mahasiswa."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459506"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "leadership",
+    "order": {
+      "$numberInt": "4"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Kepengurusan",
+    "type": "leadership",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa97"
+    },
+    "seedKey": "section:home:events",
+    "content": {
+      "eyebrow": "Agenda Terdekat",
+      "title": "Kegiatan yang bisa kamu ikuti.",
+      "highlight": "bisa kamu ikuti",
+      "description": "Ikuti seminar, workshop, dan kompetisi pilihan. Pendaftaran kegiatan terhubung langsung ke WhatsApp pengurus."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459528"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "events",
+    "order": {
+      "$numberInt": "5"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Agenda Terdekat",
+    "type": "events",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa98"
+    },
+    "seedKey": "section:home:gallery",
+    "content": {
+      "eyebrow": "Galeri Kegiatan",
+      "title": "Momen yang kami lewati bersama.",
+      "highlight": "bersama",
+      "description": "Dokumentasi kelas, seminar, kunjungan industri, dan kebersamaan keluarga besar KSPM UNIPI."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459550"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "gallery",
+    "order": {
+      "$numberInt": "6"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Galeri Kegiatan",
+    "type": "gallery",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa99"
+    },
+    "seedKey": "section:home:articles",
+    "content": {
+      "eyebrow": "Wawasan Pasar Modal",
+      "title": "Baca, pahami, lalu mulai berinvestasi.",
+      "highlight": "mulai berinvestasi",
+      "description": "Artikel edukatif yang disusun pengurus KSPM UNIPI untuk membantumu memahami pasar modal dengan bahasa yang mudah dicerna."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459571"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "articles",
+    "order": {
+      "$numberInt": "7"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Wawasan Pasar Modal",
+    "type": "articles",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa9a"
+    },
+    "seedKey": "section:home:testimonials",
+    "content": {
+      "eyebrow": "Kata Anggota",
+      "title": "Cerita mereka yang bertumbuh bersama kami.",
+      "highlight": "bertumbuh bersama kami",
+      "description": "Pengalaman nyata anggota KSPM UNIPI dalam membangun pemahaman dan kepercayaan diri berinvestasi."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459594"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "testimonials",
+    "order": {
+      "$numberInt": "8"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Kata Anggota",
+    "type": "testimonials",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa9b"
+    },
+    "seedKey": "section:home:cta",
+    "content": {
+      "eyebrow": "Bergabung Bersama Kami",
+      "title": "Siap menjadi investor muda yang lebih cerdas?",
+      "highlight": "investor muda",
+      "description": "Bergabunglah dengan komunitas mahasiswa yang belajar pasar modal secara terarah, dari dasar hingga analisis yang lebih mendalam.",
+      "whatsappMessage": "Halo KSPM UNIPI! Saya ingin mengetahui informasi pendaftaran anggota baru KSPM UNIPI. Mohon dibantu, terima kasih."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459619"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "key": "cta",
+    "order": {
+      "$numberInt": "9"
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "status": "published",
+    "title": "Ajakan Bergabung",
+    "type": "cta",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984405"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "visible": true
+  },
+  {
+    "_id": {
+      "$oid": "6b00612a66d620cd34712f07"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795186990716"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder",
+    "type": "about",
+    "title": "Seksi Uji Builder Diperbarui",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji diperbarui",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang diperbarui dari skrip pengujian."
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": false,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795186988356"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795186986219"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795186990716"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b00f234dc35d9765d522cba"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795224120988"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-2",
+    "type": "about",
+    "title": "Seksi Uji Builder Diperbarui",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji diperbarui",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang diperbarui dari skrip pengujian."
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": false,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795224118526"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795224116883"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795224120988"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b00f62c152570c834b4278c"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795225136021"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-3",
+    "type": "about",
+    "title": "Seksi Uji Builder Diperbarui",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji diperbarui",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang diperbarui dari skrip pengujian."
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": false,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795225134312"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795225132843"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795225136022"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0120527ba8f9a62a6c7c5e"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795235925527"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-4",
+    "type": "about",
+    "title": "Seksi Uji Builder Diperbarui",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji diperbarui",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang diperbarui dari skrip pengujian."
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": false,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795235923782"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795235922442"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795235925527"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b012370ea61cc9765456be1"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795236721537"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-5",
+    "type": "about",
+    "title": "Seksi Uji Builder Diperbarui",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji diperbarui",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang diperbarui dari skrip pengujian."
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": false,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795236721029"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795236720794"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795236721537"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0151ba07eb53c02d612ac1"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795248571442"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-6",
+    "type": "about",
+    "title": "Seksi Uji Builder Diperbarui",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji diperbarui",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang diperbarui dari skrip pengujian."
+    },
+    "design": {
+      "preset": "centered",
+      "background": {
+        "type": "color",
+        "color": "#f5f7fb",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        }
+      },
+      "tone": "default",
+      "textColor": "#123456",
+      "font": "display",
+      "headingSize": "md",
+      "width": "narrow",
+      "spacing": "spacious",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "center",
+      "imageSize": "lg",
+      "imagePosition": "default",
+      "ctaPosition": "center",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "hideOn": {
+        "mobile": true,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {
+          "minHeight": {
+            "$numberInt": "480"
+          },
+          "align": "center"
+        },
+        "mobile": {}
+      }
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": false,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795248570920"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795248570289"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795248571442"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b015f444c28814355a31020"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795252037901"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-7",
+    "type": "about",
+    "title": "Seksi Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji website builder",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang memenuhi panjang minimal skema."
+    },
+    "design": {
+      "preset": "default",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "auto",
+      "mediaAspect": "auto",
+      "mediaRadius": "inherit",
+      "mediaObjectX": {
+        "$numberInt": "50"
+      },
+      "mediaObjectY": {
+        "$numberInt": "50"
+      },
+      "mediaZoom": {
+        "$numberInt": "100"
+      },
+      "imageOverlay": {
+        "$numberInt": "0"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "0"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {}
+      }
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": true,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795252036999"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795252036006"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795252037901"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b015f444c28814355a31023"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795252038057"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "hero-uji-builder",
+    "type": "hero",
+    "title": "Hero Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Hero builder teruji",
+      "highlight": "KSPM",
+      "description": "Deskripsi hero dari pengujian website builder.",
+      "imageAlt": "Gambar uji hero",
+      "primaryCta": {
+        "label": "Gabung",
+        "href": "/bergabung"
+      },
+      "secondaryCta": {
+        "label": "Kontak",
+        "href": "/kontak"
+      },
+      "label": "KSPM UNIPI",
+      "badgeText": "Terbuka",
+      "showEyebrow": true,
+      "showBadge": true,
+      "showBadgeDot": false,
+      "showTitle": true,
+      "showDescription": true,
+      "showPrimaryCta": true,
+      "showSecondaryCta": false,
+      "showStats": true,
+      "stats": [
+        "120|+|Anggota Aktif",
+        "12||Program Kerja"
+      ],
+      "showPortfolioCard": true,
+      "portfolioLabel": "Portofolio",
+      "portfolioRows": [
+        "BBCA|9.725",
+        "IHSG|7.310"
+      ],
+      "showWorkshopCard": false,
+      "showYearBadge": true,
+      "yearBadgeText": "2018",
+      "showMediaLabel": true,
+      "mediaLabel": "Kelas",
+      "mediaTitle": "Workshop pasar modal",
+      "showMediaIcon": true,
+      "backgroundOverlay": {
+        "$numberInt": "40"
+      },
+      "imageOverlay": {
+        "$numberInt": "20"
+      },
+      "backgroundPosition": "top",
+      "showGrid": false,
+      "showGlows": true
+    },
+    "design": {
+      "preset": "floating",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "top-right",
+      "mediaAspect": "portrait",
+      "mediaRadius": "xl",
+      "mediaObjectX": {
+        "$numberInt": "30"
+      },
+      "mediaObjectY": {
+        "$numberInt": "70"
+      },
+      "mediaZoom": {
+        "$numberInt": "150"
+      },
+      "imageOverlay": {
+        "$numberInt": "10"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "5"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": true,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {
+          "paddingTop": {
+            "$numberInt": "16"
+          },
+          "mediaAspect": "square",
+          "mediaZoom": {
+            "$numberInt": "120"
+          }
+        }
+      }
+    },
+    "order": {
+      "$numberInt": "11"
+    },
+    "visible": true,
+    "status": "draft",
+    "publishedAt": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795252036172"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795252038057"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b015f504c28814355a31033"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795252050374"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-8",
+    "type": "about",
+    "title": "Seksi Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji website builder",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang memenuhi panjang minimal skema."
+    },
+    "design": {
+      "preset": "default",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "auto",
+      "mediaAspect": "auto",
+      "mediaRadius": "inherit",
+      "mediaObjectX": {
+        "$numberInt": "50"
+      },
+      "mediaObjectY": {
+        "$numberInt": "50"
+      },
+      "mediaZoom": {
+        "$numberInt": "100"
+      },
+      "imageOverlay": {
+        "$numberInt": "0"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "0"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {}
+      }
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": true,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795252049557"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795252048761"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795252050374"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b015f504c28814355a31036"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795252050511"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "hero-uji-builder-2",
+    "type": "hero",
+    "title": "Hero Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Hero builder teruji",
+      "highlight": "KSPM",
+      "description": "Deskripsi hero dari pengujian website builder.",
+      "imageAlt": "Gambar uji hero",
+      "primaryCta": {
+        "label": "Gabung",
+        "href": "/bergabung"
+      },
+      "secondaryCta": {
+        "label": "Kontak",
+        "href": "/kontak"
+      },
+      "label": "KSPM UNIPI",
+      "badgeText": "Terbuka",
+      "showEyebrow": true,
+      "showBadge": true,
+      "showBadgeDot": false,
+      "showTitle": true,
+      "showDescription": true,
+      "showPrimaryCta": true,
+      "showSecondaryCta": false,
+      "showStats": true,
+      "stats": [
+        "120|+|Anggota Aktif",
+        "12||Program Kerja"
+      ],
+      "showPortfolioCard": true,
+      "portfolioLabel": "Portofolio",
+      "portfolioRows": [
+        "BBCA|9.725",
+        "IHSG|7.310"
+      ],
+      "showWorkshopCard": false,
+      "showYearBadge": true,
+      "yearBadgeText": "2018",
+      "showMediaLabel": true,
+      "mediaLabel": "Kelas",
+      "mediaTitle": "Workshop pasar modal",
+      "showMediaIcon": true,
+      "backgroundOverlay": {
+        "$numberInt": "40"
+      },
+      "imageOverlay": {
+        "$numberInt": "20"
+      },
+      "backgroundPosition": "top",
+      "showGrid": false,
+      "showGlows": true
+    },
+    "design": {
+      "preset": "floating",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "top-right",
+      "mediaAspect": "portrait",
+      "mediaRadius": "xl",
+      "mediaObjectX": {
+        "$numberInt": "30"
+      },
+      "mediaObjectY": {
+        "$numberInt": "70"
+      },
+      "mediaZoom": {
+        "$numberInt": "150"
+      },
+      "imageOverlay": {
+        "$numberInt": "10"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "5"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": true,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {
+          "paddingTop": {
+            "$numberInt": "16"
+          },
+          "mediaAspect": "square",
+          "mediaZoom": {
+            "$numberInt": "120"
+          }
+        }
+      }
+    },
+    "order": {
+      "$numberInt": "11"
+    },
+    "visible": true,
+    "status": "draft",
+    "publishedAt": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795252048948"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795252050511"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b01667257f8a1f5e7ff6c20"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795253876616"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-9",
+    "type": "about",
+    "title": "Seksi Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji website builder",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang memenuhi panjang minimal skema."
+    },
+    "design": {
+      "preset": "default",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "auto",
+      "mediaAspect": "auto",
+      "mediaRadius": "inherit",
+      "mediaObjectX": {
+        "$numberInt": "50"
+      },
+      "mediaObjectY": {
+        "$numberInt": "50"
+      },
+      "mediaZoom": {
+        "$numberInt": "100"
+      },
+      "mediaObjectFit": "cover",
+      "imageOverlay": {
+        "$numberInt": "0"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "0"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {}
+      }
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": true,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795253875729"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795253874791"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795253876616"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b01667357f8a1f5e7ff6c23"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795253876744"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "hero-uji-builder-3",
+    "type": "hero",
+    "title": "Hero Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Hero builder teruji",
+      "highlight": "KSPM",
+      "description": "Deskripsi hero dari pengujian website builder.",
+      "imageAlt": "Gambar uji hero",
+      "primaryCta": {
+        "label": "Gabung",
+        "href": "/bergabung"
+      },
+      "secondaryCta": {
+        "label": "Kontak",
+        "href": "/kontak"
+      },
+      "label": "KSPM UNIPI",
+      "badgeText": "Terbuka",
+      "showEyebrow": true,
+      "showBadge": true,
+      "showBadgeDot": false,
+      "showTitle": true,
+      "showDescription": true,
+      "showPrimaryCta": true,
+      "showSecondaryCta": false,
+      "showStats": true,
+      "stats": [
+        "120|+|Anggota Aktif",
+        "12||Program Kerja"
+      ],
+      "showPortfolioCard": true,
+      "portfolioLabel": "Portofolio",
+      "portfolioRows": [
+        "BBCA|9.725",
+        "IHSG|7.310"
+      ],
+      "showWorkshopCard": false,
+      "showYearBadge": true,
+      "yearBadgeText": "2018",
+      "showMediaLabel": true,
+      "mediaLabel": "Kelas",
+      "mediaTitle": "Workshop pasar modal",
+      "showMediaIcon": true,
+      "backgroundOverlay": {
+        "$numberInt": "40"
+      },
+      "imageOverlay": {
+        "$numberInt": "20"
+      },
+      "backgroundPosition": "top",
+      "showGrid": false,
+      "showGlows": true
+    },
+    "design": {
+      "preset": "floating",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "top-right",
+      "mediaAspect": "portrait",
+      "mediaRadius": "xl",
+      "mediaObjectX": {
+        "$numberInt": "30"
+      },
+      "mediaObjectY": {
+        "$numberInt": "70"
+      },
+      "mediaZoom": {
+        "$numberInt": "150"
+      },
+      "mediaObjectFit": "cover",
+      "imageOverlay": {
+        "$numberInt": "10"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "5"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": true,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {
+          "paddingTop": {
+            "$numberInt": "16"
+          },
+          "mediaAspect": "square",
+          "mediaZoom": {
+            "$numberInt": "120"
+          }
+        }
+      }
+    },
+    "order": {
+      "$numberInt": "11"
+    },
+    "visible": true,
+    "status": "draft",
+    "publishedAt": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795253875007"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795253876744"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b017a666e39dcc025ccd1f3"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795258984624"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "seksi-uji-builder-10",
+    "type": "about",
+    "title": "Seksi Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Seksi uji website builder",
+      "highlight": "",
+      "description": "Deskripsi seksi uji yang memenuhi panjang minimal skema."
+    },
+    "design": {
+      "preset": "default",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "auto",
+      "mediaAspect": "auto",
+      "mediaRadius": "inherit",
+      "mediaObjectX": {
+        "$numberInt": "50"
+      },
+      "mediaObjectY": {
+        "$numberInt": "50"
+      },
+      "mediaZoom": {
+        "$numberInt": "100"
+      },
+      "mediaObjectFit": "cover",
+      "imageOverlay": {
+        "$numberInt": "0"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "0"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": false,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {}
+      }
+    },
+    "order": {
+      "$numberInt": "10"
+    },
+    "visible": true,
+    "status": "published",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795258983699"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795258982706"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984625"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b017a666e39dcc025ccd1f6"
+    },
+    "createdBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "deletedAt": {
+      "$date": {
+        "$numberLong": "1795258984774"
+      }
+    },
+    "pageId": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "pageSlug": "home",
+    "key": "hero-uji-builder-4",
+    "type": "hero",
+    "title": "Hero Uji Builder",
+    "content": {
+      "eyebrow": "Pengujian",
+      "title": "Hero builder teruji",
+      "highlight": "KSPM",
+      "description": "Deskripsi hero dari pengujian website builder.",
+      "imageAlt": "Gambar uji hero",
+      "primaryCta": {
+        "label": "Gabung",
+        "href": "/bergabung"
+      },
+      "secondaryCta": {
+        "label": "Kontak",
+        "href": "/kontak"
+      },
+      "label": "KSPM UNIPI",
+      "badgeText": "Terbuka",
+      "showEyebrow": true,
+      "showBadge": true,
+      "showBadgeDot": false,
+      "showTitle": true,
+      "showDescription": true,
+      "showPrimaryCta": true,
+      "showSecondaryCta": false,
+      "showStats": true,
+      "stats": [
+        "120|+|Anggota Aktif",
+        "12||Program Kerja"
+      ],
+      "showPortfolioCard": true,
+      "portfolioLabel": "Portofolio",
+      "portfolioRows": [
+        "BBCA|9.725",
+        "IHSG|7.310"
+      ],
+      "showWorkshopCard": false,
+      "showYearBadge": true,
+      "yearBadgeText": "2018",
+      "showMediaLabel": true,
+      "mediaLabel": "Kelas",
+      "mediaTitle": "Workshop pasar modal",
+      "showMediaIcon": true,
+      "backgroundOverlay": {
+        "$numberInt": "40"
+      },
+      "imageOverlay": {
+        "$numberInt": "20"
+      },
+      "backgroundPosition": "top",
+      "showGrid": false,
+      "showGlows": true
+    },
+    "design": {
+      "preset": "floating",
+      "background": {
+        "type": "default",
+        "color": "#ffffff",
+        "gradientFrom": "#020617",
+        "gradientTo": "#1e3a8a",
+        "image": "",
+        "overlay": {
+          "$numberInt": "35"
+        },
+        "position": "center",
+        "size": "cover"
+      },
+      "tone": "default",
+      "textColor": "",
+      "font": "display",
+      "headingSize": "md",
+      "width": "default",
+      "spacing": "normal",
+      "minHeight": {
+        "$numberInt": "0"
+      },
+      "align": "left",
+      "imageSize": "default",
+      "imagePosition": "default",
+      "ctaPosition": "left",
+      "badgePosition": "inline",
+      "radius": "none",
+      "shadow": "none",
+      "floatingCards": true,
+      "floatingPosition": "top-right",
+      "mediaAspect": "portrait",
+      "mediaRadius": "xl",
+      "mediaObjectX": {
+        "$numberInt": "30"
+      },
+      "mediaObjectY": {
+        "$numberInt": "70"
+      },
+      "mediaZoom": {
+        "$numberInt": "150"
+      },
+      "mediaObjectFit": "cover",
+      "imageOverlay": {
+        "$numberInt": "10"
+      },
+      "paddingTop": {
+        "$numberInt": "0"
+      },
+      "paddingBottom": {
+        "$numberInt": "0"
+      },
+      "marginTop": {
+        "$numberInt": "0"
+      },
+      "marginBottom": {
+        "$numberInt": "0"
+      },
+      "zIndex": {
+        "$numberInt": "5"
+      },
+      "hideOn": {
+        "mobile": false,
+        "tablet": true,
+        "desktop": false
+      },
+      "responsive": {
+        "tablet": {},
+        "mobile": {
+          "paddingTop": {
+            "$numberInt": "16"
+          },
+          "mediaAspect": "square",
+          "mediaZoom": {
+            "$numberInt": "120"
+          }
+        }
+      }
+    },
+    "order": {
+      "$numberInt": "11"
+    },
+    "visible": true,
+    "status": "draft",
+    "publishedAt": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795258982930"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795258984774"
+      }
+    }
+  }
+]

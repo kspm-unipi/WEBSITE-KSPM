@@ -1,0 +1,19 @@
+[
+  {
+    "_id": "6b005c35be198e6251f83121",
+    "createdBy": null,
+    "updatedBy": null,
+    "deletedAt": null,
+    "name": "Super Admin KSPM UNIPI",
+    "email": "admin@kspm.com",
+    "role": "super_admin",
+    "isActive": true,
+    "lastLoginAt": "2026-11-21T10:20:59.900Z",
+    "avatar": "",
+    "status": "published",
+    "tokenVersion": 0,
+    "resetTokenExpiresAt": "2026-11-21T09:10:55.394Z",
+    "createdAt": "2026-11-20T14:41:57.688Z",
+    "updatedAt": "2026-11-21T10:20:59.900Z"
+  }
+]

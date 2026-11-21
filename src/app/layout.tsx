@@ -1,0 +1,128 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Sora } from "next/font/google";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
+import { BannerSlot } from "@/components/banners/BannerSlot";
+import { siteNavigation, siteSeo, siteSettings, siteTheme } from "@/lib/cms/public";
+import { themeStyleVariables } from "@/lib/theme-css";
+import { siteUrl } from "@/lib/site";
+import "./globals.css";
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const display = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+/** Halaman publik memakai ISR; perubahan dari admin memicu revalidatePath. */
+export const revalidate = 300;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, seo] = await Promise.all([siteSettings(), siteSeo()]);
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: seo.title,
+      template: seo.titleTemplate,
+    },
+    description: seo.description,
+    keywords: seo.keywords,
+    authors: [{ name: settings.organizationName }],
+    creator: settings.organizationName,
+    publisher: settings.organizationName,
+    openGraph: {
+      type: "website",
+      locale: seo.locale,
+      url: "/",
+      siteName: settings.organizationName,
+      title: seo.title,
+      description: seo.description,
+      images: [seo.ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [seo.ogImage.url],
+    },
+    icons: {
+      icon: settings.logo,
+      shortcut: settings.logo,
+      apple: settings.logo,
+    },
+    robots: seo.robots,
+  };
+}
+
+export async function generateViewport(): Promise<Viewport> {
+  const seo = await siteSeo();
+
+  return {
+    width: "device-width",
+    initialScale: 1,
+    themeColor: seo.themeColor,
+  };
+}
+
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const [settings, navigation, theme] = await Promise.all([
+    siteSettings(),
+    siteNavigation(),
+    siteTheme(),
+  ]);
+
+  const seo = await siteSeo();
+
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: settings.fullName,
+    alternateName: settings.organizationName,
+    url: siteUrl,
+    logo: settings.logo.startsWith("http") ? settings.logo : `${siteUrl}${settings.logo}`,
+    email: settings.email,
+    address: {
+      "@type": "PostalAddress",
+      ...seo.address,
+    },
+    sameAs: [settings.instagram],
+  };
+
+  return (
+    <html
+      lang="id"
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${display.variable}`}
+      style={themeStyleVariables(theme)}
+    >
+      <body>
+        <SiteChrome
+          navbar={
+            <Navbar settings={settings} links={navigation.links} cta={navigation.cta} />
+          }
+          footer={<Footer />}
+          globalBanner={<BannerSlot placement="global" />}
+        >
+          <main id="main-content">{children}</main>
+        </SiteChrome>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      </body>
+    </html>
+  );
+}

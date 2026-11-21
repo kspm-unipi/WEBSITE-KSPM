@@ -1,0 +1,17 @@
+{
+  "createdAt": "2026-11-21T10:44:44.977Z",
+  "database": "kspm_unipi",
+  "purpose": "Backup sebelum selective reset data pengujian",
+  "contents": {
+    "activity_logs": {
+      "count": 757,
+      "sha256": "e2cbf8f925aaf40491c58c1b9cbfc35d674fc7255ab5db33a685468512b13b87"
+    },
+    "admins": {
+      "count": 1,
+      "sha256": "e21ae5e1714ce8f406b3011cb7ffc4ce24f3e565f4cb0071e5761d6b1a1589c6",
+      "note": "passwordHash dan resetTokenHash tidak disertakan"
+    }
+  },
+  "scopeNote": "Hanya activity_logs yang diusulkan dihapus; admins tidak diubah."
+}

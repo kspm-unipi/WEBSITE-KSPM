@@ -1,0 +1,129 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aaba"
+    },
+    "seedKey": "settings:global",
+    "address": "Universitas Insan Pembangunan Indonesia, Jl. Raya Serang KM. 10, Bitung Jaya, Cikupa, Kabupaten Tangerang, Banten 15710",
+    "addressShort": "Kampus UNIPI, Cikupa, Tangerang",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460402"
+      }
+    },
+    "createdBy": null,
+    "cta": {
+      "eyebrow": "Bergabung Bersama Kami",
+      "title": "Siap menjadi investor muda yang lebih cerdas?",
+      "highlight": "investor muda",
+      "description": "Bergabunglah dengan komunitas mahasiswa yang belajar pasar modal secara terarah, dari dasar hingga analisis yang lebih mendalam.",
+      "whatsappMessage": "Halo KSPM UNIPI! Saya ingin mengetahui informasi pendaftaran anggota baru KSPM UNIPI. Mohon dibantu, terima kasih."
+    },
+    "deletedAt": null,
+    "email": "kspmipem@gmail.com",
+    "footer": {
+      "description": "Kelompok Studi Pasar Modal Universitas Insan Pembangunan Indonesia. Wadah belajar, berdiskusi, dan bertumbuh bersama untuk membangun generasi investor muda yang cerdas dan berkarakter.",
+      "copyright": "© 2026 KSPM UNIPI. Seluruh hak cipta dilindungi.",
+      "credit": "Dikelola oleh Divisi Media & Informasi KSPM UNIPI."
+    },
+    "fullName": "Kelompok Studi Pasar Modal Universitas Insan Pembangunan Indonesia",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "instagramHandle": "@kspm.unipi",
+    "key": "global",
+    "labels": {
+      "readMore": "Baca selengkapnya",
+      "viewAll": "Lihat semua",
+      "register": "Daftar via WhatsApp",
+      "viewDetail": "Lihat detail",
+      "contactUs": "Hubungi kami",
+      "joinCta": "Gabung Sekarang",
+      "backHome": "Kembali ke Beranda",
+      "all": "Semua",
+      "noResults": "Belum ada konten yang tersedia.",
+      "registrationClosed": "Pendaftaran ditutup",
+      "activityFinished": "Kegiatan telah selesai",
+      "viewGallery": "Lihat dokumentasi"
+    },
+    "logo": "/images/logo/logo-kspm.svg",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universitas+Insan+Pembangunan+Indonesia",
+    "officeHours": "Senin - Jumat, 09.00 - 17.00 WIB",
+    "organizationName": "KSPM UNIPI",
+    "period": "2026/2027",
+    "seo": {
+      "title": "KSPM UNIPI — Wadah Edukasi Pasar Modal Mahasiswa",
+      "titleTemplate": "%s — KSPM UNIPI",
+      "description": "KSPM UNIPI membuka ruang belajar investasi, analisis saham, dan literasi keuangan melalui kelas, riset, serta simulasi trading yang aplikatif.",
+      "keywords": [
+        "KSPM UNIPI",
+        "Kelompok Studi Pasar Modal",
+        "pasar modal",
+        "investasi saham",
+        "literasi keuangan",
+        "Universitas Insan Pembangunan Indonesia",
+        "UNIPI",
+        "organisasi mahasiswa"
+      ],
+      "ogImage": {
+        "url": "/images/banners/hero-bg.jpg",
+        "width": {
+          "$numberInt": "1600"
+        },
+        "height": {
+          "$numberInt": "900"
+        },
+        "alt": "KSPM UNIPI - Kelompok Studi Pasar Modal Universitas Insan Pembangunan Indonesia"
+      },
+      "locale": "id_ID",
+      "themeColor": "#050f24",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "address": {
+        "streetAddress": "Jl. Raya Serang KM. 10, Bitung Jaya, Cikupa",
+        "addressLocality": "Kabupaten Tangerang",
+        "addressRegion": "Banten",
+        "postalCode": "15710",
+        "addressCountry": "ID"
+      }
+    },
+    "shortName": "KSPM",
+    "stats": [
+      {
+        "value": {
+          "$numberInt": "120"
+        },
+        "suffix": "+",
+        "label": "Anggota aktif"
+      },
+      {
+        "value": {
+          "$numberInt": "24"
+        },
+        "suffix": "+",
+        "label": "Kelas & workshop"
+      },
+      {
+        "value": {
+          "$numberInt": "15"
+        },
+        "suffix": "+",
+        "label": "Mitra kolaborasi"
+      }
+    ],
+    "status": "published",
+    "tagline": "Berani Investasi, Berani Sukses",
+    "university": "Universitas Insan Pembangunan Indonesia",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795259079286"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    },
+    "whatsapp": "6281234567890",
+    "whatsappDisplay": "+62 812-3456-7890",
+    "whatsappGroup": ""
+  }
+]

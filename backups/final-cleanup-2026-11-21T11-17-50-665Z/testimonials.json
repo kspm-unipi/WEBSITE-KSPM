@@ -1,0 +1,134 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aab0"
+    },
+    "seedKey": "testimonial:ahmad-fauzi",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460119"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "name": "Ahmad Fauzi",
+    "order": {
+      "$numberInt": "1"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "quote": "Bergabung dengan KSPM UNIPI mengubah cara saya memandang investasi. Dulu saya pikir saham itu judi, sekarang saya tahu bahwa keputusan investasi harus didasari analisis. Di semester kedua saya mulai membeli saham pertama saya dengan lebih percaya diri.",
+    "role": "Anggota aktif, Manajemen",
+    "slug": "ahmad-fauzi",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478754"
+      }
+    },
+    "updatedBy": null,
+    "year": "Angkatan 2024"
+  },
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aab1"
+    },
+    "seedKey": "testimonial:salsabila-putri",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460143"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "name": "Salsabila Putri",
+    "order": {
+      "$numberInt": "2"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "quote": "Kelas di KSPM UNIPI membahas materi yang rumit dengan cara yang membumi. Saya paling suka sesi diskusi, karena semua orang boleh bertanya tanpa takut terlihat pemula. Sekarang saya lebih paham cara membaca laporan keuangan.",
+    "role": "Anggota Divisi Edukasi & Riset",
+    "slug": "salsabila-putri",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478777"
+      }
+    },
+    "updatedBy": null,
+    "year": "Angkatan 2025"
+  },
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aab2"
+    },
+    "seedKey": "testimonial:dimas-arya",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460168"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "name": "Dimas Arya Pratama",
+    "order": {
+      "$numberInt": "3"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "quote": "Yang membuat saya bertahan adalah orang-orangnya. Pengurus dan anggota saling mendukung, berbagi riset, dan terbuka dengan pendapat berbeda. Kultur belajar seperti ini yang sulit ditemukan di tempat lain.",
+    "role": "Anggota Angkatan Pertama",
+    "slug": "dimas-arya",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478809"
+      }
+    },
+    "updatedBy": null,
+    "year": "Angkatan 2025"
+  },
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aab3"
+    },
+    "seedKey": "testimonial:nadia-rahmadani",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460216"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "name": "Nadia Rahmadani",
+    "order": {
+      "$numberInt": "4"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "quote": "Awalnya saya ikut seminar hanya untuk menambah pengalaman. Ternyata Ilmunya langsung terasa berguna untuk mengatur uang pribadi. Sekarang saya sedang belajar menyusun portofolio reksa dana yang sesuai dengan tujuan saya.",
+    "role": "Mahasiswa Manajemen",
+    "slug": "nadia-rahmadani",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478835"
+      }
+    },
+    "updatedBy": null,
+    "year": "Angkatan 2026"
+  }
+]

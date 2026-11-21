@@ -1,0 +1,659 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005774509e07a6edc3aa88"
+    },
+    "seedKey": "page:home",
+    "content": {},
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184458055"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "KSPM UNIPI membuka ruang belajar investasi, analisis saham, dan literasi keuangan melalui kelas, riset, serta simulasi trading yang aplikatif.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "1"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/",
+    "seo": {
+      "title": "KSPM UNIPI — Wadah Edukasi Pasar Modal Mahasiswa",
+      "description": "KSPM UNIPI membuka ruang belajar investasi, analisis saham, dan literasi keuangan melalui kelas, riset, serta simulasi trading yang aplikatif.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "home",
+    "status": "published",
+    "title": "Beranda",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477057"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005774509e07a6edc3aa89"
+    },
+    "seedKey": "page:tentang",
+    "content": {
+      "intro": {
+        "eyebrow": "Tentang Kami",
+        "title": "Ruang tumbuh calon investor muda yang cerdas dan berkarakter.",
+        "highlight": "investor muda",
+        "description": "Mengenal lebih dekat KSPM UNIPI: visi, misi, nilai yang kami pegang, dan perjalanan kami dalam membangun literasi pasar modal di lingkungan kampus."
+      },
+      "eyebrow": "Cerita Kami",
+      "title": "Dari rasa ingin tahu menjadi komunitas belajar.",
+      "highlight": "komunitas belajar",
+      "paragraphs": [
+        "Kelompok Studi Pasar Modal Universitas Insan Pembangunan Indonesia (KSPM UNIPI) adalah organisasi mahasiswa yang berfokus pada edukasi pasar modal, investasi, dan literasi keuangan. Kami hadir sebagai jembatan antara teori di ruang kelas dan praktik di dunia pasar yang sesungguhnya.",
+        "Melalui kelas rutin, riset bersama, simulasi trading, dan kegiatan kolaboratif, anggota kami diajak memahami cara kerja pasar modal secara bertahap. Kami percaya bahwa pemahaman yang baik akan melahirkan keputusan investasi yang lebih rasional, bukan sekadar mengikuti tren.",
+        "Lebih dari organisasi, KSPM UNIPI adalah ruang bertumbuh. Di sini mahasiswa dari berbagai program studi bertemu, berdiskusi, dan saling mendukung untuk menjadi pribadi yang lebih kritis, disiplin, dan percaya diri dalam mengelola keuangan."
+      ],
+      "image": "/images/banners/hero-students.jpg",
+      "imagePublicId": "",
+      "imageAlt": "Anggota KSPM UNIPI mengikuti sesi diskusi pasar modal",
+      "imageCaption": "Diskusi rutin anggota KSPM UNIPI",
+      "vision": "Menjadi organisasi studi pasar modal yang unggul di lingkungan Universitas Insan Pembangunan Indonesia, serta melahirkan generasi mahasiswa yang melek investasi, berintegritas, dan berdaya saing.",
+      "mission": [
+        "Meningkatkan literasi pasar modal dan keuangan mahasiswa UNIPI melalui edukasi yang terstruktur dan mudah dipahami.",
+        "Mengembangkan kemampuan analisis fundamental dan teknikal melalui kelas, riset, serta simulasi trading.",
+        "Membangun ekosistem belajar yang kolaboratif antara anggota, alumni, akademisi, dan praktisi industri.",
+        "Mendorong tumbuhnya karakter disiplin, kritis, dan bertanggung jawab dalam pengambilan keputusan investasi.",
+        "Memperluas jaringan dan kolaborasi dengan komunitas pasar modal serta lembaga keuangan."
+      ],
+      "values": [
+        {
+          "title": "Integritas",
+          "description": "Menjunjung kejujuran, etika, dan tanggung jawab dalam setiap kegiatan serta keputusan investasi.",
+          "icon": "integrity"
+        },
+        {
+          "title": "Inovasi",
+          "description": "Terbuka pada cara baru dalam belajar, berdiskusi, dan menghadirkan program yang relevan.",
+          "icon": "innovation"
+        },
+        {
+          "title": "Kolaborasi",
+          "description": "Tumbuh bersama melalui kerja sama lintas divisi, program studi, dan mitra eksternal.",
+          "icon": "collaboration"
+        },
+        {
+          "title": "Profesionalisme",
+          "description": "Menjalankan setiap program dengan perencanaan yang matang, disiplin, dan berorientasi hasil.",
+          "icon": "professionalism"
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2025",
+          "title": "KSPM UNIPI berdiri",
+          "description": "Sekelompok mahasiswa yang memiliki minat pada pasar modal menginisiasi berdirinya KSPM UNIPI sebagai wadah belajar bersama."
+        },
+        {
+          "year": "2025",
+          "title": "Sekolah Pasar Modal Batch 1",
+          "description": "Program edukasi perdana digelar untuk memperkenalkan dasar-dasar investasi, saham, dan reksa dana kepada mahasiswa."
+        },
+        {
+          "year": "2025",
+          "title": "Seminar Nasional Investasi",
+          "description": "Menghadirkan praktisi pasar modal untuk membahas peluang dan tantangan investasi bagi generasi muda."
+        },
+        {
+          "year": "2026",
+          "title": "Stock Trading Competition",
+          "description": "Kompetisi simulasi trading antarperguruan tinggi menjadi ajang penerapan strategi investasi secara bertanggung jawab."
+        }
+      ],
+      "timelineTitle": "Perjalanan kami",
+      "timelineDescription": "Setiap langkah adalah bagian dari proses membangun komunitas belajar yang berkelanjutan.",
+      "quote": {
+        "text": "Pasar modal bukan hanya tentang angka. Ia tentang cara berpikir, mengelola risiko, dan mengambil keputusan dengan bijak.",
+        "name": "Raisa Aulia Nafisa",
+        "role": "Ketua Umum KSPM UNIPI 2025/2026"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184458264"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Mengenal lebih dekat KSPM UNIPI: visi, misi, nilai yang kami pegang, dan perjalanan kami dalam membangun literasi pasar modal di lingkungan kampus.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "2"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/tentang",
+    "seo": {
+      "title": "Tentang Kami — KSPM UNIPI",
+      "description": "Mengenal lebih dekat KSPM UNIPI: visi, misi, nilai yang kami pegang, dan perjalanan kami dalam membangun literasi pasar modal di lingkungan kampus.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "tentang",
+    "status": "published",
+    "title": "Tentang Kami",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795259080729"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b005774509e07a6edc3aa8a"
+    },
+    "seedKey": "page:pengurus",
+    "content": {
+      "intro": {
+        "eyebrow": "Kepengurusan",
+        "title": "Tim yang bekerja di balik setiap program KSPM UNIPI.",
+        "highlight": "setiap program",
+        "description": "Berkenalan dengan pengurus yang menggerakkan edukasi, riset, media, dan kolaborasi KSPM UNIPI pada periode 2025/2026."
+      },
+      "periodNote": "Periode kepengurusan 2025/2026",
+      "joinNote": "Ingin menjadi bagian dari kepengurusan berikutnya? Pantau informasi open recruitment melalui Instagram dan halaman kegiatan kami."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184458470"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Berkenalan dengan pengurus yang menggerakkan edukasi, riset, media, dan kolaborasi KSPM UNIPI pada periode 2025/2026.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "3"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/pengurus",
+    "seo": {
+      "title": "Pengurus — KSPM UNIPI",
+      "description": "Berkenalan dengan pengurus yang menggerakkan edukasi, riset, media, dan kolaborasi KSPM UNIPI pada periode 2025/2026.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "pengurus",
+    "status": "published",
+    "title": "Pengurus",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477444"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005774509e07a6edc3aa8b"
+    },
+    "seedKey": "page:program-kerja",
+    "content": {
+      "intro": {
+        "eyebrow": "Program Kerja",
+        "title": "Program yang membangun pemahaman investasi secara bertahap.",
+        "highlight": "secara bertahap",
+        "description": "Setiap program KSPM UNIPI dirancang untuk menjawab kebutuhan mahasiswa, dari yang baru mengenal pasar modal hingga yang ingin mengasah strategi investasi."
+      },
+      "note": "Seluruh program terbuka bagi mahasiswa UNIPI. Beberapa kegiatan bersifat selektif dan diumumkan melalui Instagram resmi KSPM UNIPI."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184458630"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Setiap program KSPM UNIPI dirancang untuk menjawab kebutuhan mahasiswa, dari yang baru mengenal pasar modal hingga yang ingin mengasah strategi investasi.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "4"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/program-kerja",
+    "seo": {
+      "title": "Program Kerja — KSPM UNIPI",
+      "description": "Setiap program KSPM UNIPI dirancang untuk menjawab kebutuhan mahasiswa, dari yang baru mengenal pasar modal hingga yang ingin mengasah strategi investasi.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "program-kerja",
+    "status": "published",
+    "title": "Program Kerja",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477544"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005774509e07a6edc3aa8c"
+    },
+    "seedKey": "page:kegiatan",
+    "content": {
+      "intro": {
+        "eyebrow": "Kegiatan",
+        "title": "Ikuti kegiatan terdekat dan tumbuh bersama kami.",
+        "highlight": "tumbuh bersama kami",
+        "description": "Seminar, workshop, kompetisi, dan open recruitment KSPM UNIPI. Pendaftaran langsung terhubung ke WhatsApp pengurus dengan pesan otomatis yang praktis."
+      },
+      "upcomingTitle": "Kegiatan mendatang",
+      "upcomingDescription": "Pastikan kamu tidak melewatkan agenda belajar berikutnya. Klik tombol daftar untuk menghubungi pengurus melalui WhatsApp.",
+      "archiveTitle": "Kegiatan yang telah selesai",
+      "archiveDescription": "Rekam jejak kegiatan KSPM UNIPI sebagai referensi dan dokumentasi perjalanan organisasi.",
+      "emptyText": "Belum ada kegiatan yang tersedia saat ini."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184458914"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Seminar, workshop, kompetisi, dan open recruitment KSPM UNIPI. Pendaftaran langsung terhubung ke WhatsApp pengurus dengan pesan otomatis yang praktis.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "5"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/kegiatan",
+    "seo": {
+      "title": "Kegiatan — KSPM UNIPI",
+      "description": "Seminar, workshop, kompetisi, dan open recruitment KSPM UNIPI. Pendaftaran langsung terhubung ke WhatsApp pengurus dengan pesan otomatis yang praktis.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "kegiatan",
+    "status": "published",
+    "title": "Kegiatan",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477666"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa8d"
+    },
+    "seedKey": "page:artikel",
+    "content": {
+      "intro": {
+        "eyebrow": "Artikel",
+        "title": "Wawasan pasar modal untuk investor pemula.",
+        "highlight": "investor pemula",
+        "description": "Artikel edukatif dari pengurus KSPM UNIPI tentang saham, strategi investasi, dan literasi keuangan yang disajikan dengan bahasa sederhana."
+      },
+      "featuredLabel": "Artikel pilihan",
+      "emptyText": "Belum ada artikel yang dipublikasikan."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459094"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Artikel edukatif dari pengurus KSPM UNIPI tentang saham, strategi investasi, dan literasi keuangan yang disajikan dengan bahasa sederhana.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "6"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/artikel",
+    "seo": {
+      "title": "Artikel — KSPM UNIPI",
+      "description": "Artikel edukatif dari pengurus KSPM UNIPI tentang saham, strategi investasi, dan literasi keuangan yang disajikan dengan bahasa sederhana.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "artikel",
+    "status": "published",
+    "title": "Artikel",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477772"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa8e"
+    },
+    "seedKey": "page:galeri",
+    "content": {
+      "intro": {
+        "eyebrow": "Galeri",
+        "title": "Jejak langkah dan kebersamaan KSPM UNIPI.",
+        "highlight": "kebersamaan",
+        "description": "Kumpulan momen dari kelas, seminar, kunjungan industri, kompetisi, dan kegiatan internal KSPM UNIPI. Klik foto untuk melihat versi lebih besar."
+      },
+      "collection": {
+        "eyebrow": "Album Kegiatan",
+        "title": "Jelajahi momen dari setiap kegiatan.",
+        "highlight": "setiap kegiatan",
+        "description": "Pilih album untuk melihat foto berdasarkan jenis kegiatan, atau telusuri seluruh dokumentasi KSPM UNIPI."
+      },
+      "albumsLabel": "Album kegiatan",
+      "emptyText": "Belum ada album galeri yang tersedia."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459186"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Kumpulan momen dari kelas, seminar, kunjungan industri, kompetisi, dan kegiatan internal KSPM UNIPI. Klik foto untuk melihat versi lebih besar.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "7"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/galeri",
+    "seo": {
+      "title": "Galeri — KSPM UNIPI",
+      "description": "Kumpulan momen dari kelas, seminar, kunjungan industri, kompetisi, dan kegiatan internal KSPM UNIPI. Klik foto untuk melihat versi lebih besar.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "galeri",
+    "status": "published",
+    "title": "Galeri",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477856"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa8f"
+    },
+    "seedKey": "page:kontak",
+    "content": {
+      "intro": {
+        "eyebrow": "Kontak",
+        "title": "Mari terhubung dengan KSPM UNIPI.",
+        "highlight": "terhubung",
+        "description": "Punya pertanyaan tentang program, pendaftaran, atau kolaborasi? Hubungi kami melalui kanal di bawah ini. Kami senang berdiskusi denganmu."
+      },
+      "formTitle": "Kirim pesan lewat WhatsApp",
+      "formDescription": "Isi formulir singkat ini, lalu lanjutkan ke WhatsApp. Pesanmu akan otomatis terisi sehingga lebih mudah kami tindak lanjuti.",
+      "channelTitle": "Kanal resmi kami",
+      "channelDescription": "Gunakan kanal resmi di bawah untuk memastikan komunikasi berjalan dengan aman dan tepat.",
+      "mapTitle": "Lokasi kami",
+      "mapDescription": "Kegiatan KSPM UNIPI berlangsung di lingkungan kampus Universitas Insan Pembangunan Indonesia."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459302"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Punya pertanyaan tentang program, pendaftaran, atau kolaborasi? Hubungi kami melalui kanal di bawah ini. Kami senang berdiskusi denganmu.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "8"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/kontak",
+    "seo": {
+      "title": "Kontak — KSPM UNIPI",
+      "description": "Punya pertanyaan tentang program, pendaftaran, atau kolaborasi? Hubungi kami melalui kanal di bawah ini. Kami senang berdiskusi denganmu.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "kontak",
+    "status": "published",
+    "title": "Kontak",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477890"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa90"
+    },
+    "seedKey": "page:bergabung",
+    "content": {
+      "intro": {
+        "eyebrow": "Bergabung",
+        "title": "Mulai perjalanan belajarmu di pasar modal.",
+        "highlight": "pasar modal",
+        "description": "Tidak perlu pengalaman investing sebelumnya. Yang kamu butuhkan adalah rasa ingin tahu, komitmen belajar, dan semangat berkolaborasi bersama anggota KSPM UNIPI."
+      },
+      "benefitsTitle": "Kenapa bergabung dengan KSPM UNIPI?",
+      "benefitsDescription": "Kami merancang pengalaman belajar yang membumi, terarah, dan penuh kesempatan untuk bertumbuh.",
+      "benefits": [
+        {
+          "title": "Kelas pelan tapi terarah",
+          "description": "Materi disusun bertahap, mulai dari dasar pasar modal hingga analisis saham dan pengelolaan portofolio."
+        },
+        {
+          "title": "Mentoring dan diskusi",
+          "description": "Belajar bersama pengurus dan anggota lain melalui forum diskusi, studi kasus, dan pendampingan rutin."
+        },
+        {
+          "title": "Praktik simulasi trading",
+          "description": "Terapkan strategi di lingkungan yang aman melalui simulasi trading dan kompetisi internal."
+        },
+        {
+          "title": "Jaringan dan kolaborasi",
+          "description": "Bertemu praktisi, alumni, dan komunitas pasar modal dari berbagai kampus dan latar belakang."
+        },
+        {
+          "title": "E-sertifikat dan portofolio",
+          "description": "Dokumentasikan partisipasi dan kontribusimu untuk mendukung pengembangan karier di bidang keuangan."
+        },
+        {
+          "title": "Ruang bertumbuh",
+          "description": "Kembangkan soft skill seperti public speaking, riset, desain, dan kerja tim melalui program organisasi."
+        }
+      ],
+      "stepsTitle": "Alur bergabung",
+      "stepsDescription": "Prosesnya sederhana. Ikuti langkah berikut dan tim kami akan membantumu sepanjang proses.",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Bertanya & konsultasi",
+          "description": "Hubungi pengurus melalui WhatsApp atau Instagram untuk mengetahui informasi terkini seputar keanggotaan."
+        },
+        {
+          "step": "02",
+          "title": "Isi pendaftaran",
+          "description": "Lengkapi data diri dan pilih divisi yang sesuai dengan minatmu melalui formulir yang diarahkan pengurus."
+        },
+        {
+          "step": "03",
+          "title": "Wawancara singkat",
+          "description": "Kenalan lebih dekat dengan pengurus untuk memastikan minat dan kebutuhan belajar dapat terakomodasi."
+        },
+        {
+          "step": "04",
+          "title": "Resmi bergabung",
+          "description": "Ikuti sesi penyambutan anggota baru dan mulai ikut kelas, diskusi, serta kegiatan KSPM UNIPI."
+        }
+      ],
+      "formTitle": "Daftar minat jadi anggota",
+      "formDescription": "Isi data singkat berikut. Setelah itu kamu akan diarahkan ke WhatsApp pengurus dengan pesan yang sudah terisi otomatis.",
+      "faqTitle": "Pertanyaan yang sering ditanyakan",
+      "faqDescription": "Belum menemukan jawabannya? Tanya langsung melalui WhatsApp, kami siap membantu.",
+      "faq": [
+        {
+          "question": "Apakah harus punya pengalaman investasi sebelumnya?",
+          "answer": "Tidak. KSPM UNIPI terbuka untuk mahasiswa yang baru memulai. Materi dirancang dari dasar agar semua anggota dapat mengikuti dengan nyaman."
+        },
+        {
+          "question": "Apakah keanggotaan terbuka untuk semua jurusan?",
+          "answer": "Ya. KSPM UNIPI terbuka untuk mahasiswa aktif Universitas Insan Pembangunan Indonesia dari program studi apa pun yang memiliki minat pada pasar modal."
+        },
+        {
+          "question": "Berapa biaya untuk bergabung?",
+          "answer": "Informasi mengenai biaya keanggotaan disampaikan oleh pengurus saat proses pendaftaran. Sebagian besar kegiatan edukasi dapat diikuti secara gratis."
+        },
+        {
+          "question": "Apakah ada kewajiban mengikuti seluruh kegiatan?",
+          "answer": "Kami mendorong kehadiran di kelas inti, tetapi setiap anggota dapat mengatur prioritas sesuai jadwal perkuliahan. Komunikasi yang baik adalah kunci."
+        },
+        {
+          "question": "Apakah KSPM UNIPI menyediakan sinyal atau rekomendasi saham?",
+          "answer": "Kami berfokus pada edukasi dan analisis, bukan memberikan rekomendasi beli atau jual. Tujuan kami adalah membangun kemampuan berpikir kritis dalam berinvestasi."
+        }
+      ],
+      "divisions": [
+        {
+          "label": "Edukasi & Riset",
+          "value": "Edukasi & Riset"
+        },
+        {
+          "label": "Pengembangan Anggota",
+          "value": "Pengembangan Anggota"
+        },
+        {
+          "label": "Media & Informasi",
+          "value": "Media & Informasi"
+        },
+        {
+          "label": "Hubungan Eksternal",
+          "value": "Hubungan Eksternal"
+        },
+        {
+          "label": "Belum menentukan",
+          "value": "Belum menentukan"
+        }
+      ]
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459334"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Tidak perlu pengalaman investing sebelumnya. Yang kamu butuhkan adalah rasa ingin tahu, komitmen belajar, dan semangat berkolaborasi bersama anggota KSPM UNIPI.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "9"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/bergabung",
+    "seo": {
+      "title": "Bergabung — KSPM UNIPI",
+      "description": "Tidak perlu pengalaman investing sebelumnya. Yang kamu butuhkan adalah rasa ingin tahu, komitmen belajar, dan semangat berkolaborasi bersama anggota KSPM UNIPI.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "bergabung",
+    "status": "published",
+    "title": "Bergabung",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477934"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aa91"
+    },
+    "seedKey": "page:not-found",
+    "content": {
+      "eyebrow": "404",
+      "title": "Halaman tidak ditemukan.",
+      "description": "Tautan yang kamu buka mungkin sudah dipindahkan atau tidak pernah ada. Kembali ke beranda untuk melanjutkan."
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459366"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "description": "Tautan yang kamu buka mungkin sudah dipindahkan atau tidak pernah ada. Kembali ke beranda untuk melanjutkan.",
+    "isSystem": true,
+    "order": {
+      "$numberInt": "10"
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "route": "/404",
+    "seo": {
+      "title": "Halaman 404 — KSPM UNIPI",
+      "description": "Tautan yang kamu buka mungkin sudah dipindahkan atau tidak pernah ada. Kembali ke beranda untuk melanjutkan.",
+      "image": "/images/banners/hero-bg.jpg",
+      "noIndex": false
+    },
+    "slug": "not-found",
+    "status": "published",
+    "title": "Halaman 404",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184477993"
+      }
+    },
+    "updatedBy": null
+  }
+]

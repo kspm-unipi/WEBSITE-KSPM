@@ -1,0 +1,290 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa8"
+    },
+    "seedKey": "leader:raisa-aulia-nafisa",
+    "bio": "Memimpin arah organisasi dan memastikan setiap program berjalan selaras dengan visi KSPM UNIPI.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459933"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Inti",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Raisa Aulia Nafisa",
+    "order": {
+      "$numberInt": "1"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/raisa-aulia-nafisa.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Ketua Umum",
+    "slug": "raisa-aulia-nafisa",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478578"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaa9"
+    },
+    "seedKey": "leader:fajar-ramadhan",
+    "bio": "Mendampingi ketua umum dan mengoordinasikan pelaksanaan program lintas divisi.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459957"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Inti",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Fajar Ramadhan",
+    "order": {
+      "$numberInt": "2"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/fajar-ramadhan.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Wakil Ketua Umum",
+    "slug": "fajar-ramadhan",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478598"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaaa"
+    },
+    "seedKey": "leader:nabila-putri-zahra",
+    "bio": "Mengelola administrasi organisasi, arsip kegiatan, dan komunikasi internal kepengurusan.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184459980"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Inti",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Nabila Putri Zahra",
+    "order": {
+      "$numberInt": "3"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/nabila-putri-zahra.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Sekretaris Umum",
+    "slug": "nabila-putri-zahra",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478618"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaab"
+    },
+    "seedKey": "leader:rizky-maulana-akbar",
+    "bio": "Bertanggung jawab atas perencanaan anggaran dan pengelolaan keuangan organisasi.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460002"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Inti",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Rizky Maulana Akbar",
+    "order": {
+      "$numberInt": "4"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/rizky-maulana-akbar.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Bendahara Umum",
+    "slug": "rizky-maulana-akbar",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478642"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaac"
+    },
+    "seedKey": "leader:dinda-ayu-lestari",
+    "bio": "Merancang kurikulum kelas, riset pasar, dan materi edukasi untuk anggota KSPM UNIPI.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460026"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Edukasi & Riset",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Dinda Ayu Lestari",
+    "order": {
+      "$numberInt": "5"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/dinda-ayu-lestari.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Kepala Divisi Edukasi & Riset",
+    "slug": "dinda-ayu-lestari",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478666"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaad"
+    },
+    "seedKey": "leader:bagas-prasetyo",
+    "bio": "Mengembangkan program pendampingan anggota, mentoring, dan evaluasi pembelajaran.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460049"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Pengembangan Anggota",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Bagas Prasetyo",
+    "order": {
+      "$numberInt": "6"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/bagas-prasetyo.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Kepala Divisi Pengembangan Anggota",
+    "slug": "bagas-prasetyo",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478688"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005775509e07a6edc3aaae"
+    },
+    "seedKey": "leader:salsabila-rahma",
+    "bio": "Mengelola kanal informasi, desain kampanye, dan dokumentasi seluruh kegiatan organisasi.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460071"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Media & Informasi",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Salsabila Rahma",
+    "order": {
+      "$numberInt": "7"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/salsabila-rahma.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Kepala Divisi Media & Informasi",
+    "slug": "salsabila-rahma",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478710"
+      }
+    },
+    "updatedBy": null
+  },
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aaaf"
+    },
+    "seedKey": "leader:aditya-nugraha",
+    "bio": "Membangun relasi dengan komunitas pasar modal, praktisi, dan mitra kolaborasi kampus.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460096"
+      }
+    },
+    "createdBy": null,
+    "deletedAt": null,
+    "division": "Hubungan Eksternal",
+    "instagram": "https://www.instagram.com/kspm.unipi/",
+    "name": "Aditya Nugraha",
+    "order": {
+      "$numberInt": "8"
+    },
+    "period": "2025/2026",
+    "photo": "/images/leadership/aditya-nugraha.jpg",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795184456416"
+      }
+    },
+    "role": "Kepala Divisi Hubungan Eksternal",
+    "slug": "aditya-nugraha",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795184478733"
+      }
+    },
+    "updatedBy": null
+  }
+]

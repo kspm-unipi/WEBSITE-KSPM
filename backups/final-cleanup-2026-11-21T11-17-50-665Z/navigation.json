@@ -1,0 +1,104 @@
+[
+  {
+    "_id": {
+      "$oid": "6b005776509e07a6edc3aab9"
+    },
+    "seedKey": "navigation:main",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795184460377"
+      }
+    },
+    "createdBy": null,
+    "cta": {
+      "label": "Bergabung",
+      "href": "/bergabung",
+      "visible": true
+    },
+    "deletedAt": null,
+    "items": [
+      {
+        "label": "Beranda",
+        "href": "/",
+        "order": {
+          "$numberInt": "0"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Tentang",
+        "href": "/tentang",
+        "order": {
+          "$numberInt": "1"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Pengurus",
+        "href": "/pengurus",
+        "order": {
+          "$numberInt": "2"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Program",
+        "href": "/program-kerja",
+        "order": {
+          "$numberInt": "3"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Kegiatan",
+        "href": "/kegiatan",
+        "order": {
+          "$numberInt": "4"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Artikel",
+        "href": "/artikel",
+        "order": {
+          "$numberInt": "5"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Galeri",
+        "href": "/galeri",
+        "order": {
+          "$numberInt": "6"
+        },
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Kontak",
+        "href": "/kontak",
+        "order": {
+          "$numberInt": "7"
+        },
+        "visible": true,
+        "children": []
+      }
+    ],
+    "key": "main",
+    "status": "published",
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795259080217"
+      }
+    },
+    "updatedBy": {
+      "$oid": "6b005c35be198e6251f83121"
+    }
+  }
+]
