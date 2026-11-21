@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import { authConfig } from "./auth.config";
@@ -12,6 +12,37 @@ import {
 import { logActivity } from "@/lib/auth/audit";
 import { getClientIp, getUserAgent } from "@/lib/auth/request";
 import type { AdminRole } from "@/lib/validation/common";
+
+type LoginErrorCode =
+  | "invalid_credentials"
+  | "inactive_account"
+  | "rate_limited"
+  | "db_unavailable"
+  | "server_config";
+
+class LoginSignInError extends CredentialsSignin {
+  constructor(code: LoginErrorCode) {
+    super();
+    this.code = code;
+  }
+}
+
+let envLogged = false;
+
+/** Log sekali per instance: hanya status ada/tidak, tanpa nilai rahasia. */
+function logAuthEnvironment() {
+  if (envLogged) return;
+  envLogged = true;
+
+  console.info("[auth] runtime config", {
+    mongoUriSet: Boolean(process.env.MONGODB_URI?.trim()),
+    secretSet: Boolean(
+      process.env.AUTH_SECRET?.trim() || process.env.NEXTAUTH_SECRET?.trim(),
+    ),
+    dbName: process.env.MONGODB_DB?.trim() || "kspm_unipi",
+    nodeEnv: process.env.NODE_ENV,
+  });
+}
 
 const credentialsSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -28,8 +59,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, request) {
+        logAuthEnvironment();
+
         const parsed = credentialsSchema.safeParse(credentials);
-        if (!parsed.success) return null;
+        if (!parsed.success) {
+          throw new LoginSignInError("invalid_credentials");
+        }
 
         const { email, password } = parsed.data;
         const ip = getClientIp(request);
@@ -48,7 +83,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               request,
               reason: "blocked",
             });
-            return null;
+            throw new LoginSignInError("rate_limited");
           }
 
           const admin = await AdminModel.findOne({
@@ -67,7 +102,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               request,
               reason: "invalid",
             });
-            return null;
+            throw new LoginSignInError("invalid_credentials");
           }
 
           const passwordValid = await verifyPassword(
@@ -83,7 +118,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               request,
               reason: "invalid",
             });
-            return null;
+            throw new LoginSignInError("invalid_credentials");
           }
 
           if (!admin.isActive || admin.status !== "published") {
@@ -94,7 +129,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               request,
               reason: "inactive",
             });
-            return null;
+            throw new LoginSignInError("inactive_account");
           }
 
           await AdminModel.updateOne(
@@ -124,11 +159,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             tokenVersion: admin.tokenVersion ?? 0,
           };
         } catch (error) {
-          console.error(
-            "[auth] login gagal diproses:",
-            error instanceof Error ? error.message : "unknown",
+          if (error instanceof CredentialsSignin) throw error;
+
+          const message =
+            error instanceof Error ? error.message : "kesalahan tidak diketahui";
+          console.error("[auth] login gagal diproses:", message);
+
+          const isConfigError =
+            /MONGODB_URI|belum diset|MongoParseError|MissingSecret/i.test(
+              message,
+            );
+          throw new LoginSignInError(
+            isConfigError ? "server_config" : "db_unavailable",
           );
-          return null;
         }
       },
     }),

@@ -20,7 +20,7 @@ const cached: MongooseCache =
 globalWithMongoose.__kspmMongoose = cached;
 
 function getMongoUri(): string {
-  const uri = process.env.MONGODB_URI;
+  const uri = process.env.MONGODB_URI?.trim();
 
   if (!uri) {
     throw new Error(
@@ -44,7 +44,7 @@ export async function connectToDatabase(): Promise<Mongoose> {
     const uri = getMongoUri();
 
     cached.promise = mongoose.connect(uri, {
-      dbName: process.env.MONGODB_DB ?? DEFAULT_DB_NAME,
+      dbName: process.env.MONGODB_DB?.trim() || DEFAULT_DB_NAME,
       serverSelectionTimeoutMS: 10_000,
       maxPoolSize: 10,
       bufferCommands: false,

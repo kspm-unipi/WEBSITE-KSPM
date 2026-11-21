@@ -7,7 +7,13 @@ import type { AdminRole } from "@/lib/validation/common";
  * mengarah ke localhost. Abaikan URL lokal saat berjalan di production agar
  * host diambil dari request (trustHost).
  */
-function dropLocalhostAuthUrl() {
+function sanitizeAuthEnv() {
+  for (const key of ["AUTH_SECRET", "NEXTAUTH_SECRET"] as const) {
+    if (process.env[key] !== undefined && process.env[key]?.trim() === "") {
+      delete process.env[key];
+    }
+  }
+
   if (process.env.NODE_ENV !== "production") return;
 
   for (const key of ["AUTH_URL", "NEXTAUTH_URL"] as const) {
@@ -30,10 +36,13 @@ function dropLocalhostAuthUrl() {
   }
 }
 
-dropLocalhostAuthUrl();
+sanitizeAuthEnv();
 
 const secureCookies = process.env.NODE_ENV === "production";
-const authSecret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
+const authSecret =
+  process.env.AUTH_SECRET?.trim() ||
+  process.env.NEXTAUTH_SECRET?.trim() ||
+  undefined;
 
 /**
  * Konfigurasi dasar yang aman untuk Edge (dipakai middleware).

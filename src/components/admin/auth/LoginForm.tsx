@@ -6,7 +6,26 @@ import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { AlertCircle, Eye, EyeOff, Loader2, LogIn } from "lucide-react";
 
-export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
+const loginErrorMessages: Record<string, string> = {
+  invalid_credentials:
+    "Email atau password salah. Pastikan memakai password terbaru.",
+  inactive_account:
+    "Akun admin ditemukan tetapi tidak aktif atau belum dipublikasikan. Hubungi Super Admin.",
+  rate_limited:
+    "Terlalu banyak percobaan gagal. Tunggu sekitar 15 menit lalu coba lagi.",
+  server_config:
+    "Konfigurasi server di hosting belum lengkap (environment variable), sehingga login belum bisa diproses.",
+  db_unavailable:
+    "Server tidak dapat terhubung ke database MongoDB. Periksa MONGODB_URI dan Network Access Atlas untuk Netlify.",
+};
+
+export function LoginForm({
+  callbackUrl,
+  configIssues = [],
+}: {
+  callbackUrl: string;
+  configIssues?: string[];
+}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,8 +46,10 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
       });
 
       if (!result || result.error) {
+        const code = result?.code ?? "";
         setError(
-          "Email atau password salah, atau akun sedang dinonaktifkan. Coba lagi.",
+          loginErrorMessages[code] ??
+            "Email atau password salah, atau akun sedang dinonaktifkan. Coba lagi.",
         );
         setLoading(false);
         return;
@@ -44,6 +65,21 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      {configIssues.length ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[12.5px] leading-relaxed text-amber-800"
+        >
+          <strong className="font-semibold">
+            Konfigurasi server belum lengkap.
+          </strong>{" "}
+          Variabel berikut tidak tersedia saat runtime:{" "}
+          <span className="font-semibold">{configIssues.join(", ")}</span>.
+          Login tidak akan berhasil sampai variabel tersebut diset di
+          environment hosting (scope Functions/runtime).
+        </div>
+      ) : null}
+
       {error ? (
         <div
           role="alert"
