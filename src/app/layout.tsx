@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
@@ -9,17 +9,22 @@ import { themeStyleVariables } from "@/lib/theme-css";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const sans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
+  style: "normal",
   display: "swap",
+  variable: "--font-sans",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const display = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
+const display = localFont({
+  src: "./fonts/sora-latin.woff2",
+  weight: "100 800",
+  style: "normal",
   display: "swap",
+  variable: "--font-display",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 /** Halaman publik memakai ISR; perubahan dari admin memicu revalidatePath. */
