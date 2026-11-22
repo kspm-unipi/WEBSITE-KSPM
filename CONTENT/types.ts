@@ -125,13 +125,67 @@ export interface TimelineItem {
   year: string;
   title: string;
   description: string;
+  image?: string;
+  imagePublicId?: string;
+  imageAlt?: string;
 }
+
+export interface MissionItem {
+  text: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+export interface AboutDirectionStep {
+  title: string;
+  description: string;
+}
+
+export interface AboutDirection {
+  eyebrow: string;
+  title: string;
+  description: string;
+  goalTitle: string;
+  goalDescription: string;
+  goals: string[];
+  stepsTitle: string;
+  steps: AboutDirectionStep[];
+}
+
+export interface AboutCtaContent {
+  eyebrow: string;
+  title: string;
+  highlight: string;
+  description: string;
+  buttonLabel: string;
+  buttonHref: string;
+}
+
+export type AboutSectionKey =
+  | "story"
+  | "visionMission"
+  | "direction"
+  | "values"
+  | "timeline"
+  | "cta";
 
 export interface PageIntro {
   eyebrow: string;
   title: string;
   highlight?: string;
   description: string;
+}
+
+export type AboutIntroIcon = "none" | "sparkles" | "trending-up" | "target" | "book";
+
+export interface AboutIntro extends PageIntro {
+  subtitle?: string;
+  image?: string;
+  imagePublicId?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  icon?: AboutIntroIcon;
+  cta?: { label: string; href: string };
 }
 
 export interface SectionIntro {
@@ -234,7 +288,7 @@ export interface GalleryPage {
 }
 
 export interface AboutContent {
-  intro: PageIntro;
+  intro: AboutIntro;
   eyebrow: string;
   title: string;
   highlight: string;
@@ -243,12 +297,32 @@ export interface AboutContent {
   imagePublicId?: string;
   imageAlt: string;
   imageCaption: string;
+  badgeTitle?: string;
+  badgeDescription?: string;
+  storyCtaPrimary?: { label: string; href: string };
+  storyCtaSecondary?: { label: string; href: string };
   vision: string;
-  mission: string[];
+  visionLabel?: string;
+  visionTitle?: string;
+  visionImage?: string;
+  visionImagePublicId?: string;
+  visionImageAlt?: string;
+  visionImageCaption?: string;
+  mission: (string | MissionItem)[];
+  missionLabel?: string;
+  missionTitle?: string;
   values: ValueItem[];
+  valuesEyebrow?: string;
+  valuesTitle?: string;
+  valuesHighlight?: string;
+  valuesDescription?: string;
   timeline: TimelineItem[];
   timelineTitle: string;
   timelineDescription: string;
+  timelineEyebrow?: string;
+  direction?: AboutDirection;
+  cta?: AboutCtaContent;
+  sectionOrder?: AboutSectionKey[];
   quote: {
     text: string;
     name: string;

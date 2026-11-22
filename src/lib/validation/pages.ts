@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { aboutSectionKeys } from "../about-content.ts";
 import {
   assetPathSchema,
   contentStatusSchema,
@@ -92,28 +93,120 @@ export const valueItemSchema = z.object({
   icon: z.enum(["integrity", "innovation", "collaboration", "professionalism"]),
 });
 
+/** Aset opsional: boleh kosong, path lokal, atau URL Cloudinary. */
+const optionalAssetSchema = z.union([assetPathSchema, z.literal("")]).optional();
+
+export const missionItemSchema = z.union([
+  z.string().trim().min(1).max(600),
+  z.object({
+    text: z.string().trim().min(1).max(600),
+    image: optionalAssetSchema,
+    imageAlt: z.string().trim().max(300).optional(),
+  }),
+]);
+
 export const timelineItemSchema = z.object({
   year: z.string().trim().min(1).max(20),
   title: z.string().trim().min(1).max(160),
   description: z.string().trim().min(1).max(600),
+  image: optionalAssetSchema,
+  imagePublicId: z.string().trim().max(300).optional(),
+  imageAlt: z.string().trim().max(300).optional(),
+});
+
+export const aboutLinkSchema = z.object({
+  label: z.string().trim().min(1).max(60),
+  href: urlPathSchema,
+});
+
+export const aboutDirectionStepSchema = z.object({
+  title: z.string().trim().min(1).max(160),
+  description: z.string().trim().min(1).max(600),
+});
+
+export const aboutDirectionSchema = z.object({
+  eyebrow: z.string().trim().min(1).max(80),
+  title: z.string().trim().min(1).max(300),
+  description: z.string().trim().min(1).max(1200),
+  goalTitle: z.string().trim().min(1).max(160),
+  goalDescription: z.string().trim().min(1).max(1200),
+  goals: z.array(z.string().trim().min(1).max(600)).min(1).max(12),
+  stepsTitle: z.string().trim().min(1).max(160),
+  steps: z.array(aboutDirectionStepSchema).min(1).max(12),
+});
+
+export const aboutCtaSchema = z.object({
+  eyebrow: z.string().trim().min(1).max(80),
+  title: z.string().trim().min(1).max(300),
+  highlight: z.string().trim().max(120),
+  description: z.string().trim().min(1).max(600),
+  buttonLabel: z.string().trim().min(1).max(60),
+  buttonHref: urlPathSchema,
+});
+
+export const aboutIntroIconSchema = z.enum([
+  "none",
+  "sparkles",
+  "trending-up",
+  "target",
+  "book",
+]);
+
+const aboutIntroCtaSchema = z
+  .object({
+    label: z.string().trim().max(60),
+    href: z.union([urlPathSchema, z.literal("")]),
+  })
+  .refine((cta) => (!cta.label && !cta.href) || Boolean(cta.label && cta.href), {
+    message: "Lengkapi teks dan tautan tombol CTA intro, atau kosongkan keduanya.",
+  });
+
+export const aboutIntroSchema = pageIntroSchema.extend({
+  subtitle: z.string().trim().max(300).optional(),
+  image: z.union([assetPathSchema, z.literal("")]).optional(),
+  imagePublicId: z.string().trim().max(300).optional(),
+  imageAlt: z.string().trim().max(300).optional(),
+  imageCaption: z.string().trim().max(160).optional(),
+  icon: aboutIntroIconSchema.optional(),
+  cta: aboutIntroCtaSchema.optional(),
 });
 
 export const aboutContentSchema = z.object({
-  intro: pageIntroSchema,
+  intro: aboutIntroSchema,
   eyebrow: z.string().trim().min(1).max(80),
   title: z.string().trim().min(3).max(300),
   highlight: z.string().trim().max(120),
   paragraphs: z.array(z.string().trim().min(10)).min(1),
-  image: assetPathSchema,
+  image: z.union([assetPathSchema, z.literal("")]),
   imagePublicId: z.string().trim().max(300).optional(),
   imageAlt: z.string().trim().min(1).max(300),
   imageCaption: z.string().trim().max(160),
+  badgeTitle: z.string().trim().max(80).optional(),
+  badgeDescription: z.string().trim().max(160).optional(),
+  storyCtaPrimary: aboutLinkSchema.optional(),
+  storyCtaSecondary: aboutLinkSchema.optional(),
   vision: z.string().trim().min(10),
-  mission: z.array(z.string().trim().min(10)).min(1),
+  visionLabel: z.string().trim().max(40).optional(),
+  visionTitle: z.string().trim().max(200).optional(),
+  visionImage: optionalAssetSchema,
+  visionImagePublicId: z.string().trim().max(300).optional(),
+  visionImageAlt: z.string().trim().max(300).optional(),
+  visionImageCaption: z.string().trim().max(160).optional(),
+  mission: z.array(missionItemSchema).min(1),
+  missionLabel: z.string().trim().max(40).optional(),
+  missionTitle: z.string().trim().max(200).optional(),
   values: z.array(valueItemSchema).min(1),
+  valuesEyebrow: z.string().trim().max(80).optional(),
+  valuesTitle: z.string().trim().max(200).optional(),
+  valuesHighlight: z.string().trim().max(120).optional(),
+  valuesDescription: z.string().trim().max(600).optional(),
   timeline: z.array(timelineItemSchema).min(1),
   timelineTitle: z.string().trim().min(1).max(160),
   timelineDescription: z.string().trim().min(10).max(600),
+  timelineEyebrow: z.string().trim().max(80).optional(),
+  direction: aboutDirectionSchema.optional(),
+  cta: aboutCtaSchema.optional(),
+  sectionOrder: z.array(z.enum(aboutSectionKeys)).optional(),
   quote: z.object({
     text: z.string().trim().min(10),
     name: z.string().trim().min(2).max(120),

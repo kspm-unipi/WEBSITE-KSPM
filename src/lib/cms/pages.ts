@@ -24,6 +24,7 @@ import { leadershipPage as fallbackLeadershipPage } from "@content/02-LEADERSHIP
 import { galleryPage as fallbackGalleryPage } from "@content/04-GALLERY/gallery";
 import { contactPage as fallbackContactPage } from "@content/09-PAGES/contact-page";
 import { joinPage as fallbackJoinPage } from "@content/09-PAGES/join-page";
+import { normalizeAboutSectionOrder } from "../about-content";
 import { connectToDatabase } from "../mongodb";
 import { toPlainValue } from "../plain";
 import { normalizeSectionDesign, type SectionDesign } from "../section-design";
@@ -72,8 +73,43 @@ async function readPageContent<T>(
   return fallback;
 }
 
-export function getAboutContent(): Promise<AboutContent> {
-  return readPageContent("tentang", aboutContentSchema, fallbackAbout);
+/**
+ * Dokumen halaman yang tersimpan bisa berasal dari versi lama (tanpa field
+ * baru). Nilai yang belum ada diisi dari konten bawaan agar halaman publik
+ * dan editor selalu menerima struktur lengkap.
+ */
+export function mergeAboutContent(stored: AboutContent | null): AboutContent {
+  if (!stored) return fallbackAbout;
+
+  const direction =
+    stored.direction && fallbackAbout.direction
+      ? { ...fallbackAbout.direction, ...stored.direction }
+      : (stored.direction ?? fallbackAbout.direction);
+
+  const cta =
+    stored.cta && fallbackAbout.cta
+      ? { ...fallbackAbout.cta, ...stored.cta }
+      : (stored.cta ?? fallbackAbout.cta);
+
+  return {
+    ...fallbackAbout,
+    ...stored,
+    intro: { ...fallbackAbout.intro, ...stored.intro },
+    storyCtaPrimary: stored.storyCtaPrimary ?? fallbackAbout.storyCtaPrimary,
+    storyCtaSecondary: stored.storyCtaSecondary ?? fallbackAbout.storyCtaSecondary,
+    direction,
+    cta,
+    sectionOrder: normalizeAboutSectionOrder(stored.sectionOrder),
+  };
+}
+
+export async function getAboutContent(): Promise<AboutContent> {
+  const stored = await readPageContent(
+    "tentang",
+    aboutContentSchema,
+    fallbackAbout,
+  );
+  return mergeAboutContent(stored);
 }
 
 export function getArticlesPage(): Promise<ArticlesPage> {

@@ -11,13 +11,16 @@ import {
   normalizeSectionDesign,
   type SectionDesign,
 } from "@/lib/section-design";
-import { PageModel } from "@/models/Page";
+import { PageModel, type PageDoc } from "@/models/Page";
 import { PageSectionModel } from "@/models/PageSection";
 import { RevisionModel, type RevisionAction } from "@/models/Revision";
 import {
+  aboutContentSchema,
   sectionContentSchemas,
   type PageSectionType,
 } from "@/lib/validation/pages";
+import { mergeAboutContent } from "@/lib/cms/pages";
+import type { AboutContent } from "@content/types";
 import type { ContentStatus } from "@/lib/validation/common";
 import type { ZodTypeAny } from "zod";
 
@@ -182,6 +185,44 @@ export async function getPageDetail(pageId: string): Promise<PageDetail> {
       noIndex: Boolean(page.seo?.noIndex),
     },
     editHref: `/admin/halaman/${String(page._id)}`,
+  };
+}
+
+export interface AboutPageEditorData {
+  id: string;
+  title: string;
+  route: string;
+  status: ContentStatus;
+  publishedAt: string;
+  content: AboutContent;
+}
+
+/**
+ * Data halaman Tentang untuk editor khusus, termasuk konten draft.
+ * Nilai yang belum tersimpan diisi dari konten bawaan.
+ */
+export async function getAboutPageEditorData(): Promise<AboutPageEditorData | null> {
+  await connectToDatabase();
+
+  const page = await PageModel.findOne({ slug: "tentang", deletedAt: null })
+    .select("title route status publishedAt content")
+    .lean<
+      Pick<PageDoc, "title" | "route" | "status" | "publishedAt" | "content"> & {
+        _id: mongoose.Types.ObjectId;
+      }
+    >();
+
+  if (!page) return null;
+
+  const parsed = aboutContentSchema.safeParse(page.content ?? {});
+
+  return {
+    id: String(page._id),
+    title: page.title,
+    route: page.route,
+    status: page.status,
+    publishedAt: page.publishedAt ? new Date(page.publishedAt).toISOString() : "",
+    content: mergeAboutContent(parsed.success ? parsed.data : null),
   };
 }
 

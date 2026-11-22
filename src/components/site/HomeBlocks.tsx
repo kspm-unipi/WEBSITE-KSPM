@@ -441,12 +441,14 @@ export function CtaBlock({
   whatsapp,
   className,
   design,
+  action,
 }: {
   cta: SiteSettings["cta"];
   labels: SiteSettings["labels"];
   whatsapp: string;
   className?: string;
   design?: SectionDesign;
+  action?: { label: string; href: string };
 }) {
   const waUrl = buildWhatsAppUrl(whatsapp, cta.whatsappMessage);
   const d = resolved(design);
@@ -484,8 +486,11 @@ export function CtaBlock({
               </div>
 
               <div className={cn("flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row", "section-actions")}>
-                <Link href="/bergabung" className={buttonClass("primary", "lg")}>
-                  {labels.joinCta}
+                <Link
+                  href={action?.href ?? "/bergabung"}
+                  className={buttonClass("primary", "lg")}
+                >
+                  {action?.label ?? labels.joinCta}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a

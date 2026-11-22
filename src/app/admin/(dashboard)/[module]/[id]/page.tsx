@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { requirePermission } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
@@ -28,6 +28,10 @@ export default async function AdminModuleEditPage({ params }: PageProps) {
 
   const record = await getContentRecord(module, id).catch(() => null);
   if (!record) notFound();
+
+  if (module === "halaman" && record.slug === "tentang") {
+    redirect("/admin/halaman-tentang");
+  }
 
   const readOnly = !can(user.role, permissionForModule(module, "update"));
 
