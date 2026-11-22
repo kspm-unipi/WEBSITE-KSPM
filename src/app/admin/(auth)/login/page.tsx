@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthShell } from "@/components/admin/auth/AuthShell";
 import { LoginForm } from "@/components/admin/auth/LoginForm";
+import { mongoUriIssues } from "@/lib/mongodb-config";
 
 export const metadata: Metadata = {
   title: "Masuk Dashboard",
@@ -14,9 +15,8 @@ function safeCallback(value: string | undefined): string {
 }
 
 function missingRuntimeConfig(): string[] {
-  const missing: string[] = [];
+  const missing = mongoUriIssues();
 
-  if (!process.env.MONGODB_URI?.trim()) missing.push("MONGODB_URI");
   if (
     !(process.env.AUTH_SECRET?.trim() || process.env.NEXTAUTH_SECRET?.trim())
   ) {

@@ -15,6 +15,12 @@ const loginErrorMessages: Record<string, string> = {
     "Terlalu banyak percobaan gagal. Tunggu sekitar 15 menit lalu coba lagi.",
   server_config:
     "Konfigurasi server di hosting belum lengkap (environment variable), sehingga login belum bisa diproses.",
+  db_dns:
+    "Host MongoDB Atlas tidak ditemukan (DNS/SRV). Pastikan cluster Atlas aktif dan MONGODB_URI benar.",
+  db_network:
+    "Server Netlify tidak bisa menjangkau MongoDB Atlas (koneksi ditolak/timeout). Tambahkan IP keluar Netlify ke Atlas Network Access, lalu redeploy.",
+  db_auth:
+    "Autentikasi ke MongoDB Atlas gagal. Periksa username dan password pada MONGODB_URI di environment Netlify.",
   db_unavailable:
     "Server tidak dapat terhubung ke database MongoDB. Periksa MONGODB_URI dan Network Access Atlas untuk Netlify.",
 };

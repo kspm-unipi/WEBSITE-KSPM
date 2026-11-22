@@ -1,11 +1,19 @@
 import "server-only";
 import mongoose, { type Mongoose } from "mongoose";
+import {
+  getMongoDbName,
+  getMongoUriScheme,
+  hasDbNameInUri,
+  mongoUriIssues,
+  normalizeMongoUri,
+} from "@/lib/mongodb-config";
 
-const DEFAULT_DB_NAME = "kspm_unipi";
+const SERVER_SELECTION_TIMEOUT_MS = 8_000;
 
 interface MongooseCache {
   conn: Mongoose | null;
   promise: Promise<Mongoose> | null;
+  loggedConfig: boolean;
 }
 
 // Cache disimpan di globalThis agar koneksi dipakai ulang saat hot reload
@@ -14,21 +22,145 @@ const globalWithMongoose = globalThis as typeof globalThis & {
   __kspmMongoose?: MongooseCache;
 };
 
-const cached: MongooseCache =
-  globalWithMongoose.__kspmMongoose ?? { conn: null, promise: null };
+const cached: MongooseCache = globalWithMongoose.__kspmMongoose ?? {
+  conn: null,
+  promise: null,
+  loggedConfig: false,
+};
 
 globalWithMongoose.__kspmMongoose = cached;
 
-function getMongoUri(): string {
-  const uri = process.env.MONGODB_URI?.trim();
+export class MongoConfigurationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MongoConfigurationError";
+  }
+}
 
-  if (!uri) {
-    throw new Error(
-      "MONGODB_URI belum diset. Tambahkan connection string MongoDB Atlas di .env.local atau environment variables hosting.",
-    );
+export type MongoFailureKind =
+  | "config"
+  | "dns"
+  | "network"
+  | "timeout"
+  | "auth"
+  | "tls"
+  | "unknown";
+
+export interface MongoFailureInfo {
+  kind: MongoFailureKind;
+  name: string;
+  code: string | null;
+  hint: string;
+}
+
+const FAILURE_HINTS: Record<MongoFailureKind, string> = {
+  config:
+    "Environment variable MONGODB_URI tidak valid. Periksa nama variabel, skema mongodb:// atau mongodb+srv://, dan placeholder.",
+  dns: "Host Atlas tidak ditemukan (DNS/SRV). Pastikan cluster Atlas aktif dan host pada MONGODB_URI benar.",
+  network:
+    "Koneksi ke Atlas ditolak atau tidak terjangkau. Tambahkan IP keluar Netlify ke Atlas Network Access.",
+  timeout:
+    "Waktu seleksi server habis. Umumnya IP Netlify belum diizinkan di Atlas Network Access.",
+  auth: "Autentikasi database gagal. Periksa username/password pada MONGODB_URI (tidak dicatat di log).",
+  tls: "Negosiasi TLS/SSL dengan Atlas gagal. Periksa sertifikat dan opsi TLS pada connection string.",
+  unknown: "Penyebab koneksi tidak dikenali. Periksa log fungsi Netlify.",
+};
+
+function readErrorCode(error: unknown): string | null {
+  if (!error || typeof error !== "object") return null;
+
+  const record = error as { code?: unknown; cause?: { code?: unknown } };
+  const candidates = [record.code, record.cause?.code];
+
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.trim()) return candidate;
+    if (typeof candidate === "number" && Number.isFinite(candidate)) {
+      return String(candidate);
+    }
   }
 
-  return uri;
+  return null;
+}
+
+/**
+ * Mengubah error koneksi menjadi klasifikasi aman. Pesan asli tidak pernah
+ * dikembalikan karena dapat memuat URI, username, atau password.
+ */
+export function describeMongoFailure(error: unknown): MongoFailureInfo {
+  if (error instanceof MongoConfigurationError) {
+    return {
+      kind: "config",
+      name: error.name,
+      code: null,
+      hint: FAILURE_HINTS.config,
+    };
+  }
+
+  const name = error instanceof Error ? error.name : "UnknownError";
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  const code = readErrorCode(error);
+  const haystack = `${name} ${code ?? ""} ${message}`.toLowerCase();
+
+  let kind: MongoFailureKind = "unknown";
+
+  if (/enotfound|eai_again|querysrv|getaddrinfo/.test(haystack)) {
+    kind = "dns";
+  } else if (
+    /\b(18|8000)\b/.test(code ?? "") ||
+    /authentication failed|bad auth|auth failed|scram|sasl|invalid credential/.test(
+      haystack,
+    )
+  ) {
+    kind = "auth";
+  } else if (/ssl|tls|certificate|self[- ]signed/.test(haystack)) {
+    kind = "tls";
+  } else if (
+    /econnrefused|ehostunreach|enetunreach|econnreset|connection refused|connection reset/.test(
+      haystack,
+    )
+  ) {
+    kind = "network";
+  } else if (
+    /serverselection|serverselectionerror|timed out|etimedout|timeout/.test(
+      haystack,
+    )
+  ) {
+    kind = "timeout";
+  }
+
+  return { kind, name, code, hint: FAILURE_HINTS[kind] };
+}
+
+function logMongoConfigOnce(uri: string, dbName: string) {
+  if (cached.loggedConfig) return;
+  cached.loggedConfig = true;
+
+  const aliasNames = ["MONGO_URI", "MONGODB_URL", "MONGO_URL", "DATABASE_URL"].filter(
+    (key) => Boolean(process.env[key]?.trim()),
+  );
+
+  console.info("[mongodb] runtime config", {
+    uriVariable: "MONGODB_URI",
+    uriSet: true,
+    uriScheme: getMongoUriScheme(uri),
+    dbNameInUri: hasDbNameInUri(uri),
+    dbName,
+    aliasVariablesDetected: aliasNames.length ? aliasNames : undefined,
+  });
+}
+
+function logConnectionFailure(error: unknown, dbName: string) {
+  const failure = describeMongoFailure(error);
+
+  console.error("[mongodb] koneksi gagal", {
+    kind: failure.kind,
+    name: failure.name,
+    code: failure.code,
+    hint: failure.hint,
+    dbName,
+    uriScheme: getMongoUriScheme(normalizeMongoUri(process.env.MONGODB_URI)),
+    serverSelectionTimeoutMs: SERVER_SELECTION_TIMEOUT_MS,
+  });
 }
 
 /**
@@ -41,14 +173,39 @@ export async function connectToDatabase(): Promise<Mongoose> {
   }
 
   if (!cached.promise) {
-    const uri = getMongoUri();
+    const issues = mongoUriIssues();
 
-    cached.promise = mongoose.connect(uri, {
-      dbName: process.env.MONGODB_DB?.trim() || DEFAULT_DB_NAME,
-      serverSelectionTimeoutMS: 10_000,
-      maxPoolSize: 10,
-      bufferCommands: false,
-    });
+    if (issues.length) {
+      throw new MongoConfigurationError(
+        `Konfigurasi database belum lengkap: ${issues.join(", ")}. Set variabel tersebut pada environment runtime hosting.`,
+      );
+    }
+
+    const uri = normalizeMongoUri(process.env.MONGODB_URI);
+    const dbName = getMongoDbName();
+
+    logMongoConfigOnce(uri, dbName);
+
+    cached.promise = mongoose
+      .connect(uri, {
+        dbName,
+        serverSelectionTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
+        connectTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
+        maxPoolSize: 10,
+        bufferCommands: false,
+      })
+      .then((instance) => {
+        console.info("[mongodb] koneksi berhasil", {
+          dbName,
+          uriScheme: getMongoUriScheme(uri),
+        });
+        return instance;
+      })
+      .catch((error: unknown) => {
+        cached.promise = null;
+        logConnectionFailure(error, dbName);
+        throw error;
+      });
   }
 
   try {

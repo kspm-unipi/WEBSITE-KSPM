@@ -2,7 +2,7 @@ import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import { authConfig } from "./auth.config";
-import { connectToDatabase } from "@/lib/mongodb";
+import { connectToDatabase, describeMongoFailure } from "@/lib/mongodb";
 import { AdminModel, type AdminDoc } from "@/models/Admin";
 import { verifyPassword } from "@/lib/auth/password";
 import {
@@ -18,6 +18,9 @@ type LoginErrorCode =
   | "inactive_account"
   | "rate_limited"
   | "db_unavailable"
+  | "db_dns"
+  | "db_network"
+  | "db_auth"
   | "server_config";
 
 class LoginSignInError extends CredentialsSignin {
@@ -161,17 +164,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         } catch (error) {
           if (error instanceof CredentialsSignin) throw error;
 
-          const message =
-            error instanceof Error ? error.message : "kesalahan tidak diketahui";
-          console.error("[auth] login gagal diproses:", message);
+          const failure = describeMongoFailure(error);
+          console.error("[auth] login gagal diproses", {
+            kind: failure.kind,
+            name: failure.name,
+            code: failure.code,
+            hint: failure.hint,
+          });
 
-          const isConfigError =
-            /MONGODB_URI|belum diset|MongoParseError|MissingSecret/i.test(
-              message,
-            );
-          throw new LoginSignInError(
-            isConfigError ? "server_config" : "db_unavailable",
-          );
+          const code: LoginErrorCode =
+            failure.kind === "config"
+              ? "server_config"
+              : failure.kind === "dns"
+                ? "db_dns"
+                : failure.kind === "auth"
+                  ? "db_auth"
+                  : failure.kind === "network" || failure.kind === "timeout"
+                    ? "db_network"
+                    : "db_unavailable";
+
+          throw new LoginSignInError(code);
         }
       },
     }),
