@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { settings } from "@content/08-SETTINGS";
+import { ADMIN_LOGO_ALT, ADMIN_LOGO_SRC } from "../branding";
 
 interface AuthShellProps {
   title: string;
@@ -26,13 +27,13 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
         />
 
         <div className="relative flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
+          <span className="grid h-14 w-14 place-items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
             <Image
-              src={settings.logo}
-              alt={`Logo ${settings.organizationName}`}
-              width={48}
-              height={48}
-              className="h-full w-full"
+              src={ADMIN_LOGO_SRC}
+              alt={ADMIN_LOGO_ALT}
+              width={56}
+              height={56}
+              className="h-full w-full object-contain"
             />
           </span>
           <span>
@@ -88,13 +89,13 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
       <div className="flex min-h-screen items-center justify-center bg-mist px-5 py-12 sm:px-8">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-navy-950 p-1">
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-950 p-1">
               <Image
-                src={settings.logo}
-                alt={`Logo ${settings.organizationName}`}
-                width={44}
-                height={44}
-                className="h-full w-full"
+                src={ADMIN_LOGO_SRC}
+                alt={ADMIN_LOGO_ALT}
+                width={48}
+                height={48}
+                className="h-full w-full object-contain"
               />
             </span>
             <span>

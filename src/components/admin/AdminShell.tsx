@@ -34,10 +34,10 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { settings } from "@content/08-SETTINGS";
 import { cn } from "@/lib/cn";
 import { roleLabels, type Permission } from "@/lib/auth/permissions";
 import type { AdminRole } from "@/lib/validation/common";
+import { ADMIN_LOGO_ALT, ADMIN_LOGO_SRC } from "./branding";
 import { AdminSearch } from "./AdminSearch";
 
 interface AdminShellUser {
@@ -201,13 +201,13 @@ export function AdminShell({
     <div className="flex h-full flex-col">
       <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 px-5">
         <Link href="/admin" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
             <Image
-              src={settings.logo}
-              alt={`Logo ${settings.organizationName}`}
-              width={40}
-              height={40}
-              className="h-full w-full"
+              src={ADMIN_LOGO_SRC}
+              alt={ADMIN_LOGO_ALT}
+              width={48}
+              height={48}
+              className="h-full w-full object-contain"
             />
           </span>
           <span>

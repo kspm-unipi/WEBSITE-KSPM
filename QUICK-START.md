@@ -163,9 +163,9 @@ logo: "/images/logo/logo-kspm.svg",
 logo: "/images/logo/logo-kspm-2026.svg",
 ```
 
-Logo ini dipakai otomatis di navbar, footer, dan favicon.
+Logo ini dipakai otomatis di navbar, footer, dan data SEO.
 
-Opening intro memakai logo dari `CONTENT/01-HOMEPAGE/intro.ts` (`/images/logo/kspm-unipi.png`) dengan fallback ke logo di atas. Letakkan file logo resmi di path tersebut agar intro menampilkan logo resmi.
+Opening intro memakai logo dari `CONTENT/01-HOMEPAGE/intro.ts` (`/images/logo/kspm-unipi-original.png`, lambang asli tanpa latar putih). Ganti file PNG tersebut untuk memperbarui logo intro.
 
 ---
 

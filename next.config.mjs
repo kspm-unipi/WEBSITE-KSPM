@@ -50,11 +50,20 @@ const nextConfig = {
       });
     }
 
+    const iconCacheHeaders = [
+      { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+    ];
+
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
+      { source: "/favicon.ico", headers: iconCacheHeaders },
+      { source: "/favicon-16x16.png", headers: iconCacheHeaders },
+      { source: "/favicon-32x32.png", headers: iconCacheHeaders },
+      { source: "/apple-touch-icon.png", headers: iconCacheHeaders },
+      { source: "/icons/:path*", headers: iconCacheHeaders },
     ];
   },
 };

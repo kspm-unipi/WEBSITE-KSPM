@@ -1,5 +1,3 @@
-import { contact } from "@content/08-SETTINGS/contact";
-
 /**
  * OPENING INTRO ANIMATION
  *
@@ -8,10 +6,9 @@ import { contact } from "@content/08-SETTINGS/contact";
  * tata letak, ukuran, atau posisi konten apa pun di halaman.
  *
  * Logo:
- * - Simpan logo resmi di public/images/logo/kspm-unipi.png
- * - Ukuran yang disarankan: minimal 512 x 512 px, latar transparan atau putih.
- * - Selama file tersebut belum ada, intro otomatis memakai logo bawaan
- *   (fallbackLogo) agar tidak menampilkan gambar rusak.
+ * - Lambang asli KSPM UNIPI tanpa latar putih:
+ *   public/images/logo/kspm-unipi-original.png
+ * - fallbackLogo hanya dipakai bila file tersebut gagal dimuat.
  */
 export interface IntroConfig {
   /** false = intro tidak pernah tampil. */
@@ -37,8 +34,9 @@ export interface IntroConfig {
 export const intro: IntroConfig = {
   enabled: true,
   duration: 8000,
-  logo: "/images/logo/kspm-unipi.png",
-  fallbackLogo: contact.logo,
+  logo: "/images/logo/kspm-unipi-original.png",
+  fallbackLogo:
+    "https://res.cloudinary.com/xcn40inl/image/upload/v1795336030/tentang/logo-kspm-hd-mwrkpumrqxkf.jpg",
   logoAlt: "Logo resmi KSPM UNIPI",
   eyebrow: "Kelompok Studi Pasar Modal",
   title: "KSPM UNIPI",

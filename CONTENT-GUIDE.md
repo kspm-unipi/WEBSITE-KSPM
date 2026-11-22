@@ -303,7 +303,9 @@ Jangan mengubah `titleTemplate` kecuali diminta pengembang. `%s` akan diganti ot
 
 ### 3.1 Mengganti logo organisasi
 
-Logo dipakai di navbar, footer, favicon, dan data SEO. Semua lokasi tersebut membaca nilai `logo` yang sama di `CONTENT/08-SETTINGS/contact.ts`, jadi cukup mengganti satu nilai atau satu file.
+Logo dipakai di navbar, footer, dan data SEO. Semua lokasi tersebut membaca nilai `logo` yang sama di `CONTENT/08-SETTINGS/contact.ts`, jadi cukup mengganti satu nilai atau satu file.
+
+Favicon, Apple Touch Icon, dan ikon PWA memakai set statis tersendiri di `public/` (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, dan `icons/icon-*.png`) sehingga tidak berubah saat logo navbar diganti.
 
 Opening intro memakai konfigurasi logonya sendiri di `CONTENT/01-HOMEPAGE/intro.ts` agar tidak mengubah tampilan navbar maupun footer.
 
@@ -316,7 +318,7 @@ Opening intro memakai konfigurasi logonya sendiri di `CONTENT/01-HOMEPAGE/intro.
 logo: "/images/logo/logo-kspm.svg",
 ```
 
-**Mengganti logo navbar, footer, dan favicon:**
+**Mengganti logo navbar dan footer:**
 
 1. Simpan logo baru di `public/images/logo/`, misalnya `logo-kspm-2026.svg`.
 2. Buka `CONTENT/08-SETTINGS/contact.ts`.
@@ -329,13 +331,13 @@ Opening intro memakai logo resmi pada path berikut:
 
 ```ts
 // CONTENT/01-HOMEPAGE/intro.ts
-logo: "/images/logo/kspm-unipi.png",
-fallbackLogo: contact.logo,
+logo: "/images/logo/kspm-unipi-original.png",
+fallbackLogo: "<URL lambang asli di Cloudinary>",
 ```
 
-Selama file `public/images/logo/kspm-unipi.png` belum tersedia, intro otomatis memakai `fallbackLogo`. Cukup letakkan file logo resmi di path tersebut agar intro memakai logo resmi tanpa mengubah kode.
+File `public/images/logo/kspm-unipi-original.png` berisi lambang asli KSPM UNIPI dengan latar putih luar yang sudah dibuat transparan. `fallbackLogo` hanya dipakai bila file tersebut gagal dimuat. Ganti logo intro cukup dengan mengganti file PNG tersebut; tidak perlu mengubah kode.
 
-**Catatan penting:** jangan menggambar ulang logo atau mengubah proporsinya. Jika logo punya latar putih, biarkan latarnya tetap ada; intro menempatkan logo di dalam alas putih agar detail tetap jelas di latar gelap.
+**Catatan penting:** jangan menggambar ulang logo atau mengubah proporsinya. Intro menampilkan logo secara `object-fit: contain` di tengah layar sehingga logo tidak terpotong atau gepeng.
 
 **Opening intro:** intro adalah lapisan (overlay) terpisah dari homepage. Logo tampil di tengah layar pada Scene 2 dengan glow gold dan animasi scale-up/fade-in. Total durasi sekitar 8 detik, hanya muncul sekali per sesi browser pada pembukaan pertama, dan bisa dilewati lewat tombol **Lewati Intro** atau tombol `Esc`. Pengguna dengan pengaturan *reduced motion* melihat versi tanpa animasi.
 
@@ -1561,7 +1563,7 @@ Gunakan nama **huruf kecil**, **tanda hubung**, **tanpa spasi**, dan **deskripti
 
 | Jenis gambar | Folder | Contoh nama |
 |---|---|---|
-| Logo | `public/images/logo/` | `logo-kspm.svg` (navbar/footer) dan `kspm-unipi.png` (intro) |
+| Logo | `public/images/logo/` | `logo-kspm.svg` (navbar/footer) dan `kspm-unipi-original.png` (intro) |
 | Banner hero | `public/images/banners/` | `hero-bg-2026.jpg` |
 | Foto hero | `public/images/banners/` | `hero-students-2026.jpg` |
 | Foto pengurus | `public/images/leadership/` | `raisa-aulia-nafisa.jpg` |
