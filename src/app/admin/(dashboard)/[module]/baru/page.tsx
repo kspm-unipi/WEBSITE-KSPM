@@ -4,6 +4,7 @@ import { requirePermission } from "@/lib/auth/session";
 import { getModuleMeta } from "@/lib/admin/content-meta";
 import { canAccessModule, permissionForModule } from "@/lib/admin/module-permissions";
 import { listContent } from "@/lib/admin/content-service";
+import { listPeriodOptions } from "@/lib/admin/period-service";
 import { ContentEditor } from "@/components/admin/content/ContentEditor";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,16 @@ export default async function AdminModuleCreatePage({ params }: PageProps) {
     if (firstItem) redirect(`/admin/navigasi/${firstItem.id}`);
   }
 
+  const fieldOptions =
+    module === "pengurus"
+      ? {
+          period: (await listPeriodOptions({ activeOnly: true })).map((period) => ({
+            value: period.label,
+            label: period.label,
+          })),
+        }
+      : undefined;
+
   return (
     <div className="space-y-5">
       <div>
@@ -46,6 +57,7 @@ export default async function AdminModuleCreatePage({ params }: PageProps) {
 
       <ContentEditor
         moduleKey={meta.key}
+        fieldOptions={fieldOptions}
         can={{
           update: canAccessModule(user.role, module, "create"),
           publish: canAccessModule(user.role, module, "publish"),

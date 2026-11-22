@@ -16,7 +16,7 @@ Semua gambar website disimpan **satu kali** di folder `public/images/`. Data di 
 | Galeri (`04-GALLERY`) | `public/images/gallery/` | `/images/gallery/seminar-panel.jpg` |
 | Kegiatan (`05-EVENTS`) | `public/images/events/` | `/images/events/seminar-nasional.jpg` |
 | Program (`06-PROGRAMS`) | `public/images/programs/` | `/images/programs/sekolah-pasar-modal.jpg` |
-| Logo (`08-SETTINGS`) | `public/images/logo/` | `/images/logo/logo-kspm.svg` |
+| Logo (`08-SETTINGS`) | `public/images/logo/` | `/images/logo/kspm-unipi-original.png` |
 | Logo intro (`01-HOMEPAGE/intro`) | `public/images/logo/` | `/images/logo/kspm-unipi-original.png` |
 | Favicon | `public/` | `/favicon.ico`, `/favicon-16x16.png`, `/favicon-32x32.png` |
 | Apple Touch Icon | `public/` | `/apple-touch-icon.png` |

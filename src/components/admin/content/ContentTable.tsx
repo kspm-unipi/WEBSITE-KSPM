@@ -31,8 +31,9 @@ interface ContentTableProps {
   page: number;
   pageCount: number;
   perPage: number;
-  query: { q: string; status: string; category: string; sort: string; order: string };
+  query: { q: string; status: string; category: string; period: string; sort: string; order: string };
   categoryOptions?: string[];
+  periodOptions?: string[];
   can: { create: boolean; update: boolean; delete: boolean; publish: boolean };
   emptyTitle: string;
 }
@@ -64,6 +65,7 @@ export function ContentTable({
   perPage,
   query,
   categoryOptions,
+  periodOptions,
   can,
   emptyTitle,
 }: ContentTableProps) {
@@ -85,6 +87,7 @@ export function ContentTable({
       q: query.q,
       status: query.status,
       category: query.category,
+      period: query.period,
       sort: query.sort,
       order: query.order,
       page,
@@ -307,6 +310,24 @@ export function ContentTable({
             <option key={option} value={option} />
           ))}
         </datalist>
+
+        {periodOptions && periodOptions.length > 0 ? (
+          <select
+            value={query.period}
+            onChange={(event) =>
+              router.replace(hrefWith({ period: event.target.value, page: 1 }))
+            }
+            className="rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-[12.5px] text-navy-900 outline-none transition focus:border-royal-400"
+            aria-label="Filter periode"
+          >
+            <option value="">Semua periode</option>
+            {periodOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        ) : null}
 
         <select
           value={query.sort}

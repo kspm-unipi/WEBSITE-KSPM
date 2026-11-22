@@ -31,6 +31,7 @@ interface ContentEditorProps {
   publishedAt?: string;
   publicHref?: string | null;
   readOnly?: boolean;
+  fieldOptions?: Record<string, { value: string; label: string }[]>;
   can: { update: boolean; publish: boolean; delete: boolean; restore: boolean };
 }
 
@@ -98,6 +99,7 @@ export function ContentEditor({
   publishedAt,
   publicHref,
   readOnly = false,
+  fieldOptions,
   can,
 }: ContentEditorProps) {
   const meta = getModuleMeta(moduleKey);
@@ -868,7 +870,7 @@ export function ContentEditor({
             className={inputClass}
           >
             <option value="">Pilih…</option>
-            {field.options?.map((option) => (
+            {(fieldOptions?.[field.name] ?? field.options)?.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>

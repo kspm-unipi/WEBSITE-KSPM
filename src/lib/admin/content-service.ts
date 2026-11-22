@@ -28,6 +28,7 @@ import { TestimonialModel } from "@/models/Testimonial";
 import { getModuleMeta, type ContentModuleMeta } from "./content-meta";
 import { findMediaReferences } from "./media-service";
 import { assertModulePermission } from "./module-permissions";
+import { assertLeadershipPeriod } from "./period-service";
 import { assertCustomPageRoute } from "./page-route";
 import {
   articleAdminSchema,
@@ -166,7 +167,7 @@ function runtime(key: string): ModuleRuntime {
         model: LeadershipModel,
         createSchema: leaderAdminSchema,
         updateSchema: leaderAdminSchema.partial(),
-        searchFields: ["name", "role", "division"],
+        searchFields: ["name", "role", "division", "period"],
         sortFields: {
           updated: { updatedAt: -1 },
           created: { createdAt: -1 },
@@ -363,6 +364,9 @@ export async function listContent(
   if (query.status !== "all") filter.status = query.status;
   if (query.category && runtimeModule.categoryField) {
     filter[runtimeModule.categoryField] = query.category;
+  }
+  if (query.period && runtimeModule.meta.key === "pengurus") {
+    filter.period = query.period;
   }
   if (query.q) {
     const regex = new RegExp(escapeRegex(query.q), "i");
@@ -632,6 +636,10 @@ export async function createContent(
   if (data.slug) await ensureUniqueSlug(runtimeModule, String(data.slug));
   validatePageContent(runtimeModule, data);
 
+  if (key === "pengurus") {
+    await assertLeadershipPeriod(String(data.period ?? ""));
+  }
+
   if (key === "navigasi") {
     data.key = "main";
     data.items = normalizeNavigationItems(data.items);
@@ -702,6 +710,10 @@ export async function updateContent(
   }
 
   validatePageContent(runtimeModule, { ...existing, ...data });
+
+  if (key === "pengurus") {
+    await assertLeadershipPeriod(String(data.period ?? existing.period ?? ""));
+  }
 
   if (key === "navigasi" && Array.isArray(data.items)) {
     data.items = normalizeNavigationItems(data.items);

@@ -241,7 +241,7 @@ export function SettingsManager({ initial }: SettingsManagerProps) {
             <div className="flex items-center gap-3">
               {settings.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={settings.logo} alt="Logo" className="h-12 w-12 rounded-xl bg-white/10 p-1" />
+                <img src={settings.logo} alt="Logo" className="h-12 w-12 rounded-xl bg-white/10 object-contain p-0" />
               ) : null}
               <div>
                 <p className="font-display text-[18px] font-bold text-white">

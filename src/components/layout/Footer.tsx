@@ -37,13 +37,15 @@ export async function Footer() {
         <div className="grid gap-12 pb-14 lg:grid-cols-[1.4fr_0.7fr_0.7fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 p-0 ring-1 ring-white/15">
                 <Image
                   src={settings.logo}
                   alt={`Logo ${settings.organizationName}`}
-                  width={48}
-                  height={48}
-                  className="h-full w-full"
+                  width={96}
+                  height={96}
+                  sizes="48px"
+                  quality={100}
+                  className="h-full w-full object-contain"
                 />
               </span>
               <span>

@@ -69,7 +69,7 @@ export function Navbar({ settings, links, cta }: NavbarProps) {
         >
           <span
             className={cn(
-              "grid h-11 w-11 shrink-0 place-items-center rounded-xl p-1 transition-all duration-300",
+              "grid h-12 w-12 shrink-0 place-items-center rounded-xl p-0 transition-all duration-300",
               solid
                 ? "bg-navy-950 ring-1 ring-navy-900/10"
                 : "bg-white/10 ring-1 ring-white/20 backdrop-blur",
@@ -78,9 +78,11 @@ export function Navbar({ settings, links, cta }: NavbarProps) {
             <Image
               src={settings.logo}
               alt={`Logo ${settings.organizationName}`}
-              width={44}
-              height={44}
-              className="h-full w-full"
+              width={96}
+              height={96}
+              sizes="48px"
+              quality={100}
+              className="h-full w-full object-contain"
               priority
             />
           </span>

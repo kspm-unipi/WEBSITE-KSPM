@@ -6,7 +6,11 @@ export {
   getUpcomingEvents,
 } from "./events";
 export { getPrograms } from "./programs";
-export { getLeaders } from "./leadership";
+export {
+  getFeaturedLeaders,
+  getLeadershipPeriods,
+  getLeaders,
+} from "./leadership";
 export { getTestimonials } from "./testimonials";
 export { getPartners } from "./partners";
 export { getGalleryAlbums } from "./gallery";

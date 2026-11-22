@@ -17,8 +17,8 @@ import {
   getAboutContent,
   getEvents,
   getGalleryAlbums,
+  getFeaturedLeaders,
   getHomeSections,
-  getLeaders,
   getPartners,
   getPrograms,
   getPublishedArticles,
@@ -66,7 +66,7 @@ export default async function HomePage() {
     home,
     about,
     programs,
-    leaders,
+    featuredLeaders,
     events,
     upcomingEvents,
     galleryAlbums,
@@ -80,7 +80,7 @@ export default async function HomePage() {
     getHomeSections(),
     getAboutContent(),
     getPrograms(),
-    getLeaders(),
+    getFeaturedLeaders(),
     getEvents(),
     getUpcomingEvents(),
     getGalleryAlbums(),
@@ -96,7 +96,6 @@ export default async function HomePage() {
     .filter((program) => program.visible)
     .sort((a, b) => a.order - b.order)
     .slice(0, 3);
-  const featuredLeaders = [...leaders].sort((a, b) => a.order - b.order).slice(0, 4);
   const latestArticles = publishedArticles.slice(0, 3);
   const pastEventCount = events.filter((event) => event.status === "completed").length;
 

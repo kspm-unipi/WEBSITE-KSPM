@@ -154,7 +154,7 @@ Simpan, lalu buka `/kegiatan`.
 **Sebelum:**
 
 ```ts
-logo: "/images/logo/logo-kspm.svg",
+logo: "/images/logo/kspm-unipi-original.png",
 ```
 
 **Sesudah:**

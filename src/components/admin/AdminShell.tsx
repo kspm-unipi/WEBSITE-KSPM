@@ -11,6 +11,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   CalendarDays,
+  CalendarRange,
   ChevronDown,
   ChevronRight,
   ExternalLink,
@@ -89,6 +90,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { label: "Kegiatan", href: "/admin/kegiatan", icon: CalendarDays, permission: "content.read" },
       { label: "Program Kerja", href: "/admin/program-kerja", icon: BriefcaseBusiness, permission: "content.read" },
       { label: "Pengurus", href: "/admin/pengurus", icon: Users, permission: "content.read" },
+      { label: "Periode Kepengurusan", href: "/admin/periode", icon: CalendarRange, permission: "content.read" },
       { label: "Galeri", href: "/admin/galeri", icon: Images, permission: "content.read" },
       { label: "Testimoni", href: "/admin/testimoni", icon: MessageSquareQuote, permission: "content.read" },
       { label: "Kolaborasi & Mitra", href: "/admin/mitra", icon: Handshake, permission: "content.read" },
@@ -128,6 +130,7 @@ const segmentLabels: Record<string, string> = {
   kegiatan: "Kegiatan",
   "program-kerja": "Program Kerja",
   pengurus: "Pengurus",
+  periode: "Periode Kepengurusan",
   galeri: "Galeri",
   testimoni: "Testimoni",
   mitra: "Kolaborasi & Mitra",
@@ -204,12 +207,14 @@ export function AdminShell({
     <div className="flex h-full flex-col">
       <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 px-5">
         <Link href="/admin" className="flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 p-1 ring-1 ring-white/15">
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10 p-0 ring-1 ring-white/15">
             <Image
               src={ADMIN_LOGO_SRC}
               alt={ADMIN_LOGO_ALT}
-              width={48}
-              height={48}
+              width={96}
+              height={96}
+              sizes="48px"
+              quality={100}
               className="h-full w-full object-contain"
             />
           </span>

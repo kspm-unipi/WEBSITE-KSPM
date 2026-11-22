@@ -38,7 +38,7 @@ export const contact: ContactSettings = {
   university: "Universitas Insan Pembangunan Indonesia",
   tagline: "Berani Investasi, Berani Sukses.",
   period: "2025/2026",
-  logo: "/images/logo/logo-kspm.svg",
+  logo: "/images/logo/kspm-unipi-original.png",
 
   email: "kspmipem@gmail.com",
   whatsapp: "6281234567890",

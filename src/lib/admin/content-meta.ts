@@ -342,7 +342,7 @@ export const contentModules: ContentModuleMeta[] = [
       { name: "slug", label: "Slug", type: "text", required: true, slugFrom: "name" },
       { name: "role", label: "Jabatan", type: "text", required: true },
       { name: "division", label: "Divisi", type: "text", required: true, datalist: divisions },
-      { name: "period", label: "Periode", type: "text", required: true, placeholder: "2025/2026" },
+      { name: "period", label: "Periode", type: "select", required: true, help: "Daftar periode dikelola melalui menu Periode Kepengurusan." },
       { name: "order", label: "Urutan tampil", type: "number", min: 0 },
       { name: "photo", label: "Foto profil", type: "image", required: true, span: 2 },
       { name: "instagram", label: "Instagram", type: "text", placeholder: "https://instagram.com/..." },

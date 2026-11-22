@@ -261,7 +261,7 @@ async function main(): Promise<void> {
         body: JSON.stringify({
           name: "Smoke Viewer Diperbarui",
           role: "editor",
-          avatar: "/images/logo/logo-kspm.svg",
+          avatar: "/images/logo/kspm-unipi-original.png",
         }),
       },
     );
@@ -269,7 +269,7 @@ async function main(): Promise<void> {
       updated.status === 200 &&
         updated.body.data?.name === "Smoke Viewer Diperbarui" &&
         updated.body.data?.role === "editor" &&
-        updated.body.data?.avatar === "/images/logo/logo-kspm.svg",
+        updated.body.data?.avatar === "/images/logo/kspm-unipi-original.png",
       "edit nama, profil, dan role tersimpan",
     );
 

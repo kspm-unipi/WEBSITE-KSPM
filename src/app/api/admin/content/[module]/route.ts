@@ -27,6 +27,7 @@ export async function GET(
       q: url.searchParams.get("q") ?? undefined,
       status: (url.searchParams.get("status") ?? undefined) as never,
       category: url.searchParams.get("category") ?? undefined,
+      period: url.searchParams.get("period") ?? undefined,
       sort: (url.searchParams.get("sort") ?? undefined) as never,
       order: (url.searchParams.get("order") ?? undefined) as never,
       page: (url.searchParams.get("page") ?? undefined) as never,

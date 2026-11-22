@@ -315,7 +315,7 @@ Opening intro memakai konfigurasi logonya sendiri di `CONTENT/01-HOMEPAGE/intro.
 **Nilai saat ini:**
 
 ```ts
-logo: "/images/logo/logo-kspm.svg",
+logo: "/images/logo/kspm-unipi-original.png",
 ```
 
 **Mengganti logo navbar dan footer:**
@@ -1233,7 +1233,7 @@ export const contact: ContactSettings = {
   university: "Universitas Insan Pembangunan Indonesia",
   tagline: "Berani Investasi, Berani Sukses.",
   period: "2025/2026",
-  logo: "/images/logo/logo-kspm.svg",
+  logo: "/images/logo/kspm-unipi-original.png",
   email: "kspmipem@gmail.com",
   whatsapp: "6281234567890",
   whatsappDisplay: "+62 812-3456-7890",
@@ -1563,7 +1563,7 @@ Gunakan nama **huruf kecil**, **tanda hubung**, **tanpa spasi**, dan **deskripti
 
 | Jenis gambar | Folder | Contoh nama |
 |---|---|---|
-| Logo | `public/images/logo/` | `logo-kspm.svg` (navbar/footer) dan `kspm-unipi-original.png` (intro) |
+| Logo | `public/images/logo/` | `kspm-unipi-original.png` (navbar, footer, intro, admin) |
 | Banner hero | `public/images/banners/` | `hero-bg-2026.jpg` |
 | Foto hero | `public/images/banners/` | `hero-students-2026.jpg` |
 | Foto pengurus | `public/images/leadership/` | `raisa-aulia-nafisa.jpg` |

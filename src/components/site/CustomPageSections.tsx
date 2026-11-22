@@ -4,8 +4,8 @@ import {
   getAboutContent,
   getEvents,
   getGalleryAlbums,
+  getFeaturedLeaders,
   getHomeSections,
-  getLeaders,
   getPrograms,
   getPublishedArticles,
   getTestimonials,
@@ -47,7 +47,7 @@ export async function CustomPageSections({ sections }: CustomPageSectionsProps) 
     home,
     about,
     programs,
-    leaders,
+    featuredLeaders,
     events,
     upcomingEvents,
     albums,
@@ -58,7 +58,7 @@ export async function CustomPageSections({ sections }: CustomPageSectionsProps) 
     getHomeSections(),
     getAboutContent(),
     getPrograms(),
-    getLeaders(),
+    getFeaturedLeaders(),
     getEvents(),
     getUpcomingEvents(),
     getGalleryAlbums(),
@@ -70,7 +70,6 @@ export async function CustomPageSections({ sections }: CustomPageSectionsProps) 
     .filter((program) => program.visible)
     .sort((a, b) => a.order - b.order)
     .slice(0, 3);
-  const featuredLeaders = [...leaders].sort((a, b) => a.order - b.order).slice(0, 4);
   const upcoming = upcomingEvents.slice(0, 2);
   const latestArticles = articles.slice(0, 3);
   const pastEventCount = events.filter((event) => event.status === "completed").length;

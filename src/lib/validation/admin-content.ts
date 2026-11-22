@@ -121,6 +121,7 @@ export const contentQuerySchema = z.object({
   q: z.string().trim().max(120).optional().default(""),
   status: z.enum(["all", ...contentStatuses]).optional().default("all"),
   category: z.string().trim().max(80).optional().default(""),
+  period: z.string().trim().max(40).optional().default(""),
   sort: z
     .enum(["updated", "created", "title", "order", "date", "published"])
     .optional()

@@ -5,6 +5,7 @@ import { can } from "@/lib/auth/permissions";
 import { getModuleMeta } from "@/lib/admin/content-meta";
 import { canAccessModule, permissionForModule } from "@/lib/admin/module-permissions";
 import { getContentRecord } from "@/lib/admin/content-service";
+import { listPeriodOptions } from "@/lib/admin/period-service";
 import { ContentEditor } from "@/components/admin/content/ContentEditor";
 import type { ContentStatus } from "@/lib/validation/common";
 
@@ -35,6 +36,22 @@ export default async function AdminModuleEditPage({ params }: PageProps) {
 
   const readOnly = !can(user.role, permissionForModule(module, "update"));
 
+  let fieldOptions: Record<string, { value: string; label: string }[]> | undefined;
+
+  if (module === "pengurus") {
+    const options = (await listPeriodOptions()).map((period) => ({
+      value: period.label,
+      label: period.label,
+    }));
+    const current = String(record.record.period ?? "").trim();
+
+    if (current && !options.some((option) => option.value === current)) {
+      options.unshift({ value: current, label: `${current} (belum terdaftar)` });
+    }
+
+    fieldOptions = { period: options };
+  }
+
   return (
     <div className="space-y-5">
       <div>
@@ -55,6 +72,7 @@ export default async function AdminModuleEditPage({ params }: PageProps) {
         moduleKey={meta.key}
         recordId={record.id}
         initialValues={record.record}
+        fieldOptions={fieldOptions}
         status={record.status as ContentStatus}
         publishedAt={record.publishedAt}
         publicHref={record.publicHref}
