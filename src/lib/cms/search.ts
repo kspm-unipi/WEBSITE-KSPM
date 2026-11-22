@@ -5,6 +5,7 @@ import { EventModel } from "@/models/Event";
 import { ProgramModel } from "@/models/Program";
 import { LeadershipModel } from "@/models/Leadership";
 import { TestimonialModel } from "@/models/Testimonial";
+import { PartnerModel } from "@/models/Partner";
 import { GalleryModel } from "@/models/Gallery";
 import { PageModel } from "@/models/Page";
 import { MediaModel } from "@/models/Media";
@@ -28,7 +29,7 @@ export async function searchAdminContent(
   const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
   const perModule = 3;
 
-  const [articles, events, programs, leaders, testimonials, galleries, pages, media] =
+  const [articles, events, programs, leaders, testimonials, partners, galleries, pages, media] =
     await Promise.all([
       ArticleModel.find({ deletedAt: null, title: regex })
         .select("title slug status")
@@ -48,6 +49,10 @@ export async function searchAdminContent(
         .lean(),
       TestimonialModel.find({ deletedAt: null, name: regex })
         .select("name role slug status")
+        .limit(perModule)
+        .lean(),
+      PartnerModel.find({ deletedAt: null, name: regex })
+        .select("name category status")
         .limit(perModule)
         .lean(),
       GalleryModel.find({ deletedAt: null, title: regex })
@@ -117,6 +122,15 @@ export async function searchAdminContent(
       title: doc.title,
       subtitle: doc.status,
       href: `/admin/galeri/${doc._id}`,
+    });
+  }
+
+  for (const doc of partners) {
+    results.push({
+      type: "Kolaborasi & Mitra",
+      title: doc.name,
+      subtitle: doc.category,
+      href: `/admin/mitra/${doc._id}`,
     });
   }
 

@@ -5,3 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Cloudinary cloud name adalah identifier publik yang tampil di setiap URL
+  # gambar, bukan kredensial. Hanya nilai variabel ini yang dikecualikan;
+  # Secrets Scanning tetap aktif untuk semua variabel lain.
+  SECRETS_SCAN_OMIT_KEYS = "CLOUDINARY_CLOUD_NAME"

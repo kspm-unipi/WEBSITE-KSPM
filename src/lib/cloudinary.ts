@@ -72,6 +72,8 @@ export async function uploadImage(options: {
   buffer: Buffer;
   folder: string;
   originalName: string;
+  /** Konversi paksa saat unggah, mis. SVG menjadi PNG. */
+  format?: "png";
 }): Promise<UploadedAsset> {
   const api = ensureConfigured();
   const folder = normalizeFolder(options.folder);
@@ -86,6 +88,7 @@ export async function uploadImage(options: {
         quality: "auto:good",
         fetch_format: "auto",
         overwrite: false,
+        ...(options.format ? { format: options.format } : {}),
       },
       (error, response) => {
         if (error || !response) {
@@ -121,6 +124,35 @@ export async function destroyAsset(publicId: string): Promise<void> {
       error instanceof Error ? error.message : "unknown",
     );
     throw new Error("Gagal menghapus aset dari Cloudinary.");
+  }
+}
+
+/** Mengambil public ID dari URL Cloudinary milik akun ini. */
+export function cloudinaryPublicIdFromUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== "res.cloudinary.com") return null;
+
+    const marker = "/image/upload/";
+    const markerIndex = parsed.pathname.indexOf(marker);
+    if (markerIndex === -1) return null;
+
+    const segments = parsed.pathname
+      .slice(markerIndex + marker.length)
+      .split("/")
+      .filter(Boolean);
+
+    if (segments[0] && /^v\d+$/.test(segments[0])) segments.shift();
+
+    // Lewati segmen transformasi seperti f_auto,q_auto atau w_400.
+    while (segments.length > 1 && /^[a-z]{1,3}_[^/]+$/i.test(segments[0])) {
+      segments.shift();
+    }
+
+    const publicId = segments.join("/").replace(/\.[a-z0-9]+$/i, "");
+    return publicId || null;
+  } catch {
+    return null;
   }
 }
 

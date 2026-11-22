@@ -12,12 +12,14 @@ import {
   ProgramsBlock,
   TestimonialsBlock,
 } from "@/components/site/HomeBlocks";
+import { PartnersBlock } from "@/components/site/PartnersBlock";
 import {
   getAboutContent,
   getEvents,
   getGalleryAlbums,
   getHomeSections,
   getLeaders,
+  getPartners,
   getPrograms,
   getPublishedArticles,
   getPublishedPageSections,
@@ -28,7 +30,15 @@ import {
 import { siteSettings } from "@/lib/cms/public";
 import { sectionIntroSchema } from "@/lib/validation/pages";
 import { ctaContentSchema } from "@/lib/validation/pages";
+import type { SectionDesign } from "@/lib/section-design";
 import type { SectionIntro } from "@content/types";
+
+interface HomeEntry {
+  id: string;
+  type: string;
+  content: unknown;
+  design?: SectionDesign;
+}
 
 function introFor(content: unknown, fallback: SectionIntro): SectionIntro {
   const parsed = sectionIntroSchema.safeParse(content);
@@ -62,6 +72,7 @@ export default async function HomePage() {
     galleryAlbums,
     publishedArticles,
     testimonials,
+    partners,
     builderSections,
     homeHasSections,
   ] = await Promise.all([
@@ -75,6 +86,7 @@ export default async function HomePage() {
     getGalleryAlbums(),
     getPublishedArticles(),
     getTestimonials(),
+    getPartners(),
     getPublishedPageSections("home"),
     hasPageSections("home"),
   ]);
@@ -88,7 +100,7 @@ export default async function HomePage() {
   const latestArticles = publishedArticles.slice(0, 3);
   const pastEventCount = events.filter((event) => event.status === "completed").length;
 
-  const entries =
+  const entries: HomeEntry[] =
     builderSections.length > 0
       ? builderSections
       : homeHasSections
@@ -99,6 +111,21 @@ export default async function HomePage() {
             content: null as unknown,
             design: undefined,
           }));
+
+  if (partners.length > 0) {
+    const partnerEntry: HomeEntry = {
+      id: "mitra",
+      type: "mitra",
+      content: null,
+      design: undefined,
+    };
+    const ctaIndex = entries.findIndex((section) => section.type === "cta");
+    if (ctaIndex >= 0) {
+      entries.splice(ctaIndex, 0, partnerEntry);
+    } else {
+      entries.push(partnerEntry);
+    }
+  }
 
   const seen = new Set<string>();
   const blocks = entries
@@ -192,6 +219,14 @@ export default async function HomePage() {
               key={`${type}-${index}`}
               intro={introFor(section.content, home.testimonials)}
               items={testimonials}
+              design={section.design}
+            />
+          );
+        case "mitra":
+          return (
+            <PartnersBlock
+              key={`${type}-${index}`}
+              partners={partners}
               design={section.design}
             />
           );

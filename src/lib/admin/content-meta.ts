@@ -40,6 +40,9 @@ export interface FieldDef {
   };
   span?: 1 | 2;
   readOnly?: boolean;
+  hidden?: boolean;
+  imageFit?: "cover" | "contain";
+  publicIdField?: string;
 }
 
 export interface ContentModuleMeta {
@@ -97,6 +100,11 @@ const divisions = [
   "Pengembangan Anggota",
 ];
 const albums = ["Edukasi", "Internal", "Kompetisi", "Kunjungan", "Seminar"];
+const partnerCategories = [
+  { value: "kolaborasi", label: "Kolaborasi" },
+  { value: "sponsorship", label: "Sponsorship" },
+  { value: "mitra-institusi", label: "Mitra Institusi" },
+];
 
 export const contentModules: ContentModuleMeta[] = [
   {
@@ -419,6 +427,81 @@ export const contentModules: ContentModuleMeta[] = [
       { name: "order", label: "Urutan", type: "number", min: 0 },
       { name: "quote", label: "Kutipan testimoni", type: "textarea", required: true, rows: 5, span: 2 },
       ...seoFields,
+    ],
+  },
+  {
+    key: "mitra",
+    label: "Kolaborasi & Mitra",
+    singular: "Mitra",
+    description: "Logo dan profil kolaborasi, sponsorship, serta mitra institusi KSPM UNIPI.",
+    entityType: "partner",
+    listHref: "/admin/mitra",
+    titleField: "name",
+    slugField: "slug",
+    hasSeo: false,
+    categoryField: "category",
+    publicPath: () => "/",
+    createDefaults: {
+      name: "",
+      slug: "",
+      description: "",
+      websiteUrl: "",
+      category: "kolaborasi",
+      logo: "",
+      logoPublicId: "",
+      order: 0,
+      active: true,
+    },
+    fields: [
+      { name: "name", label: "Nama organisasi / perusahaan", type: "text", required: true, span: 2 },
+      {
+        name: "slug",
+        label: "Slug internal",
+        type: "text",
+        required: true,
+        slugFrom: "name",
+        help: "Dipakai untuk identitas data, bukan alamat halaman.",
+      },
+      {
+        name: "category",
+        label: "Kategori",
+        type: "select",
+        required: true,
+        options: partnerCategories,
+      },
+      {
+        name: "websiteUrl",
+        label: "Website resmi",
+        type: "text",
+        span: 2,
+        placeholder: "https://contoh.com",
+        help: "Opsional. Jika diisi, klik kartu mitra membuka website ini di tab baru.",
+      },
+      {
+        name: "logo",
+        label: "Logo mitra",
+        type: "image",
+        span: 2,
+        imageFit: "contain",
+        publicIdField: "logoPublicId",
+        help: "PNG, JPG, SVG, atau WebP. Pratinjau tampil sebelum disimpan. Tanpa logo, nama mitra tetap ditampilkan.",
+      },
+      {
+        name: "description",
+        label: "Deskripsi singkat",
+        type: "textarea",
+        rows: 3,
+        span: 2,
+        help: "Opsional, maksimal 400 karakter.",
+      },
+      { name: "order", label: "Urutan tampil", type: "number", min: 0 },
+      {
+        name: "active",
+        label: "Aktif",
+        type: "boolean",
+        help: "Hanya mitra aktif dan berstatus terbit yang tampil di website publik.",
+      },
+      { name: "logoPublicId", label: "Public ID logo", type: "text", hidden: true },
     ],
   },
   {

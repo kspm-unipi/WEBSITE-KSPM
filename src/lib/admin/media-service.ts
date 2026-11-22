@@ -20,6 +20,7 @@ import { LeadershipModel } from "@/models/Leadership";
 import { MediaModel } from "@/models/Media";
 import { PageModel } from "@/models/Page";
 import { PageSectionModel } from "@/models/PageSection";
+import { PartnerModel } from "@/models/Partner";
 import { ProgramModel } from "@/models/Program";
 import { SiteSettingsModel } from "@/models/SiteSettings";
 
@@ -32,6 +33,7 @@ const allowedMimeTypes = new Map<string, string[]>([
   ["image/webp", ["webp"]],
   ["image/gif", ["gif"]],
   ["image/avif", ["avif"]],
+  ["image/svg+xml", ["svg"]],
 ]);
 
 const signatures: { mime: string; test: (buffer: Buffer) => boolean }[] = [
@@ -68,7 +70,19 @@ const signatures: { mime: string; test: (buffer: Buffer) => boolean }[] = [
       return brand === "avif" || brand === "avis";
     },
   },
+  {
+    mime: "image/svg+xml",
+    test: (buffer) => {
+      const head = buffer.subarray(0, 8192).toString("utf8").trimStart().toLowerCase();
+      return head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg"));
+    },
+  },
 ];
+
+function isSafeSvg(buffer: Buffer): boolean {
+  const source = buffer.toString("utf8").toLowerCase();
+  return !/<script|<foreignobject|javascript:|onload\s*=|onerror\s*=/.test(source);
+}
 
 function detectImageMime(buffer: Buffer): string | null {
   return signatures.find((signature) => signature.test(buffer))?.mime ?? null;
@@ -205,7 +219,7 @@ export async function findMediaReferences(secureUrl: string, publicId: string): 
   const idRegex = new RegExp(escapeRegex(publicId));
   const references: MediaReference[] = [];
 
-  const [articles, events, programs, leaders, galleries, banners, pages, sections, settings] =
+  const [articles, events, programs, leaders, galleries, banners, pages, sections, settings, partners] =
     await Promise.all([
       ArticleModel.find({ deletedAt: null, thumbnail: url }).select("title slug").lean(),
       EventModel.find({ deletedAt: null, poster: url }).select("title slug").lean(),
@@ -223,6 +237,12 @@ export async function findMediaReferences(secureUrl: string, publicId: string): 
       PageModel.find({ deletedAt: null, "seo.image": url }).select("title slug route").lean(),
       PageSectionModel.find({ deletedAt: null }).select("title key pageSlug content").lean(),
       SiteSettingsModel.find({}).lean(),
+      PartnerModel.find({
+        deletedAt: null,
+        $or: [{ logo: url }, { logoPublicId: publicId }],
+      })
+        .select("name")
+        .lean(),
     ]);
 
   for (const doc of articles) {
@@ -277,6 +297,15 @@ export async function findMediaReferences(secureUrl: string, publicId: string): 
       title: doc.title,
       href: `/admin/banner/${String(doc._id)}`,
       field: "image",
+    });
+  }
+  for (const doc of partners) {
+    references.push({
+      module: "Kolaborasi & Mitra",
+      label: "mitra",
+      title: doc.name,
+      href: `/admin/mitra/${String(doc._id)}`,
+      field: "logo",
     });
   }
   for (const doc of pages) {
@@ -426,11 +455,16 @@ export async function uploadMediaFiles(options: {
         `Isi berkas ${file.name} tidak cocok dengan tipe ${file.type || "yang dinyatakan"}.`,
       );
     }
+    if (detected === "image/svg+xml" && !isSafeSvg(buffer)) {
+      throw new ApiError(422, `SVG ${file.name} mengandung elemen yang tidak diizinkan.`);
+    }
 
     const asset = await uploadImage({
       buffer,
       folder: options.folder,
       originalName: file.name,
+      // SVG disimpan sebagai PNG agar aman ditampilkan dan dioptimalkan Next.js.
+      format: detected === "image/svg+xml" ? "png" : undefined,
     });
     const id = await registerUpload({ actor: options.actor, file, asset });
 

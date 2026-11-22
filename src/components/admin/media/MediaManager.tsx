@@ -61,7 +61,7 @@ interface MediaManagerProps {
 }
 
 const MAX_BYTES = 8 * 1024 * 1024;
-const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "image/svg+xml"];
 
 function formatBytes(bytes: number): string {
   if (!bytes) return "—";
@@ -456,7 +456,8 @@ export function MediaManager({ initial, can }: MediaManagerProps) {
               Tarik berkas ke sini atau pilih dari perangkat
             </p>
             <p className="mt-1 text-[10.5px] text-slate-500">
-              JPG, PNG, WebP, GIF, atau AVIF. Maksimal 8 MB per berkas, 10 berkas sekaligus.
+              JPG, PNG, WebP, GIF, AVIF, atau SVG. Maksimal 8 MB per berkas, 10 berkas sekaligus.
+              SVG disimpan sebagai PNG.
             </p>
             <button
               type="button"

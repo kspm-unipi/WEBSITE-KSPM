@@ -8,6 +8,7 @@ export {
 export { getPrograms } from "./programs";
 export { getLeaders } from "./leadership";
 export { getTestimonials } from "./testimonials";
+export { getPartners } from "./partners";
 export { getGalleryAlbums } from "./gallery";
 export {
   getAboutContent,

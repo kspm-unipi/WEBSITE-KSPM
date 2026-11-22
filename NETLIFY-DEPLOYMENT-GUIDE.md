@@ -43,6 +43,17 @@ Isi di **Netlify → Site configuration → Environment variables**, atau `.env.
 
 Lihat `.env.example` untuk komentar lengkap. Jangan pernah menaruh nilai rahasia di `NEXT_PUBLIC_*`, dokumentasi, atau commit git.
 
+### Secrets Scanning Netlify
+
+Netlify memindai build output untuk nilai setiap environment variable. Nama cloud Cloudinary bersifat publik karena muncul di setiap URL gambar yang disajikan, sehingga kemunculannya di HTML statis bukan kebocoran. Karena itu `netlify.toml` mengecualikan **hanya** variabel tersebut:
+
+```toml
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "CLOUDINARY_CLOUD_NAME"
+```
+
+Jangan menonaktifkan Secrets Scanning (`SECRETS_SCAN_ENABLED = "false"`) dan jangan mengecualikan `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `MONGODB_URI`, `NEXTAUTH_SECRET`, atau `ADMIN_PASSWORD`. Bila dashboard Netlify menimpa `netlify.toml`, isi `SECRETS_SCAN_OMIT_KEYS` dengan nilai yang sama di **Site configuration → Build & deploy → Environment variables**.
+
 ---
 
 ## 3. Persiapan MongoDB Atlas

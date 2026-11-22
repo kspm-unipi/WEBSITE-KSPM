@@ -35,8 +35,7 @@ export const intro: IntroConfig = {
   enabled: true,
   duration: 8000,
   logo: "/images/logo/kspm-unipi-original.png",
-  fallbackLogo:
-    "https://res.cloudinary.com/xcn40inl/image/upload/v1795336030/tentang/logo-kspm-hd-mwrkpumrqxkf.jpg",
+  fallbackLogo: "/images/logo/kspm-unipi.png",
   logoAlt: "Logo resmi KSPM UNIPI",
   eyebrow: "Kelompok Studi Pasar Modal",
   title: "KSPM UNIPI",

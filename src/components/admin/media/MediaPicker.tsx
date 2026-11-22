@@ -21,7 +21,7 @@ interface MediaPickerProps {
 }
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "image/svg+xml"];
 
 export function MediaPicker({ open, onClose, onSelect }: MediaPickerProps) {
   const [q, setQ] = useState("");
@@ -96,7 +96,7 @@ export function MediaPicker({ open, onClose, onSelect }: MediaPickerProps) {
     );
     if (invalid) {
       setUploadError(
-        `${invalid.name} ditolak. Gunakan JPG/PNG/WebP/GIF/AVIF maksimal 8 MB per berkas.`,
+        `${invalid.name} ditolak. Gunakan JPG/PNG/WebP/GIF/AVIF/SVG maksimal 8 MB per berkas.`,
       );
       return;
     }
@@ -194,8 +194,8 @@ export function MediaPicker({ open, onClose, onSelect }: MediaPickerProps) {
               className="hidden"
             />
             <span className="text-[10px] text-slate-500">
-              JPG, PNG, WebP, GIF, AVIF · maks. 8 MB. Gambar diunggah ke Cloudinary dan langsung
-              dipakai.
+              JPG, PNG, WebP, GIF, AVIF, SVG · maks. 8 MB. SVG dikonversi ke PNG dan diunggah ke
+              Cloudinary.
             </span>
           </div>
 

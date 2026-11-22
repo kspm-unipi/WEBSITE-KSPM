@@ -14,6 +14,7 @@ import {
   eventInputSchema,
   galleryInputSchema,
   leaderInputSchema,
+  partnerInputSchema,
   programInputSchema,
   testimonialInputSchema,
 } from "./content.ts";
@@ -54,6 +55,8 @@ export const testimonialAdminSchema = testimonialInputSchema
 export const galleryAdminSchema = galleryInputSchema
   .omit({ seedKey: true, status: true })
   .extend({ seo: seoSchema.optional() });
+
+export const partnerAdminSchema = partnerInputSchema.omit({ seedKey: true, status: true });
 
 export const bannerAdminSchema = bannerInputSchema
   .omit({

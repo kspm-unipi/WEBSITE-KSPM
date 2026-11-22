@@ -115,6 +115,19 @@ export interface Testimonial {
   year: string;
 }
 
+export type PartnerCategory = "kolaborasi" | "sponsorship" | "mitra-institusi";
+
+export interface Partner {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  websiteUrl: string;
+  category: PartnerCategory;
+  logo: string;
+  order: number;
+}
+
 export interface ValueItem {
   title: string;
   description: string;

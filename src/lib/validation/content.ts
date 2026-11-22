@@ -178,6 +178,50 @@ export const galleryUpdateSchema = galleryInputSchema.partial();
 export type GalleryInput = z.infer<typeof galleryInputSchema>;
 
 /* ------------------------------------------------------------------ */
+/* Kolaborasi & Mitra                                                  */
+/* ------------------------------------------------------------------ */
+
+export const partnerCategories = [
+  "kolaborasi",
+  "sponsorship",
+  "mitra-institusi",
+] as const;
+
+export type PartnerCategory = (typeof partnerCategories)[number];
+
+const partnerLinkSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((value) => {
+    if (!value) return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }, "URL website harus diawali http:// atau https://.");
+
+export const partnerInputSchema = z.object({
+  seedKey: seedKeySchema,
+  slug: slugSchema,
+  name: z.string().trim().min(2).max(160),
+  description: z.string().trim().max(400),
+  websiteUrl: partnerLinkSchema,
+  category: z.enum(partnerCategories),
+  logo: z.union([assetPathSchema, z.literal("")]),
+  logoPublicId: z.string().trim().max(500).optional(),
+  order: z.number().int().min(0),
+  active: z.boolean(),
+  status: contentStatusSchema,
+});
+
+export const partnerUpdateSchema = partnerInputSchema.partial();
+
+export type PartnerInput = z.infer<typeof partnerInputSchema>;
+
+/* ------------------------------------------------------------------ */
 /* Media (Cloudinary)                                                  */
 /* ------------------------------------------------------------------ */
 

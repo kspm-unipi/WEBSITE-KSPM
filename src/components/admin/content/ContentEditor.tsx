@@ -906,26 +906,45 @@ export function ContentEditor({
             <input
               type="url"
               value={String(value ?? "")}
-              onChange={(event) => update(field.name, event.target.value)}
+              onChange={(event) => {
+                update(field.name, event.target.value);
+                if (field.publicIdField) update(field.publicIdField, "");
+              }}
               disabled={readOnly}
               placeholder="/images/... atau https://res.cloudinary.com/..."
               className={inputClass}
             />
             {!readOnly ? (
-              <button
-                type="button"
-                onClick={() => setPickerTarget({ kind: "field", name: field.name })}
-                className="text-[10.5px] font-semibold text-royal-700 hover:underline"
-              >
-                Pilih dari pustaka media
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setPickerTarget({ kind: "field", name: field.name })}
+                  className="text-[10.5px] font-semibold text-royal-700 hover:underline"
+                >
+                  Pilih dari pustaka media
+                </button>
+                {value && !field.required ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      update(field.name, "");
+                      if (field.publicIdField) update(field.publicIdField, "");
+                    }}
+                    className="text-[10.5px] font-semibold text-red-600 hover:underline"
+                  >
+                    Hapus gambar
+                  </button>
+                ) : null}
+              </div>
             ) : null}
             {value ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={String(value)}
                 alt="Pratinjau gambar"
-                className="max-h-40 rounded-lg border border-navy-100 object-cover"
+                className={`max-h-48 rounded-lg border border-navy-100 ${
+                  field.imageFit === "contain" ? "bg-navy-50 object-contain" : "object-cover"
+                }`}
               />
             ) : (
               <p className="text-[10.5px] text-slate-500">
@@ -1068,7 +1087,7 @@ export function ContentEditor({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {meta.fields.map((field) => renderField(field))}
+            {meta.fields.map((field) => (field.hidden ? null : renderField(field)))}
           </div>
 
           {!readOnly ? (
@@ -1240,6 +1259,7 @@ export function ContentEditor({
                     getPath(previewValues, "image") ||
                     getPath(previewValues, "cover") ||
                     getPath(previewValues, "photo") ||
+                    getPath(previewValues, "logo") ||
                     "",
                 );
                 const summary = String(
@@ -1266,7 +1286,11 @@ export function ContentEditor({
                       <img
                         src={image}
                         alt=""
-                        className="aspect-[16/9] w-full rounded-xl object-cover"
+                        className={`aspect-[16/9] w-full rounded-xl ${
+                          moduleKey === "mitra"
+                            ? "bg-navy-50 object-contain p-6"
+                            : "object-cover"
+                        }`}
                       />
                     ) : null}
                     {category ? (
@@ -1354,11 +1378,15 @@ export function ContentEditor({
       <MediaPicker
         open={pickerTarget !== null}
         onClose={() => setPickerTarget(null)}
-        onSelect={(url) => {
+        onSelect={(url, item) => {
           if (!pickerTarget) return;
 
           if (pickerTarget.kind === "field") {
             update(pickerTarget.name, url);
+            const field = meta?.fields.find((candidate) => candidate.name === pickerTarget.name);
+            if (field?.publicIdField && item?.publicId) {
+              update(field.publicIdField, item.publicId);
+            }
             return;
           }
 

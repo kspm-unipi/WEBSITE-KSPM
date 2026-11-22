@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { ApiError } from "@/lib/auth/api";
 import { logActivity } from "@/lib/auth/audit";
 import { can } from "@/lib/auth/permissions";
+import { cloudinaryPublicIdFromUrl, destroyAsset } from "@/lib/cloudinary";
 import { connectToDatabase } from "@/lib/mongodb";
 import { toPlainRecord } from "@/lib/plain";
 import { contentQuerySchema, type ContentQuery, type WorkflowAction } from "@/lib/validation/admin-content";
@@ -17,12 +18,15 @@ import { EventModel } from "@/models/Event";
 import { GalleryModel } from "@/models/Gallery";
 import { LeadershipModel } from "@/models/Leadership";
 import { NavigationModel } from "@/models/Navigation";
+import { MediaModel } from "@/models/Media";
 import { PageModel } from "@/models/Page";
 import { PageSectionModel } from "@/models/PageSection";
+import { PartnerModel } from "@/models/Partner";
 import { ProgramModel } from "@/models/Program";
 import { RevisionModel, type RevisionAction } from "@/models/Revision";
 import { TestimonialModel } from "@/models/Testimonial";
 import { getModuleMeta, type ContentModuleMeta } from "./content-meta";
+import { findMediaReferences } from "./media-service";
 import { assertModulePermission } from "./module-permissions";
 import { assertCustomPageRoute } from "./page-route";
 import {
@@ -34,6 +38,7 @@ import {
   navigationAdminSchema,
   pageAdminSchema,
   pageUpdateSchema,
+  partnerAdminSchema,
   programAdminSchema,
   taxonomyAdminSchema,
   testimonialAdminSchema,
@@ -221,6 +226,23 @@ function runtime(key: string): ModuleRuntime {
           published: { publishedAt: -1 },
         },
         subtitleField: "placement",
+      };
+    case "mitra":
+      return {
+        meta,
+        model: PartnerModel,
+        createSchema: partnerAdminSchema,
+        updateSchema: partnerAdminSchema.partial(),
+        searchFields: ["name", "description", "websiteUrl", "category"],
+        sortFields: {
+          updated: { updatedAt: -1 },
+          created: { createdAt: -1 },
+          title: { name: 1 },
+          order: { order: 1 },
+          published: { publishedAt: -1 },
+        },
+        subtitleField: "category",
+        categoryField: "category",
       };
     case "halaman":
       return {
@@ -512,6 +534,7 @@ const publicPathsByModule: Record<string, (doc: Record<string, unknown>) => stri
   pengurus: () => ["/", "/pengurus", "/tentang"],
   galeri: () => ["/", "/galeri"],
   testimoni: () => ["/"],
+  mitra: () => ["/"],
   banner: (doc) => {
     const paths = new Set([
       "/",
@@ -544,6 +567,33 @@ function revalidateContent(meta: ContentModuleMeta, doc: Record<string, unknown>
     } catch {
       // di luar konteks request (mis. CLI) revalidate dilewati
     }
+  }
+}
+
+/**
+ * Hapus aset logo mitra dari Cloudinary hanya bila tidak dipakai konten lain.
+ * Media record ikut dibersihkan agar pustaka media tidak menyimpan aset rusak.
+ */
+async function cleanupPartnerAsset(doc: Record<string, unknown>): Promise<void> {
+  const logo = typeof doc.logo === "string" ? doc.logo.trim() : "";
+  if (!logo) return;
+
+  const storedPublicId =
+    typeof doc.logoPublicId === "string" ? doc.logoPublicId.trim() : "";
+  const publicId = storedPublicId || cloudinaryPublicIdFromUrl(logo);
+  if (!publicId) return;
+
+  try {
+    const references = await findMediaReferences(logo, publicId);
+    if (references.length > 0) return;
+
+    await destroyAsset(publicId);
+    await MediaModel.deleteMany({ publicId });
+  } catch (error) {
+    console.warn(
+      "[mitra] gagal membersihkan aset logo lama:",
+      error instanceof Error ? error.message : "unknown",
+    );
   }
 }
 
@@ -711,6 +761,14 @@ export async function updateContent(
     }
   }
 
+  if (key === "mitra") {
+    const previousLogo = typeof existing.logo === "string" ? existing.logo : "";
+    const nextLogo = typeof updated.logo === "string" ? updated.logo : previousLogo;
+    if (previousLogo && previousLogo !== nextLogo) {
+      await cleanupPartnerAsset(existing);
+    }
+  }
+
   await writeRevision({
     runtimeModule,
     entityId: id,
@@ -761,6 +819,10 @@ export async function deleteContent(key: string, id: string, actor: Actor, ctx?:
       { pageId: id, deletedAt: null },
       { $set: { deletedAt: new Date(), updatedBy: actor.id } },
     );
+  }
+
+  if (key === "mitra") {
+    await cleanupPartnerAsset(doc);
   }
 
   await writeRevision({

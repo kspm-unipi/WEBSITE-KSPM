@@ -8,6 +8,7 @@ export { EventModel } from "./Event.ts";
 export { ProgramModel } from "./Program.ts";
 export { LeadershipModel } from "./Leadership.ts";
 export { TestimonialModel } from "./Testimonial.ts";
+export { PartnerModel } from "./Partner.ts";
 export { GalleryModel } from "./Gallery.ts";
 export { MediaModel } from "./Media.ts";
 export { BannerModel } from "./Banner.ts";
