@@ -14,9 +14,12 @@ export const leadershipPage: LeadershipPage = {
     title: "Tim yang bekerja di balik setiap program KSPM UNIPI.",
     highlight: "setiap program",
     description:
-      "Berkenalan dengan pengurus yang menggerakkan edukasi, riset, media, dan kolaborasi KSPM UNIPI pada periode 2025/2026.",
+      "Berkenalan dengan pengurus yang menggerakkan edukasi, riset, media, dan kolaborasi KSPM UNIPI pada periode {periode}.",
   },
-  periodNote: "Periode kepengurusan 2025/2026",
+  periodNote: "Periode kepengurusan {periode}",
+  periodBadge: "Periode kepengurusan {periode}",
+  periodCaption: "Menampilkan {jumlah} pengurus periode {periode}.",
+  defaultPeriod: "",
   joinNote:
     "Ingin menjadi bagian dari kepengurusan berikutnya? Pantau informasi open recruitment melalui Instagram dan halaman kegiatan kami.",
 };

@@ -270,6 +270,12 @@ export interface SiteSettings {
 export interface LeadershipPage {
   intro: PageIntro;
   periodNote: string;
+  /** Template badge hero. Mendukung token {periode} dan {jumlah}. */
+  periodBadge?: string;
+  /** Keterangan di atas daftar kartu. Mendukung token {periode} dan {jumlah}. */
+  periodCaption?: string;
+  /** Periode yang ditampilkan di halaman pertama /pengurus. Kosong = otomatis. */
+  defaultPeriod?: string;
   joinNote: string;
 }
 

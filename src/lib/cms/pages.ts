@@ -128,12 +128,33 @@ export function getProgramsPage(): Promise<ProgramsPage> {
   );
 }
 
-export function getLeadershipPage(): Promise<LeadershipPage> {
-  return readPageContent(
+/**
+ * Konten halaman Pengurus tersimpan bisa berasal dari versi lama tanpa field
+ * badge/keterangan periode. Nilai baru diisi bawaan agar halaman publik dan
+ * editor selalu menerima struktur lengkap tanpa menyentuh data lama.
+ */
+export function mergeLeadershipPage(stored: LeadershipPage | null): LeadershipPage {
+  if (!stored) return fallbackLeadershipPage;
+
+  return {
+    ...fallbackLeadershipPage,
+    ...stored,
+    intro: { ...fallbackLeadershipPage.intro, ...stored.intro },
+    periodNote: stored.periodNote?.trim() || fallbackLeadershipPage.periodNote,
+    periodBadge: stored.periodBadge?.trim() || fallbackLeadershipPage.periodBadge,
+    periodCaption: stored.periodCaption?.trim() || fallbackLeadershipPage.periodCaption,
+    defaultPeriod: stored.defaultPeriod?.trim() ?? "",
+  };
+}
+
+export async function getLeadershipPage(): Promise<LeadershipPage> {
+  const stored = await readPageContent(
     "pengurus",
     leadershipPageSchema,
     fallbackLeadershipPage,
   );
+
+  return mergeLeadershipPage(stored);
 }
 
 export function getGalleryPage(): Promise<GalleryPage> {

@@ -4,7 +4,10 @@ import { leaders as fallbackLeaders } from "@content/02-LEADERSHIP/team";
 import { connectToDatabase } from "../mongodb";
 import { hasNoDocuments } from "./fallback";
 import { LeadershipModel, type LeadershipDoc } from "@/models/Leadership";
-import { LeadershipPeriodModel } from "@/models/LeadershipPeriod";
+import {
+  LeadershipPeriodModel,
+  type LeadershipPeriodDoc,
+} from "@/models/LeadershipPeriod";
 
 function toLeader(doc: LeadershipDoc): Leader {
   return {
@@ -96,6 +99,104 @@ export async function getLeadershipPeriods(): Promise<string[]> {
   }
 
   return fallbackPeriods();
+}
+
+export interface LeadershipPeriodSummary {
+  label: string;
+  order: number;
+  active: boolean;
+  leaderCount: number;
+}
+
+function fallbackPeriodSummaries(): LeadershipPeriodSummary[] {
+  const counts = new Map<string, number>();
+  for (const leader of fallbackLeaders) {
+    const label = leader.period?.trim();
+    if (!label) continue;
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+
+  return Array.from(counts.entries())
+    .sort(([a], [b]) => b.localeCompare(a, "id", { numeric: true }))
+    .map(([label, leaderCount], index) => ({
+      label,
+      order: index,
+      active: true,
+      leaderCount,
+    }));
+}
+
+/**
+ * Ringkasan semua periode yang boleh tampil di /pengurus. Periode aktif tetap
+ * tampil walau belum punya pengurus (mis. periode baru), sedangkan periode
+ * arsip hanya tampil jika masih menyimpan pengurus.
+ */
+export async function getLeadershipPeriodSummaries(): Promise<LeadershipPeriodSummary[]> {
+  try {
+    await connectToDatabase();
+
+    const [periodDocs, publishedLabels, countRows] = await Promise.all([
+      LeadershipPeriodModel.find({ deletedAt: null })
+        .sort({ order: 1, label: -1 })
+        .lean<Pick<LeadershipPeriodDoc, "label" | "order" | "active">[]>(),
+      LeadershipModel.distinct("period", {
+        deletedAt: null,
+        status: "published",
+      }),
+      LeadershipModel.aggregate<{ _id: string; count: number }>([
+        { $match: { deletedAt: null, status: "published" } },
+        { $group: { _id: "$period", count: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const counts = new Map(
+      countRows.map((row) => [String(row._id ?? "").trim(), row.count]),
+    );
+    const published = Array.from(
+      new Set(
+        publishedLabels
+          .map((label) => String(label ?? "").trim())
+          .filter((label) => label.length > 0),
+      ),
+    );
+
+    const registered = new Set(periodDocs.map((doc) => doc.label.trim()));
+    const extras = published
+      .filter((label) => !registered.has(label))
+      .sort((a, b) => b.localeCompare(a, "id", { numeric: true }));
+    const maxOrder = periodDocs.reduce(
+      (max, doc) => Math.max(max, Number(doc.order ?? 0)),
+      -1,
+    );
+
+    const rows: LeadershipPeriodSummary[] = [
+      ...periodDocs.map((doc) => {
+        const label = doc.label.trim();
+        return {
+          label,
+          order: Number(doc.order ?? 0),
+          active: doc.active !== false,
+          leaderCount: counts.get(label) ?? 0,
+        };
+      }),
+      ...extras.map((label, index) => ({
+        label,
+        order: maxOrder + 1 + index,
+        active: true,
+        leaderCount: counts.get(label) ?? 0,
+      })),
+    ];
+
+    if (rows.length > 0) {
+      return rows.filter((row) => row.active || row.leaderCount > 0);
+    }
+
+    if (!(await hasNoDocuments(LeadershipModel))) return [];
+  } catch {
+    // jatuh ke konten lokal
+  }
+
+  return fallbackPeriodSummaries();
 }
 
 export async function getFeaturedLeaders(limit = 4): Promise<Leader[]> {

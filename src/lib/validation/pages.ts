@@ -221,6 +221,9 @@ export const aboutContentSchema = z.object({
 export const leadershipPageSchema = z.object({
   intro: pageIntroSchema,
   periodNote: z.string().trim().min(1).max(160),
+  periodBadge: z.string().trim().max(160).optional(),
+  periodCaption: z.string().trim().max(200).optional(),
+  defaultPeriod: z.string().trim().max(40).optional(),
   joinNote: z.string().trim().min(10).max(600),
 });
 

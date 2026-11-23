@@ -9,7 +9,9 @@ export { getPrograms } from "./programs";
 export {
   getFeaturedLeaders,
   getLeadershipPeriods,
+  getLeadershipPeriodSummaries,
   getLeaders,
+  type LeadershipPeriodSummary,
 } from "./leadership";
 export { getTestimonials } from "./testimonials";
 export { getPartners } from "./partners";

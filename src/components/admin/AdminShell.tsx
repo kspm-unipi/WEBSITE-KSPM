@@ -102,6 +102,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     items: [
       { label: "Halaman", href: "/admin/halaman", icon: PanelTop, permission: "pages.manage" },
       { label: "Halaman Tentang", href: "/admin/halaman-tentang", icon: BookOpen, permission: "pages.manage" },
+      { label: "Halaman Pengurus", href: "/admin/halaman-pengurus", icon: Users, permission: "pages.manage" },
       { label: "Gambar Utama", href: "/admin/gambar-utama", icon: Frame, permission: "pages.manage" },
       { label: "Navigasi", href: "/admin/navigasi", icon: NavigationIcon, permission: "navigation.manage" },
       { label: "Tampilan", href: "/admin/tampilan", icon: Palette, permission: "theme.manage" },
@@ -137,6 +138,7 @@ const segmentLabels: Record<string, string> = {
   banner: "Banner",
   halaman: "Halaman",
   "halaman-tentang": "Halaman Tentang",
+  "halaman-pengurus": "Halaman Pengurus",
   "gambar-utama": "Gambar Utama",
   navigasi: "Navigasi",
   tampilan: "Tampilan",

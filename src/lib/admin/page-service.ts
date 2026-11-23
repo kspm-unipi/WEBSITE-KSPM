@@ -16,11 +16,12 @@ import { PageSectionModel } from "@/models/PageSection";
 import { RevisionModel, type RevisionAction } from "@/models/Revision";
 import {
   aboutContentSchema,
+  leadershipPageSchema,
   sectionContentSchemas,
   type PageSectionType,
 } from "@/lib/validation/pages";
-import { mergeAboutContent } from "@/lib/cms/pages";
-import type { AboutContent } from "@content/types";
+import { mergeAboutContent, mergeLeadershipPage } from "@/lib/cms/pages";
+import type { AboutContent, LeadershipPage } from "@content/types";
 import type { ContentStatus } from "@/lib/validation/common";
 import type { ZodTypeAny } from "zod";
 
@@ -223,6 +224,44 @@ export async function getAboutPageEditorData(): Promise<AboutPageEditorData | nu
     status: page.status,
     publishedAt: page.publishedAt ? new Date(page.publishedAt).toISOString() : "",
     content: mergeAboutContent(parsed.success ? parsed.data : null),
+  };
+}
+
+export interface LeadershipPageEditorData {
+  id: string;
+  title: string;
+  route: string;
+  status: ContentStatus;
+  publishedAt: string;
+  content: LeadershipPage;
+}
+
+/**
+ * Data halaman Pengurus untuk editor khusus. Field badge/keterangan periode
+ * yang belum tersimpan diisi bawaan agar editor selalu lengkap.
+ */
+export async function getLeadershipPageEditorData(): Promise<LeadershipPageEditorData | null> {
+  await connectToDatabase();
+
+  const page = await PageModel.findOne({ slug: "pengurus", deletedAt: null })
+    .select("title route status publishedAt content")
+    .lean<
+      Pick<PageDoc, "title" | "route" | "status" | "publishedAt" | "content"> & {
+        _id: mongoose.Types.ObjectId;
+      }
+    >();
+
+  if (!page) return null;
+
+  const parsed = leadershipPageSchema.safeParse(page.content ?? {});
+
+  return {
+    id: String(page._id),
+    title: page.title,
+    route: page.route,
+    status: page.status,
+    publishedAt: page.publishedAt ? new Date(page.publishedAt).toISOString() : "",
+    content: mergeLeadershipPage(parsed.success ? parsed.data : null),
   };
 }
 
