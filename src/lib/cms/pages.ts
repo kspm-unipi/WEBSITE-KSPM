@@ -39,6 +39,7 @@ import {
   galleryPageSchema,
   heroContentSchema,
   joinPageSchema,
+  leadershipHomeSchema,
   leadershipPageSchema,
   programsPageSchema,
   sectionIntroSchema,
@@ -46,6 +47,8 @@ import {
   type PageSectionType,
 } from "../validation/pages.ts";
 import { seoSchema } from "../validation/common.ts";
+import { resolveLeadershipHome } from "../leadership-home";
+import type { HomeLeadershipContent } from "@content/types";
 
 async function readPageContent<T>(
   slug: string,
@@ -179,7 +182,7 @@ export interface HomeSections {
   tickerLabel: string;
   about: SectionIntro;
   programs: SectionIntro;
-  leadership: SectionIntro;
+  leadership: HomeLeadershipContent;
   events: SectionIntro;
   gallery: SectionIntro;
   articles: SectionIntro;
@@ -252,9 +255,18 @@ export async function getHomeSections(): Promise<HomeSections> {
           }
           break;
         }
+        case "leadership": {
+          const parsed = leadershipHomeSchema.safeParse(doc.content);
+          if (parsed.success) {
+            sections.leadership = resolveLeadershipHome(
+              parsed.data,
+              fallbackSections.leadership,
+            );
+          }
+          break;
+        }
         case "about":
         case "programs":
-        case "leadership":
         case "events":
         case "gallery":
         case "articles":

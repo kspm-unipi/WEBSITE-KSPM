@@ -8,12 +8,11 @@ import { FilterTabs } from "@/components/ui/FilterTabs";
 import { cn } from "@/lib/cn";
 
 interface LeadershipExplorerProps {
-  /** Pengurus pada halaman periode yang sedang dilihat (maksimal 8). */
+  /** Seluruh pengurus pada periode yang sedang dilihat. */
   leaders: Leader[];
   period: string;
   active: boolean;
   caption: string;
-  partNote?: string;
   labels: SiteSettings["labels"];
 }
 
@@ -22,7 +21,6 @@ export function LeadershipExplorer({
   period,
   active,
   caption,
-  partNote,
   labels,
 }: LeadershipExplorerProps) {
   const [filter, setFilter] = useState("Semua");
@@ -62,10 +60,7 @@ export function LeadershipExplorer({
             {active ? "Aktif" : "Arsip"}
           </span>
         </div>
-        <p className="text-[12px] font-medium text-slate-500">
-          {caption}
-          {partNote ? ` ${partNote}` : ""}
-        </p>
+        <p className="text-[12px] font-medium text-slate-500">{caption}</p>
       </div>
 
       {options.length > 2 ? (

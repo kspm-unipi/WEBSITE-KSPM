@@ -13,6 +13,8 @@ export interface LeadershipPeriodDoc extends AuditFields {
   label: string;
   order: number;
   active: boolean;
+  /** Status publikasi ke halaman publik; data lama tanpa field ini dianggap terbit. */
+  published: boolean;
   note: string;
 }
 
@@ -22,7 +24,8 @@ const leadershipPeriodSchema = new Schema<LeadershipPeriodDoc>(
     seedKey: seedKeyField,
     label: { type: String, required: true, trim: true },
     order: { type: Number, default: 0 },
-    active: { type: Boolean, default: true },
+    active: { type: Boolean, default: false },
+    published: { type: Boolean, default: true },
     note: { type: String, default: "", trim: true },
   },
   baseSchemaOptions,

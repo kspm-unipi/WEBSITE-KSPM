@@ -7,11 +7,13 @@ export {
 } from "./events";
 export { getPrograms } from "./programs";
 export {
+  getActiveLeadershipShowcase,
   getFeaturedLeaders,
   getLeadershipPeriods,
   getLeadershipPeriodSummaries,
   getLeaders,
   type LeadershipPeriodSummary,
+  type LeadershipShowcase,
 } from "./leadership";
 export { getTestimonials } from "./testimonials";
 export { getPartners } from "./partners";

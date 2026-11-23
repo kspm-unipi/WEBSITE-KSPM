@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import type { SectionIntro } from "@content/types";
 import { cn } from "@/lib/cn";
@@ -6,6 +7,8 @@ import { HighlightedText } from "./HighlightedText";
 
 interface SectionHeadingProps {
   intro: SectionIntro;
+  subtitle?: string;
+  meta?: ReactNode;
   tone?: "light" | "dark";
   align?: "left" | "center";
   action?: { label: string; href: string };
@@ -14,6 +17,8 @@ interface SectionHeadingProps {
 
 export function SectionHeading({
   intro,
+  subtitle,
+  meta,
   tone = "light",
   align = "left",
   action,
@@ -35,6 +40,7 @@ export function SectionHeading({
           <span className="eyebrow-line" aria-hidden="true" />
           {intro.eyebrow}
         </p>
+        {meta ? <div className="mt-4">{meta}</div> : null}
         <h2
           className={cn(
             "mt-5 text-balance font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] sm:text-4xl lg:text-[42px]",
@@ -47,6 +53,16 @@ export function SectionHeading({
             tone={tone}
           />
         </h2>
+        {subtitle ? (
+          <p
+            className={cn(
+              "mt-3 text-[13px] font-semibold uppercase tracking-[0.12em]",
+              isDark ? "text-gold-300" : "text-royal-700",
+            )}
+          >
+            {subtitle}
+          </p>
+        ) : null}
         <p
           className={cn(
             "mt-4 max-w-xl text-[15px] leading-relaxed",

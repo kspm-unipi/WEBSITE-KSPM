@@ -637,7 +637,9 @@ export async function createContent(
   validatePageContent(runtimeModule, data);
 
   if (key === "pengurus") {
-    await assertLeadershipPeriod(String(data.period ?? ""));
+    const period = await assertLeadershipPeriod(String(data.period ?? ""));
+    data.period = period.label;
+    data.periodId = new mongoose.Types.ObjectId(period.id);
   }
 
   if (key === "navigasi") {
@@ -712,7 +714,11 @@ export async function updateContent(
   validatePageContent(runtimeModule, { ...existing, ...data });
 
   if (key === "pengurus") {
-    await assertLeadershipPeriod(String(data.period ?? existing.period ?? ""));
+    const period = await assertLeadershipPeriod(
+      String(data.period ?? existing.period ?? ""),
+    );
+    data.period = period.label;
+    data.periodId = new mongoose.Types.ObjectId(period.id);
   }
 
   if (key === "navigasi" && Array.isArray(data.items)) {

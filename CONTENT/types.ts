@@ -349,10 +349,19 @@ export interface AboutContent {
   };
 }
 
+/** Pengaturan section Pengurus di Beranda. Data pengurus selalu dari periode aktif. */
+export interface HomeLeadershipContent extends SectionIntro {
+  subtitle?: string;
+  badgeLabel?: string;
+  previewCount?: number;
+  buttonLabel?: string;
+  buttonHref?: string;
+}
+
 export interface HomeContent {
   about: SectionIntro;
   programs: SectionIntro;
-  leadership: SectionIntro;
+  leadership: HomeLeadershipContent;
   events: SectionIntro;
   gallery: SectionIntro;
   articles: SectionIntro;

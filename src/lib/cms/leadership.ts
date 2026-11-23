@@ -29,6 +29,19 @@ function fallbackPeriods(): string[] {
   ).sort((a, b) => b.localeCompare(a, "id", { numeric: true }));
 }
 
+/** Tahun akhir label periode, dipakai untuk mengurutkan periode terbaru dulu. */
+export function periodEndYear(label: string): number {
+  const years = label.match(/(?:19|20)\d{2}/g);
+  if (!years || years.length === 0) return Number.NEGATIVE_INFINITY;
+  return Number(years[years.length - 1]);
+}
+
+function newestFirst(a: string, b: string): number {
+  const byYear = periodEndYear(b) - periodEndYear(a);
+  if (Number.isFinite(byYear) && byYear !== 0) return byYear;
+  return b.localeCompare(a, "id", { numeric: true });
+}
+
 export async function getLeaders(): Promise<Leader[]> {
   try {
     await connectToDatabase();
@@ -59,7 +72,7 @@ export async function getLeadershipPeriods(): Promise<string[]> {
     const [periodDocs, rawPublished] = await Promise.all([
       LeadershipPeriodModel.find({ deletedAt: null })
         .sort({ order: 1, label: -1 })
-        .lean<{ label: string }[]>(),
+        .lean<Pick<LeadershipPeriodDoc, "label" | "published">[]>(),
       LeadershipModel.distinct("period", {
         deletedAt: null,
         status: "published",
@@ -80,14 +93,13 @@ export async function getLeadershipPeriods(): Promise<string[]> {
 
     for (const doc of periodDocs) {
       const label = doc.label.trim();
-      if (!label || seen.has(label) || !publishedSet.has(label)) continue;
-      ordered.push(label);
+      if (!label || seen.has(label)) continue;
       seen.add(label);
+      if (doc.published === false || !publishedSet.has(label)) continue;
+      ordered.push(label);
     }
 
-    const extras = published
-      .filter((label) => !seen.has(label))
-      .sort((a, b) => b.localeCompare(a, "id", { numeric: true }));
+    const extras = published.filter((label) => !seen.has(label)).sort(newestFirst);
 
     if (ordered.length > 0 || extras.length > 0) {
       return [...ordered, ...extras];
@@ -138,7 +150,7 @@ export async function getLeadershipPeriodSummaries(): Promise<LeadershipPeriodSu
     const [periodDocs, publishedLabels, countRows] = await Promise.all([
       LeadershipPeriodModel.find({ deletedAt: null })
         .sort({ order: 1, label: -1 })
-        .lean<Pick<LeadershipPeriodDoc, "label" | "order" | "active">[]>(),
+        .lean<Pick<LeadershipPeriodDoc, "label" | "order" | "active" | "published">[]>(),
       LeadershipModel.distinct("period", {
         deletedAt: null,
         status: "published",
@@ -161,16 +173,17 @@ export async function getLeadershipPeriodSummaries(): Promise<LeadershipPeriodSu
     );
 
     const registered = new Set(periodDocs.map((doc) => doc.label.trim()));
+    const publicDocs = periodDocs.filter((doc) => doc.published !== false);
     const extras = published
       .filter((label) => !registered.has(label))
-      .sort((a, b) => b.localeCompare(a, "id", { numeric: true }));
+      .sort(newestFirst);
     const maxOrder = periodDocs.reduce(
       (max, doc) => Math.max(max, Number(doc.order ?? 0)),
       -1,
     );
 
     const rows: LeadershipPeriodSummary[] = [
-      ...periodDocs.map((doc) => {
+      ...publicDocs.map((doc) => {
         const label = doc.label.trim();
         return {
           label,
@@ -199,12 +212,41 @@ export async function getLeadershipPeriodSummaries(): Promise<LeadershipPeriodSu
   return fallbackPeriodSummaries();
 }
 
-export async function getFeaturedLeaders(limit = 4): Promise<Leader[]> {
-  const [leaders, periods] = await Promise.all([getLeaders(), getLeadershipPeriods()]);
-  const currentPeriod = periods[0] ?? leaders[0]?.period ?? "";
+export interface LeadershipShowcase {
+  period: LeadershipPeriodSummary;
+  leaders: Leader[];
+}
 
-  return leaders
-    .filter((leader) => !currentPeriod || leader.period === currentPeriod)
-    .sort((a, b) => a.order - b.order)
+/**
+ * Data Beranda: hanya periode aktif (terbaru bila ada lebih dari satu).
+ * Tanpa periode aktif, Beranda tidak menampilkan data pengurus agar arsip
+ * tidak tercampur dengan periode yang sedang berjalan.
+ */
+export async function getActiveLeadershipShowcase(
+  limit = 12,
+): Promise<LeadershipShowcase | null> {
+  const [periods, leaders] = await Promise.all([
+    getLeadershipPeriodSummaries(),
+    getLeaders(),
+  ]);
+
+  if (periods.length === 0) return null;
+
+  const chosen = periods
+    .filter((item) => item.active)
+    .sort((a, b) => newestFirst(a.label, b.label))[0];
+
+  if (!chosen) return null;
+
+  const preview = leaders
+    .filter((leader) => leader.period === chosen.label)
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "id"))
     .slice(0, limit);
+
+  return { period: chosen, leaders: preview };
+}
+
+export async function getFeaturedLeaders(limit = 4): Promise<Leader[]> {
+  const showcase = await getActiveLeadershipShowcase(limit);
+  return showcase?.leaders ?? [];
 }

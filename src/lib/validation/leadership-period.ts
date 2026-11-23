@@ -9,11 +9,19 @@ export const leadershipPeriodLabelSchema = z
 export const leadershipPeriodCreateSchema = z.object({
   label: leadershipPeriodLabelSchema,
   order: z.coerce.number().int().min(0).max(999).optional().default(0),
-  active: z.boolean().optional().default(true),
+  active: z.boolean().optional().default(false),
+  published: z.boolean().optional().default(true),
   note: z.string().trim().max(300, "Catatan maksimal 300 karakter.").optional().default(""),
 });
 
-export const leadershipPeriodUpdateSchema = leadershipPeriodCreateSchema.partial();
+/** PATCH harus benar-benar parsial: jangan membawa default dari skema create. */
+export const leadershipPeriodUpdateSchema = z.object({
+  label: leadershipPeriodLabelSchema.optional(),
+  order: z.coerce.number().int().min(0).max(999).optional(),
+  active: z.boolean().optional(),
+  published: z.boolean().optional(),
+  note: z.string().trim().max(300, "Catatan maksimal 300 karakter.").optional(),
+});
 
 export const leadershipPeriodQuerySchema = z.object({
   q: z.string().trim().max(80).optional().default(""),
@@ -30,6 +38,7 @@ export interface LeadershipPeriodOption {
   label: string;
   order: number;
   active: boolean;
+  published: boolean;
   leaderCount: number;
 }
 

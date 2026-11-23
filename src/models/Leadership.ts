@@ -20,6 +20,8 @@ export interface LeadershipDoc extends AuditFields {
   division: string;
   photo: string;
   period: string;
+  /** Relasi opsional ke registri periode; data lama tetap memakai label. */
+  periodId?: mongoose.Types.ObjectId | null;
   order: number;
   bio: string;
   instagram?: string;
@@ -38,6 +40,7 @@ const leadershipSchema = new Schema<LeadershipDoc>(
     division: { type: String, required: true, trim: true },
     photo: { type: String, required: true },
     period: { type: String, required: true, trim: true },
+    periodId: { type: Schema.Types.ObjectId, ref: "LeadershipPeriod", default: null },
     order: { type: Number, default: 0 },
     bio: { type: String, default: "", trim: true },
     instagram: { type: String, default: "", trim: true },
@@ -52,6 +55,7 @@ leadershipSchema.index({ slug: 1 }, { unique: true });
 leadershipSchema.index({ seedKey: 1 }, { unique: true, sparse: true });
 leadershipSchema.index({ division: 1, order: 1 });
 leadershipSchema.index({ status: 1, order: 1 });
+leadershipSchema.index({ periodId: 1, order: 1 });
 leadershipSchema.index({ deletedAt: 1 });
 
 export const LeadershipModel: Model<LeadershipDoc> =

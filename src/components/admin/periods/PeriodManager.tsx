@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ChevronLeft,
@@ -28,6 +29,7 @@ interface EditorState {
   label: string;
   order: string;
   active: boolean;
+  published: boolean;
   note: string;
 }
 
@@ -52,7 +54,14 @@ async function readJson<T>(response: Response): Promise<T> {
 }
 
 function emptyEditor(): EditorState {
-  return { mode: "create", label: "", order: "0", active: true, note: "" };
+  return {
+    mode: "create",
+    label: "",
+    order: "0",
+    active: false,
+    published: true,
+    note: "",
+  };
 }
 
 export function PeriodManager({ initial, can }: PeriodManagerProps) {
@@ -118,6 +127,7 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
       label: row.label,
       order: String(row.order),
       active: row.active,
+      published: row.published,
       note: row.note,
     });
     setEditorError("");
@@ -134,6 +144,7 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
       label: editor.label.trim(),
       order: Number(editor.order) || 0,
       active: editor.active,
+      published: editor.published,
       note: editor.note.trim(),
     };
 
@@ -198,8 +209,9 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
             Periode Kepengurusan
           </h1>
           <p className="mt-1.5 max-w-2xl text-[12px] leading-relaxed text-slate-500">
-            Kelola daftar periode. Pengurus lama tetap tersimpan dan dapat difilter
-            berdasarkan periodenya. Periode yang masih dipakai tidak dapat dihapus.
+            Kelola daftar periode. Hanya satu periode yang aktif; mengaktifkan periode
+            baru otomatis mengarsipkan periode sebelumnya tanpa menghapus datanya. Periode
+            yang masih dipakai tidak dapat dihapus.
           </p>
         </div>
 
@@ -228,7 +240,7 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
               <p className="mt-1 text-[11.5px] text-slate-500">
                 {editor.mode === "edit"
                   ? "Mengubah nama periode akan memperbarui seluruh pengurus pada periode ini."
-                  : "Periode baru dapat dipilih saat menambah atau mengubah pengurus."}
+                  : "Periode baru dapat dipilih saat menambah atau mengubah pengurus. Hanya satu periode yang boleh aktif."}
               </p>
             </div>
             <button
@@ -298,10 +310,32 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
                 className="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-[12.5px] text-navy-900 outline-none transition focus:border-royal-400"
               >
                 <option value="active">Aktif</option>
-                <option value="inactive">Nonaktif</option>
+                <option value="inactive">Arsip</option>
               </select>
               <span className="mt-1 block text-[10.5px] text-slate-500">
-                Nonaktif tidak muncul saat menambah pengurus baru; arsip tetap dapat dilihat.
+                Mengaktifkan periode ini otomatis mengarsipkan periode lain. Hanya satu
+                periode aktif pada satu waktu.
+              </span>
+            </label>
+
+            <label className="block">
+              <span className="mb-1 block text-[11px] font-semibold text-navy-800">
+                Publikasi
+              </span>
+              <select
+                value={editor.published ? "published" : "hidden"}
+                onChange={(event) =>
+                  setEditor((prev) =>
+                    prev ? { ...prev, published: event.target.value === "published" } : prev,
+                  )
+                }
+                className="w-full rounded-lg border border-navy-200 bg-white px-3 py-2.5 text-[12.5px] text-navy-900 outline-none transition focus:border-royal-400"
+              >
+                <option value="published">Terbit di situs</option>
+                <option value="hidden">Disembunyikan</option>
+              </select>
+              <span className="mt-1 block text-[10.5px] text-slate-500">
+                Periode yang disembunyikan tidak tampil di Beranda maupun /pengurus.
               </span>
             </label>
 
@@ -396,18 +430,35 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
                     </td>
                     <td className="px-4 py-3.5 text-[11px] text-slate-600">{row.order}</td>
                     <td className="px-4 py-3.5">
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                          row.active
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-slate-100 text-slate-600"
-                        }`}
-                      >
-                        {row.active ? "Aktif" : "Nonaktif"}
-                      </span>
+                      <div className="flex flex-col items-start gap-1">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                            row.active
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {row.active ? "Aktif" : "Arsip"}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                            row.published
+                              ? "bg-royal-50 text-royal-700"
+                              : "bg-amber-50 text-amber-700"
+                          }`}
+                        >
+                          {row.published ? "Terbit" : "Tersembunyi"}
+                        </span>
+                      </div>
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex justify-end gap-1.5">
+                        <Link
+                          href={`/admin/pengurus?period=${encodeURIComponent(row.label)}`}
+                          className="inline-flex items-center rounded-md border border-navy-200 px-2 py-1 text-[10.5px] font-semibold text-navy-800 transition hover:border-royal-300 hover:text-royal-700"
+                        >
+                          Pengurus
+                        </Link>
                         {can.update ? (
                           <button
                             type="button"
@@ -446,15 +497,30 @@ export function PeriodManager({ initial, can }: PeriodManagerProps) {
                       {row.leaderCount} pengurus · urutan {row.order}
                     </p>
                   </div>
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                      row.active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
-                    }`}
-                  >
-                    {row.active ? "Aktif" : "Nonaktif"}
-                  </span>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                        row.active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {row.active ? "Aktif" : "Arsip"}
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                        row.published ? "bg-royal-50 text-royal-700" : "bg-amber-50 text-amber-700"
+                      }`}
+                    >
+                      {row.published ? "Terbit" : "Tersembunyi"}
+                    </span>
+                  </div>
                 </div>
-                <div className="mt-3 flex gap-1.5">
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  <Link
+                    href={`/admin/pengurus?period=${encodeURIComponent(row.label)}`}
+                    className="inline-flex items-center rounded-md border border-navy-200 px-2 py-1 text-[10.5px] font-semibold text-navy-800"
+                  >
+                    Kelola pengurus
+                  </Link>
                   {can.update ? (
                     <button
                       type="button"

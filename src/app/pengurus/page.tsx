@@ -18,8 +18,6 @@ import {
 import { siteSettings } from "@/lib/cms/public";
 import { applyLeadershipTokens } from "@/lib/leadership-text";
 
-const LEADERS_PER_PAGE = 8;
-
 interface LeadershipPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
@@ -27,24 +25,34 @@ interface LeadershipPageProps {
 interface PeriodPage {
   period: LeadershipPeriodSummary;
   leaders: Leader[];
-  part: number;
-  partCount: number;
 }
 
 function firstValue(value: string | string[] | undefined): string {
   return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
 }
 
-/** Periode pertama mengikuti urutan admin; periode pilihan admin didahulukan. */
+/** Tahun akhir label periode, dipakai untuk mengurutkan periode terbaru dulu. */
+function periodEndYear(label: string): number {
+  const years = label.match(/(?:19|20)\d{2}/g);
+  if (!years || years.length === 0) return Number.NEGATIVE_INFINITY;
+  return Number(years[years.length - 1]);
+}
+
+/**
+ * Urutan bawaan: periode terbaru otomatis di halaman pertama. Admin tetap bisa
+ * menyematkan periode tertentu lewat "Periode yang tampil pertama".
+ */
 function orderPeriods(
   periods: LeadershipPeriodSummary[],
   preferred: string,
 ): LeadershipPeriodSummary[] {
-  const ordered = [...periods].sort(
-    (a, b) =>
-      a.order - b.order ||
-      b.label.localeCompare(a.label, "id", { numeric: true }),
-  );
+  const ordered = [...periods].sort((a, b) => {
+    /* Periode aktif selalu jadi halaman pertama; sisanya arsip terbaru dulu. */
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    const byYear = periodEndYear(b.label) - periodEndYear(a.label);
+    if (Number.isFinite(byYear) && byYear !== 0) return byYear;
+    return b.label.localeCompare(a.label, "id", { numeric: true });
+  });
 
   const label = preferred.trim();
   if (label) {
@@ -56,8 +64,8 @@ function orderPeriods(
 }
 
 /**
- * Satu halaman = satu periode (dipecah per 8 kartu bila perlu). Pengurus dari
- * periode berbeda tidak pernah berada di halaman yang sama.
+ * Satu halaman = satu periode. Seluruh pengurus periode tersebut ditampilkan
+ * tanpa batas jumlah, dan periode berbeda tidak pernah dicampur.
  */
 function buildPages(
   periods: LeadershipPeriodSummary[],
@@ -66,31 +74,11 @@ function buildPages(
   const sorted = [...leaders].sort(
     (a, b) => a.order - b.order || a.name.localeCompare(b.name, "id"),
   );
-  const pages: PeriodPage[] = [];
 
-  for (const period of periods) {
-    const periodLeaders = sorted.filter(
-      (leader) => leader.period === period.label,
-    );
-    const partCount = Math.max(
-      1,
-      Math.ceil(periodLeaders.length / LEADERS_PER_PAGE),
-    );
-
-    for (let part = 0; part < partCount; part += 1) {
-      pages.push({
-        period,
-        leaders: periodLeaders.slice(
-          part * LEADERS_PER_PAGE,
-          (part + 1) * LEADERS_PER_PAGE,
-        ),
-        part,
-        partCount,
-      });
-    }
-  }
-
-  return pages;
+  return periods.map((period) => ({
+    period,
+    leaders: sorted.filter((leader) => leader.period === period.label),
+  }));
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -141,8 +129,6 @@ export default async function LeadershipPage({ searchParams }: LeadershipPagePro
           leaderCount: 0,
         },
         leaders: [],
-        part: 0,
-        partCount: 1,
       },
     ];
   }
@@ -175,11 +161,6 @@ export default async function LeadershipPage({ searchParams }: LeadershipPagePro
     viewed.label,
     total,
   );
-  const partNote =
-    current.partCount > 1
-      ? `(bagian ${current.part + 1} dari ${current.partCount})`
-      : undefined;
-
   return (
     <>
       <PageHero intro={intro}>
@@ -204,7 +185,6 @@ export default async function LeadershipPage({ searchParams }: LeadershipPagePro
               period={viewed.label}
               active={viewed.active}
               caption={caption}
-              partNote={partNote}
               labels={settings.labels}
             />
           </Reveal>

@@ -84,7 +84,7 @@ export function LeadershipPageEditor({
 
   const previewPeriod =
     periods.find((period) => period.label === content.defaultPeriod) ?? periods[0];
-  const previewLabel = previewPeriod?.label ?? "2026/2027";
+  const previewLabel = previewPeriod?.label ?? "";
   const previewCount = previewPeriod?.leaderCount ?? 0;
   const previewBadge = applyLeadershipTokens(
     content.periodBadge ?? "",
@@ -452,8 +452,9 @@ export function LeadershipPageEditor({
                 Navigasi periode
               </h2>
               <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
-                Halaman /pengurus menampilkan satu periode per halaman. Urutan
-                lain mengikuti menu Periode Kepengurusan.
+                Halaman /pengurus menampilkan satu periode per halaman. Secara
+                bawaan periode terbaru otomatis tampil pertama; pilih periode
+                tertentu hanya jika ingin menimpanya.
               </p>
 
               <label className="mt-4 block">
@@ -467,7 +468,7 @@ export function LeadershipPageEditor({
                   }
                   className={inputClass}
                 >
-                  <option value="">Otomatis (urutan periode teratas)</option>
+                  <option value="">Otomatis (periode terbaru)</option>
                   {periods.map((period) => (
                     <option key={period.id} value={period.label}>
                       {period.label} · {period.active ? "Aktif" : "Arsip"} ·{" "}
@@ -506,10 +507,12 @@ export function LeadershipPageEditor({
                 Cara kerja halaman
               </h2>
               <ul className="mt-2 list-disc space-y-1.5 pl-4">
-                <li>Maksimal 8 kartu pengurus per halaman, tanpa mencampur periode.</li>
+                <li>Seluruh pengurus satu periode tampil di halaman periode tersebut, tanpa batas jumlah.</li>
+                <li>Periode berbeda tidak pernah dicampur dalam satu halaman.</li>
                 <li>Nomor halaman, Previous, dan Next memakai URL /pengurus.</li>
                 <li>Periode arsip tetap tampil selama menyimpan pengurus.</li>
                 <li>Periode aktif baru tetap tampil walau belum punya pengurus.</li>
+                <li>Menambah periode baru tidak perlu mengubah kode atau deploy ulang.</li>
               </ul>
             </section>
           </div>

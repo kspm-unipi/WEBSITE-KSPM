@@ -15,9 +15,9 @@ import {
 import { PartnersBlock } from "@/components/site/PartnersBlock";
 import {
   getAboutContent,
+  getActiveLeadershipShowcase,
   getEvents,
   getGalleryAlbums,
-  getFeaturedLeaders,
   getHomeSections,
   getPartners,
   getPrograms,
@@ -28,6 +28,7 @@ import {
   hasPageSections,
 } from "@/lib/cms";
 import { siteSettings } from "@/lib/cms/public";
+import { resolveLeadershipHome } from "@/lib/leadership-home";
 import { sectionIntroSchema } from "@/lib/validation/pages";
 import { ctaContentSchema } from "@/lib/validation/pages";
 import type { SectionDesign } from "@/lib/section-design";
@@ -66,7 +67,7 @@ export default async function HomePage() {
     home,
     about,
     programs,
-    featuredLeaders,
+    leadershipShowcase,
     events,
     upcomingEvents,
     galleryAlbums,
@@ -80,7 +81,7 @@ export default async function HomePage() {
     getHomeSections(),
     getAboutContent(),
     getPrograms(),
-    getFeaturedLeaders(),
+    getActiveLeadershipShowcase(12),
     getEvents(),
     getUpcomingEvents(),
     getGalleryAlbums(),
@@ -175,7 +176,10 @@ export default async function HomePage() {
             <LeadershipBlock
               key={`${type}-${index}`}
               intro={introFor(section.content, home.leadership)}
-              leaders={featuredLeaders}
+              config={resolveLeadershipHome(section.content, home.leadership)}
+              leaders={leadershipShowcase?.leaders ?? []}
+              period={leadershipShowcase?.period ?? null}
+              organization={settings.organizationName}
               labels={settings.labels}
               design={section.design}
             />

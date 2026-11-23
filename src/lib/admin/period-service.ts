@@ -59,6 +59,7 @@ function serialize(
     label: doc.label,
     order: Number(doc.order ?? 0),
     active: doc.active !== false,
+    published: doc.published !== false,
     leaderCount: counts?.count ?? 0,
     publishedCount: counts?.published ?? 0,
     note: doc.note ?? "",
@@ -96,6 +97,29 @@ async function countsFor(labels: string[]): Promise<Map<string, LeaderCounts>> {
  * Mendaftarkan periode lama yang hanya tersimpan sebagai teks pada data pengurus.
  * Tidak mengubah dokumen pengurus apa pun.
  */
+async function linkLegacyPeriodIds(): Promise<void> {
+  const needsLink = await LeadershipModel.exists({
+    deletedAt: null,
+    $or: [{ periodId: { $exists: false } }, { periodId: null }],
+  });
+  if (!needsLink) return;
+
+  const docs = await LeadershipPeriodModel.find({ deletedAt: null })
+    .select("label")
+    .lean<(Pick<LeadershipPeriodDoc, "label"> & { _id: mongoose.Types.ObjectId })[]>();
+
+  for (const doc of docs) {
+    await LeadershipModel.updateMany(
+      {
+        period: labelRegex(doc.label),
+        deletedAt: null,
+        $or: [{ periodId: { $exists: false } }, { periodId: null }],
+      },
+      { $set: { periodId: doc._id } },
+    );
+  }
+}
+
 export async function syncLegacyLeadershipPeriods(): Promise<number> {
   await connectToDatabase();
 
@@ -116,31 +140,35 @@ export async function syncLegacyLeadershipPeriods(): Promise<number> {
   );
   const missing = legacy.filter((label) => !existing.has(label.toLowerCase()));
 
-  if (missing.length === 0) return 0;
+  if (missing.length > 0) {
+    const allLabels = Array.from(
+      new Set([...docs.map((doc) => doc.label.trim()), ...missing]),
+    ).sort((a, b) => b.localeCompare(a, "id", { numeric: true }));
 
-  const allLabels = Array.from(
-    new Set([...docs.map((doc) => doc.label.trim()), ...missing]),
-  ).sort((a, b) => b.localeCompare(a, "id", { numeric: true }));
-
-  await LeadershipPeriodModel.bulkWrite(
-    allLabels.map((label, index) => ({
-      updateOne: {
-        filter: { label: labelRegex(label), deletedAt: null },
-        update: {
-          $set: { order: index, updatedAt: new Date() },
-          $setOnInsert: {
-            label,
-            active: true,
-            note: "",
-            createdBy: null,
-            updatedBy: null,
-            deletedAt: null,
+    await LeadershipPeriodModel.bulkWrite(
+      allLabels.map((label, index) => ({
+        updateOne: {
+          filter: { label: labelRegex(label), deletedAt: null },
+          update: {
+            $set: { order: index, updatedAt: new Date() },
+            $setOnInsert: {
+              label,
+              /* Registri otomatis tidak boleh mengambil status aktif dari admin. */
+              active: false,
+              published: true,
+              note: "",
+              createdBy: null,
+              updatedBy: null,
+              deletedAt: null,
+            },
           },
+          upsert: true,
         },
-        upsert: true,
-      },
-    })),
-  );
+      })),
+    );
+  }
+
+  await linkLegacyPeriodIds();
 
   return missing.length;
 }
@@ -166,6 +194,7 @@ export async function listPeriodOptions(options?: {
       label: row.label,
       order: row.order,
       active: row.active,
+      published: row.published,
       leaderCount: row.leaderCount,
     };
   });
@@ -264,8 +293,11 @@ async function assertPeriodNotInUse(label: string): Promise<void> {
 /**
  * Validasi relasi dipakai saat pengurus dibuat/diubah. Nilai periode lama yang
  * sudah dipakai data pengurus diterima dan otomatis didaftarkan.
+ * Mengembalikan referensi periode agar pengurus dapat menyimpan periodId.
  */
-export async function assertLeadershipPeriod(label: string): Promise<void> {
+export async function assertLeadershipPeriod(
+  label: string,
+): Promise<{ id: string; label: string }> {
   const value = label.trim();
   if (!value) {
     throw new ApiError(422, "Periode wajib dipilih.", {
@@ -273,11 +305,13 @@ export async function assertLeadershipPeriod(label: string): Promise<void> {
     });
   }
 
-  const registered = await LeadershipPeriodModel.exists({
+  const registered = await LeadershipPeriodModel.findOne({
     label: labelRegex(value),
     deletedAt: null,
-  });
-  if (registered) return;
+  }).lean<(LeadershipPeriodDoc & { _id: mongoose.Types.ObjectId }) | null>();
+  if (registered) {
+    return { id: String(registered._id), label: registered.label };
+  }
 
   const legacy = await LeadershipModel.exists({
     period: value,
@@ -296,19 +330,26 @@ export async function assertLeadershipPeriod(label: string): Promise<void> {
     .select("order")
     .lean<{ order?: number } | null>();
 
-  await LeadershipPeriodModel.updateOne(
+  const doc = await LeadershipPeriodModel.findOneAndUpdate(
     { label: labelRegex(value), deletedAt: null },
     {
       $setOnInsert: {
         label: value,
         order: Number(last?.order ?? -1) + 1,
-        active: true,
+        active: false,
+        published: true,
         note: "",
         deletedAt: null,
       },
     },
-    { upsert: true },
-  );
+    { upsert: true, returnDocument: "after" },
+  ).lean<(LeadershipPeriodDoc & { _id: mongoose.Types.ObjectId }) | null>();
+
+  if (!doc) {
+    throw new ApiError(500, "Gagal mendaftarkan periode pengurus.");
+  }
+
+  return { id: String(doc._id), label: doc.label };
 }
 
 export async function createLeadershipPeriod(
@@ -322,12 +363,20 @@ export async function createLeadershipPeriod(
   const doc = await LeadershipPeriodModel.create({
     label: input.label,
     order: input.order ?? 0,
-    active: input.active ?? true,
+    active: input.active ?? false,
+    published: input.published ?? true,
     note: input.note ?? "",
     deletedAt: null,
     createdBy: actor.id,
     updatedBy: actor.id,
   });
+
+  if (doc.active) {
+    await LeadershipPeriodModel.updateMany(
+      { _id: { $ne: doc._id }, deletedAt: null, active: true },
+      { $set: { active: false, updatedBy: actor.id } },
+    );
+  }
 
   await logActivity({
     actor,
@@ -335,7 +384,12 @@ export async function createLeadershipPeriod(
     entityType: "leadership_period",
     entityId: String(doc._id),
     description: `Menambahkan periode kepengurusan ${input.label}.`,
-    metadata: { label: input.label, order: input.order, active: input.active },
+    metadata: {
+      label: input.label,
+      order: input.order,
+      active: doc.active,
+      published: doc.published,
+    },
     ip: ctx?.ip,
     userAgent: ctx?.userAgent,
   });
@@ -369,6 +423,7 @@ export async function updateLeadershipPeriod(
   if (input.label !== undefined) update.label = nextLabel;
   if (input.order !== undefined) update.order = input.order;
   if (input.active !== undefined) update.active = input.active;
+  if (input.published !== undefined) update.published = input.published;
   if (input.note !== undefined) update.note = input.note;
 
   const updated = await LeadershipPeriodModel.findOneAndUpdate(
@@ -379,12 +434,22 @@ export async function updateLeadershipPeriod(
 
   if (!updated) throw new ApiError(404, "Periode tidak ditemukan atau sudah dihapus.");
 
+  /* Satu periode aktif: mengaktifkan periode ini mengarsipkan periode lain. */
+  let archived = 0;
+  if (input.active === true) {
+    const result = await LeadershipPeriodModel.updateMany(
+      { _id: { $ne: id }, deletedAt: null, active: true },
+      { $set: { active: false, updatedBy: actor.id } },
+    );
+    archived = result.modifiedCount ?? 0;
+  }
+
   let movedLeaders = 0;
 
   if (labelChanged) {
     const result = await LeadershipModel.updateMany(
       { period: existing.label },
-      { $set: { period: nextLabel, updatedBy: actor.id } },
+      { $set: { period: nextLabel, periodId: updated._id, updatedBy: actor.id } },
     );
     movedLeaders = result.modifiedCount ?? 0;
 
@@ -406,8 +471,10 @@ export async function updateLeadershipPeriod(
       from: existing.label,
       to: nextLabel,
       active: updated.active,
+      published: updated.published,
       order: updated.order,
       movedLeaders,
+      archivedPeriods: archived,
     },
     ip: ctx?.ip,
     userAgent: ctx?.userAgent,

@@ -22,6 +22,15 @@ export const pageIntroSchema = z.object({
 
 export const sectionIntroSchema = pageIntroSchema;
 
+/** Section Pengurus di Beranda: intro + pengaturan tampilan data periode aktif. */
+export const leadershipHomeSchema = sectionIntroSchema.extend({
+  subtitle: z.string().trim().max(300).optional(),
+  badgeLabel: z.string().trim().max(80).optional(),
+  previewCount: z.coerce.number().int().min(1).max(12).optional(),
+  buttonLabel: z.string().trim().max(60).optional(),
+  buttonHref: z.union([urlPathSchema, z.literal("")]).optional(),
+});
+
 export const ctaContentSchema = z.object({
   eyebrow: z.string().trim().min(1).max(80),
   title: z.string().trim().min(3).max(300),
@@ -363,7 +372,7 @@ export const sectionContentSchemas = {
   ticker: tickerContentSchema,
   about: sectionIntroSchema,
   programs: sectionIntroSchema,
-  leadership: sectionIntroSchema,
+  leadership: leadershipHomeSchema,
   events: sectionIntroSchema,
   gallery: sectionIntroSchema,
   articles: sectionIntroSchema,

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
+  CalendarDays,
   Lightbulb,
   MessageCircle,
   ShieldCheck,
@@ -31,6 +32,7 @@ import { TestimonialSlider } from "@/components/testimonials/TestimonialSlider";
 import { HighlightedText } from "@/components/ui/HighlightedText";
 import { buttonClass } from "@/components/ui/buttonStyles";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import type { ResolvedLeadershipHome } from "@/lib/leadership-home";
 import { cn } from "@/lib/cn";
 import {
   defaultSectionDesign,
@@ -209,16 +211,31 @@ export function ProgramsBlock({
 
 export function LeadershipBlock({
   intro,
+  config,
   leaders,
+  period,
+  organization,
   labels,
   design,
 }: {
   intro: SectionIntro;
+  config: ResolvedLeadershipHome;
   leaders: Leader[];
+  period: { label: string; active: boolean } | null;
+  organization?: string;
   labels: SiteSettings["labels"];
   design?: SectionDesign;
 }) {
   const d = resolved(design);
+  const eyebrow = /^kepengurusan$/i.test(intro.eyebrow.trim()) && organization
+    ? `KEPENGURUSAN ${organization.toUpperCase()}`
+    : intro.eyebrow;
+  const preview = leaders.slice(0, config.previewCount);
+  const badge = period
+    ? period.active
+      ? config.badgeLabel
+      : "PERIODE ARSIP"
+    : "";
 
   return (
     <section
@@ -228,19 +245,65 @@ export function LeadershipBlock({
       <div className="container-x">
         <Reveal>
           <SectionHeading
-            intro={intro}
+            intro={{ ...intro, eyebrow }}
+            subtitle={config.subtitle}
             align={d.align === "center" ? "center" : "left"}
-            action={{ label: labels.viewAll, href: "/pengurus" }}
+            action={
+              config.buttonHref
+                ? { label: config.buttonLabel || labels.viewAll, href: config.buttonHref }
+                : undefined
+            }
+            meta={
+              period ? (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em]",
+                      period.active
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-slate-100 text-slate-600",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full",
+                        period.active ? "bg-emerald-500" : "bg-slate-400",
+                      )}
+                      aria-hidden="true"
+                    />
+                    {badge}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-navy-100 bg-mist px-3 py-1 text-[11px] font-semibold text-navy-800">
+                    <CalendarDays className="h-3.5 w-3.5 text-royal-600" aria-hidden="true" />
+                    {period.label}
+                  </span>
+                </div>
+              ) : undefined
+            }
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {leaders.map((leader, index) => (
-            <Reveal key={leader.id} delay={index * 80}>
-              <LeaderCard leader={leader} />
-            </Reveal>
-          ))}
-        </div>
+        {preview.length === 0 ? (
+          <Reveal>
+            <div className="mt-10 rounded-2xl border border-dashed border-navy-200 bg-mist/60 px-6 py-12 text-center">
+              <p className="text-[14px] font-semibold text-navy-900">
+                Pengurus periode {period?.label ?? "aktif"} belum ditambahkan.
+              </p>
+              <p className="mx-auto mt-1.5 max-w-md text-[12px] leading-relaxed text-slate-500">
+                Data pengurus akan tampil otomatis di sini setelah ditambahkan melalui
+                dashboard admin.
+              </p>
+            </div>
+          </Reveal>
+        ) : (
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {preview.map((leader, index) => (
+              <Reveal key={leader.id} delay={index * 80}>
+                <LeaderCard leader={leader} />
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

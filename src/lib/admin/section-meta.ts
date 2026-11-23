@@ -54,6 +54,45 @@ function introDefaults(title: string, eyebrow: string) {
   };
 }
 
+const leadershipHomeFields: SectionField[] = [
+  { group: "Konten", name: "eyebrow", label: "Label seksi", type: "text" },
+  { group: "Konten", name: "title", label: "Judul", type: "text" },
+  { group: "Konten", name: "highlight", label: "Kata kunci sorotan", type: "text" },
+  { group: "Konten", name: "subtitle", label: "Subjudul", type: "text" },
+  { group: "Konten", name: "description", label: "Deskripsi", type: "textarea" },
+  {
+    group: "Periode aktif",
+    name: "badgeLabel",
+    label: "Label badge periode aktif",
+    type: "text",
+    placeholder: "PERIODE AKTIF",
+  },
+  {
+    group: "Periode aktif",
+    name: "previewCount",
+    label: "Jumlah kartu pengurus di Beranda",
+    type: "number",
+    min: 1,
+    max: 12,
+    step: 1,
+    help: "Nama periode dan data pengurus diambil otomatis dari periode aktif. Tidak perlu ditulis manual.",
+  },
+  {
+    group: "Tombol",
+    name: "buttonLabel",
+    label: "Teks tombol",
+    type: "text",
+    placeholder: "Lihat Semua Pengurus",
+  },
+  {
+    group: "Tombol",
+    name: "buttonHref",
+    label: "Tautan tombol",
+    type: "text",
+    placeholder: "/pengurus",
+  },
+];
+
 const heroBackgroundPositionOptions: SectionFieldOption[] = [
   { value: "center", label: "Tengah" },
   { value: "top", label: "Atas" },
@@ -353,9 +392,21 @@ const sectionMetaList: SectionMeta[] = [
   {
     type: "leadership",
     label: "Pengurus",
-    description: "Pengantar seksi pengurus.",
-    fields: introFields,
-    defaults: introDefaults("Pengurus seksi", "Pengurus"),
+    description:
+      "Pengantar seksi pengurus. Daftar dan jumlah kartu mengikuti periode aktif yang diatur di menu Periode Kepengurusan.",
+    fields: leadershipHomeFields,
+    defaults: {
+      eyebrow: "KEPENGURUSAN KSPM UNIPI",
+      title: "Orang-orang di balik KSPM UNIPI.",
+      highlight: "KSPM UNIPI",
+      subtitle: "",
+      description:
+        "Tim yang berdedikasi untuk menghadirkan program edukasi pasar modal yang relevan, inklusif, dan berdampak bagi mahasiswa.",
+      badgeLabel: "PERIODE AKTIF",
+      previewCount: 4,
+      buttonLabel: "Lihat Semua Pengurus",
+      buttonHref: "/pengurus",
+    },
   },
   {
     type: "events",

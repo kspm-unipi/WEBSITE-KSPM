@@ -2,9 +2,9 @@ import { Sparkles } from "lucide-react";
 import type { PublicPageSection } from "@/lib/cms/pages";
 import {
   getAboutContent,
+  getActiveLeadershipShowcase,
   getEvents,
   getGalleryAlbums,
-  getFeaturedLeaders,
   getHomeSections,
   getPrograms,
   getPublishedArticles,
@@ -13,6 +13,7 @@ import {
 } from "@/lib/cms";
 import { siteSettings } from "@/lib/cms/public";
 import { resolveHeroContent } from "@/lib/hero-content";
+import { resolveLeadershipHome } from "@/lib/leadership-home";
 import { HeroSection } from "@/components/home/HeroSection";
 import {
   ctaContentSchema,
@@ -47,7 +48,7 @@ export async function CustomPageSections({ sections }: CustomPageSectionsProps) 
     home,
     about,
     programs,
-    featuredLeaders,
+    leadershipShowcase,
     events,
     upcomingEvents,
     albums,
@@ -58,7 +59,7 @@ export async function CustomPageSections({ sections }: CustomPageSectionsProps) 
     getHomeSections(),
     getAboutContent(),
     getPrograms(),
-    getFeaturedLeaders(),
+    getActiveLeadershipShowcase(12),
     getEvents(),
     getUpcomingEvents(),
     getGalleryAlbums(),
@@ -143,7 +144,10 @@ export async function CustomPageSections({ sections }: CustomPageSectionsProps) 
               <LeadershipBlock
                 key={section.id}
                 intro={intro ?? introFallbacks.leadership}
-                leaders={featuredLeaders}
+                config={resolveLeadershipHome(section.content, home.leadership)}
+                leaders={leadershipShowcase?.leaders ?? []}
+                period={leadershipShowcase?.period ?? null}
+                organization={settings.organizationName}
                 labels={settings.labels}
                 design={section.design}
               />
