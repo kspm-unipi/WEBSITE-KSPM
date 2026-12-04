@@ -16,6 +16,12 @@
     @apply bg-white font-sans text-ink antialiased;
   }
 
+  /* Area overscroll halaman publik ikut hijau; dashboard tetap terang. */
+  html:has([data-site-theme="forest"]),
+  body:has([data-site-theme="forest"]) {
+    background-color: #0b1f17;
+  }
+
   h1,
   h2,
   h3,
@@ -261,6 +267,216 @@
 
 .section-design.section-heading-xl :is(h1, h2) {
   zoom: 1.24;
+}
+
+/* ==========================================================================
+   Dark Forest Green — hanya untuk website publik (data-site-theme="forest").
+   Dashboard admin tidak memakai scope ini sehingga tampilannya tidak berubah.
+   ========================================================================== */
+[data-site-theme="forest"] {
+  color-scheme: dark;
+
+  /* Palet hijau hutan */
+  --forest-bg: #0b1f17;
+  --forest-section: #10271d;
+  --forest-card: #173326;
+  --forest-elevated: #1c3a2b;
+  --forest-gold: #d4a91e;
+  --forest-gold-bright: #e5c15a;
+  --forest-text: #f1efe5;
+  --forest-muted: #91a69a;
+  --forest-border: #294436;
+
+  /* Pemetaan ulang palet merek agar utility navy/royal/gold ikut tema */
+  --color-navy-50: 28 58 43;
+  --color-navy-100: 41 68 54;
+  --color-navy-200: 41 68 54;
+  --color-navy-300: 122 150 133;
+  --color-navy-400: 145 166 154;
+  --color-navy-500: 92 125 105;
+  --color-navy-600: 110 143 123;
+  --color-navy-700: 28 58 43;
+  --color-navy-800: 23 51 38;
+  --color-navy-900: 16 39 29;
+  --color-navy-950: 11 31 23;
+
+  --color-royal-50: 28 58 43;
+  --color-royal-100: 41 68 54;
+  --color-royal-200: 41 68 54;
+  --color-royal-300: 212 169 30;
+  --color-royal-400: 212 169 30;
+  --color-royal-500: 212 169 30;
+  --color-royal-600: 229 193 90;
+  --color-royal-700: 212 169 30;
+  --color-royal-800: 229 193 90;
+  --color-royal-900: 229 193 90;
+  --color-royal-950: 241 239 229;
+
+  --color-gold-50: 28 58 43;
+  --color-gold-100: 41 68 54;
+  --color-gold-200: 229 193 90;
+  --color-gold-300: 229 193 90;
+  --color-gold-400: 212 169 30;
+  --color-gold-500: 184 145 26;
+  --color-gold-600: 154 122 21;
+  --color-gold-700: 124 68 23;
+  --color-gold-800: 124 68 23;
+  --color-gold-900: 105 58 24;
+
+  --color-mist: 11 31 23;
+  --color-ink: 241 239 229;
+
+  --shadow-soft: 0 24px 60px -28px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 18px 50px -24px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 60px rgba(212, 169, 30, 0.25);
+
+  background-color: var(--forest-bg);
+  color: var(--forest-text);
+}
+
+/* Latar halaman & section */
+[data-site-theme="forest"] .bg-white {
+  background-color: var(--forest-card);
+}
+
+[data-site-theme="forest"] section.bg-white {
+  background-color: var(--forest-section);
+}
+
+[data-site-theme="forest"] .bg-white\/90 {
+  background-color: rgba(23, 51, 38, 0.92);
+}
+
+[data-site-theme="forest"] .bg-white\/95 {
+  background-color: rgba(16, 39, 29, 0.96);
+}
+
+[data-site-theme="forest"] .bg-white\/70 {
+  background-color: rgba(23, 51, 38, 0.72);
+}
+
+[data-site-theme="forest"] .bg-slate-100 {
+  background-color: var(--forest-elevated);
+}
+
+[data-site-theme="forest"] .bg-slate-50 {
+  background-color: var(--forest-section);
+}
+
+[data-site-theme="forest"] .border-white\/60 {
+  border-color: rgba(41, 68, 54, 0.9);
+}
+
+[data-site-theme="forest"] .surface-card {
+  border-color: var(--forest-border);
+  background-color: var(--forest-card);
+  box-shadow: 0 20px 50px -40px rgba(0, 0, 0, 0.8);
+}
+
+/* Teks: ivory untuk utama, sage untuk sekunder */
+[data-site-theme="forest"] .text-white,
+[data-site-theme="forest"] .text-navy-950,
+[data-site-theme="forest"] .text-navy-900,
+[data-site-theme="forest"] .text-navy-800 {
+  color: var(--forest-text);
+}
+
+[data-site-theme="forest"] .text-slate-700,
+[data-site-theme="forest"] .text-slate-600 {
+  color: #b7c7bc;
+}
+
+[data-site-theme="forest"] .text-slate-500,
+[data-site-theme="forest"] .text-slate-400 {
+  color: var(--forest-muted);
+}
+
+[data-site-theme="forest"] .text-slate-300 {
+  color: rgba(145, 166, 154, 0.55);
+}
+
+[data-site-theme="forest"] .text-navy-700 {
+  color: var(--forest-muted);
+}
+
+[data-site-theme="forest"] .text-white\/45,
+[data-site-theme="forest"] .text-white\/55,
+[data-site-theme="forest"] .text-white\/65 {
+  color: var(--forest-muted);
+}
+
+/* Di atas panel transparan, sage 60% perlu sedikit lebih terang agar lolos kontras. */
+[data-site-theme="forest"] .text-white\/60 {
+  color: #a8bdb0;
+}
+
+[data-site-theme="forest"] .text-white\/85 {
+  color: var(--forest-text);
+}
+
+[data-site-theme="forest"] .section-tone-dark :is(h1, h2, h3, h4) {
+  color: var(--forest-text) !important;
+}
+
+[data-site-theme="forest"] .section-tone-dark :is(p, li) {
+  color: var(--forest-muted) !important;
+}
+
+[data-site-theme="forest"] .text-navy-800\/80,
+[data-site-theme="forest"] .text-navy-800\/70 {
+  color: rgba(241, 239, 229, 0.78);
+}
+
+/* Teks gelap di atas tombol gold tetap kontras */
+[data-site-theme="forest"] :is(.bg-gold-400, .bg-gold-300, .bg-gold-500, .bg-gold-200).text-navy-950,
+[data-site-theme="forest"] :is(.bg-gold-400, .bg-gold-300, .bg-gold-500, .bg-gold-200) .text-navy-950 {
+  color: #0b1f17;
+}
+
+/* Kontrol form */
+[data-site-theme="forest"] .input-field {
+  border-color: var(--forest-border);
+  background-color: var(--forest-elevated);
+  color: var(--forest-text);
+}
+
+[data-site-theme="forest"] .input-field::placeholder {
+  color: rgba(145, 166, 154, 0.7);
+}
+
+[data-site-theme="forest"] .lead {
+  color: var(--forest-muted);
+}
+
+/* Dekorasi latar */
+[data-site-theme="forest"] .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 169, 30, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 169, 30, 0.06) 1px, transparent 1px);
+}
+
+[data-site-theme="forest"] .bg-dots {
+  background-image: radial-gradient(rgba(229, 193, 90, 0.16) 1px, transparent 1px);
+}
+
+/* Chip status emerald tetap terbaca di latar gelap */
+[data-site-theme="forest"] .bg-emerald-50 {
+  background-color: rgba(110, 211, 165, 0.12);
+}
+
+[data-site-theme="forest"] .text-emerald-700,
+[data-site-theme="forest"] .text-emerald-600 {
+  color: #7ee0b0;
+}
+
+/* Tile logo mitra sengaja putih agar logo tetap terbaca */
+[data-site-theme="forest"] .logo-tile {
+  background-color: #ffffff;
+}
+
+[data-site-theme="forest"] :focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--forest-bg), 0 0 0 4px var(--forest-gold);
 }
 
 @layer utilities {

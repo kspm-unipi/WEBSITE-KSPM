@@ -19,7 +19,7 @@ export function SiteChrome({ navbar, footer, globalBanner, children }: SiteChrom
   }
 
   return (
-    <>
+    <div data-site-theme="forest">
       <a
         href="#main-content"
         className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy-950 shadow-lg transition focus:translate-y-0"
@@ -31,6 +31,6 @@ export function SiteChrome({ navbar, footer, globalBanner, children }: SiteChrom
       {globalBanner}
       {children}
       {footer}
-    </>
+    </div>
   );
 }

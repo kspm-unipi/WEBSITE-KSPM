@@ -52,7 +52,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
   const href = safeHref(partner.websiteUrl);
   const body = (
     <>
-      <span className="flex h-24 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-2 ring-1 ring-navy-50 sm:h-28">
+      <span className="logo-tile flex h-24 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-2 ring-1 ring-navy-50 sm:h-28">
         {partner.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -137,7 +137,7 @@ export function PartnersBlock({
       id="mitra"
       aria-label="Kolaborasi dan mitra KSPM UNIPI"
       className={cn(
-        "relative overflow-hidden bg-gradient-to-b from-white via-mist/40 to-white py-20 sm:py-24",
+        "relative overflow-hidden bg-[linear-gradient(180deg,#0b1f17_0%,#10271d_50%,#0b1f17_100%)] py-20 sm:py-24",
         sectionDesignClassName(d),
       )}
       style={sectionDesignStyle(d)}
