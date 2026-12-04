@@ -1,11 +1,13 @@
 import "server-only";
 import mongoose, { type Mongoose } from "mongoose";
 import {
+  describeMongoUriTarget,
   getMongoDbName,
   getMongoUriScheme,
   hasDbNameInUri,
   mongoUriIssues,
   normalizeMongoUri,
+  type MongoUriTarget,
 } from "@/lib/mongodb-config";
 
 const SERVER_SELECTION_TIMEOUT_MS = 8_000;
@@ -43,6 +45,7 @@ export type MongoFailureKind =
   | "network"
   | "timeout"
   | "auth"
+  | "authorization"
   | "tls"
   | "unknown";
 
@@ -61,7 +64,9 @@ const FAILURE_HINTS: Record<MongoFailureKind, string> = {
     "Koneksi ke Atlas ditolak atau tidak terjangkau. Tambahkan IP keluar Netlify ke Atlas Network Access.",
   timeout:
     "Waktu seleksi server habis. Umumnya IP Netlify belum diizinkan di Atlas Network Access.",
-  auth: "Autentikasi database gagal. Periksa username/password pada MONGODB_URI (tidak dicatat di log).",
+  auth: "Autentikasi database gagal (username/password). Periksa kredensial pada MONGODB_URI (tidak dicatat di log).",
+  authorization:
+    "Login berhasil tetapi akses ditolak. Periksa peran database user pada Atlas dan nama database tujuan.",
   tls: "Negosiasi TLS/SSL dengan Atlas gagal. Periksa sertifikat dan opsi TLS pada connection string.",
   unknown: "Penyebab koneksi tidak dikenali. Periksa log fungsi Netlify.",
 };
@@ -112,6 +117,15 @@ export function describeMongoFailure(error: unknown): MongoFailureInfo {
     )
   ) {
     kind = "auth";
+  } else if (
+    // Kode 13 = Unauthorized: kredensial benar tetapi tidak berhak atas
+    // database/aksi. Dibedakan agar tidak salah mengarahkan ke reset password.
+    /\b13\b/.test(code ?? "") ||
+    /not authorized|unauthorized|not allowed to|requires authentication/.test(
+      haystack,
+    )
+  ) {
+    kind = "authorization";
   } else if (/ssl|tls|certificate|self[- ]signed/.test(haystack)) {
     kind = "tls";
   } else if (
@@ -139,17 +153,25 @@ function logMongoConfigOnce(uri: string, dbName: string) {
     (key) => Boolean(process.env[key]?.trim()),
   );
 
+  const target = describeMongoUriTarget(uri);
+
   console.info("[mongodb] runtime config", {
     uriVariable: "MONGODB_URI",
     uriSet: true,
     uriScheme: getMongoUriScheme(uri),
     dbNameInUri: hasDbNameInUri(uri),
     dbName,
+    target,
     aliasVariablesDetected: aliasNames.length ? aliasNames : undefined,
   });
 }
 
-function logConnectionFailure(error: unknown, dbName: string) {
+export interface MongoFailureLogContext {
+  dbName: string;
+  target?: MongoUriTarget;
+}
+
+function logConnectionFailure(error: unknown, context: MongoFailureLogContext) {
   const failure = describeMongoFailure(error);
 
   console.error("[mongodb] koneksi gagal", {
@@ -157,8 +179,9 @@ function logConnectionFailure(error: unknown, dbName: string) {
     name: failure.name,
     code: failure.code,
     hint: failure.hint,
-    dbName,
+    dbName: context.dbName,
     uriScheme: getMongoUriScheme(normalizeMongoUri(process.env.MONGODB_URI)),
+    target: context.target ?? describeMongoUriTarget(process.env.MONGODB_URI),
     serverSelectionTimeoutMs: SERVER_SELECTION_TIMEOUT_MS,
   });
 }
@@ -183,6 +206,7 @@ export async function connectToDatabase(): Promise<Mongoose> {
 
     const uri = normalizeMongoUri(process.env.MONGODB_URI);
     const dbName = getMongoDbName();
+    const target = describeMongoUriTarget(uri);
 
     logMongoConfigOnce(uri, dbName);
 
@@ -203,7 +227,7 @@ export async function connectToDatabase(): Promise<Mongoose> {
       })
       .catch((error: unknown) => {
         cached.promise = null;
-        logConnectionFailure(error, dbName);
+        logConnectionFailure(error, { dbName, target });
         throw error;
       });
   }

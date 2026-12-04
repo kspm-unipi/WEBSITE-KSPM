@@ -21,6 +21,8 @@ const loginErrorMessages: Record<string, string> = {
     "Server Netlify tidak bisa menjangkau MongoDB Atlas (koneksi ditolak/timeout). Tambahkan IP keluar Netlify ke Atlas Network Access, lalu redeploy.",
   db_auth:
     "Autentikasi ke MongoDB Atlas gagal. Periksa username dan password pada MONGODB_URI di environment Netlify.",
+  db_authorization:
+    "Login database berhasil tetapi akses ditolak. Periksa peran database user dan nama database pada MONGODB_URI/MONGODB_DB di Netlify.",
   db_unavailable:
     "Server tidak dapat terhubung ke database MongoDB. Periksa MONGODB_URI dan Network Access Atlas untuk Netlify.",
 };

@@ -3,6 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import { authConfig } from "./auth.config";
 import { connectToDatabase, describeMongoFailure } from "@/lib/mongodb";
+import { describeMongoUriTarget, getMongoDbName } from "@/lib/mongodb-config";
 import { AdminModel, type AdminDoc } from "@/models/Admin";
 import { verifyPassword } from "@/lib/auth/password";
 import {
@@ -21,6 +22,7 @@ type LoginErrorCode =
   | "db_dns"
   | "db_network"
   | "db_auth"
+  | "db_authorization"
   | "server_config";
 
 class LoginSignInError extends CredentialsSignin {
@@ -42,7 +44,8 @@ function logAuthEnvironment() {
     secretSet: Boolean(
       process.env.AUTH_SECRET?.trim() || process.env.NEXTAUTH_SECRET?.trim(),
     ),
-    dbName: process.env.MONGODB_DB?.trim() || "kspm_unipi",
+    dbName: getMongoDbName(),
+    mongoTarget: describeMongoUriTarget(process.env.MONGODB_URI),
     nodeEnv: process.env.NODE_ENV,
   });
 }
@@ -170,6 +173,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             name: failure.name,
             code: failure.code,
             hint: failure.hint,
+            dbName: getMongoDbName(),
+            mongoTarget: describeMongoUriTarget(process.env.MONGODB_URI),
           });
 
           const code: LoginErrorCode =
@@ -179,9 +184,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 ? "db_dns"
                 : failure.kind === "auth"
                   ? "db_auth"
-                  : failure.kind === "network" || failure.kind === "timeout"
-                    ? "db_network"
-                    : "db_unavailable";
+                  : failure.kind === "authorization"
+                    ? "db_authorization"
+                    : failure.kind === "network" || failure.kind === "timeout"
+                      ? "db_network"
+                      : "db_unavailable";
 
           throw new LoginSignInError(code);
         }
