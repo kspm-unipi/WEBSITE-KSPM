@@ -53,6 +53,7 @@ export interface MongoFailureInfo {
   kind: MongoFailureKind;
   name: string;
   code: string | null;
+  labels: string[];
   hint: string;
 }
 
@@ -87,6 +88,21 @@ function readErrorCode(error: unknown): string | null {
   return null;
 }
 
+/** Label driver (mis. TransientTransactionError). Tidak memuat kredensial. */
+function readErrorLabels(error: unknown): string[] {
+  if (!error || typeof error !== "object") return [];
+
+  const labels = (error as { errorLabelSet?: unknown }).errorLabelSet;
+  if (labels instanceof Set) return [...labels].map(String);
+
+  const record = error as { labels?: unknown; cause?: { errorLabelSet?: unknown } };
+  const fallback = record.cause?.errorLabelSet ?? record.labels;
+  if (fallback instanceof Set) return [...fallback].map(String);
+  if (Array.isArray(fallback)) return fallback.map(String);
+
+  return [];
+}
+
 /**
  * Mengubah error koneksi menjadi klasifikasi aman. Pesan asli tidak pernah
  * dikembalikan karena dapat memuat URI, username, atau password.
@@ -97,6 +113,7 @@ export function describeMongoFailure(error: unknown): MongoFailureInfo {
       kind: "config",
       name: error.name,
       code: null,
+      labels: [],
       hint: FAILURE_HINTS.config,
     };
   }
@@ -104,6 +121,7 @@ export function describeMongoFailure(error: unknown): MongoFailureInfo {
   const name = error instanceof Error ? error.name : "UnknownError";
   const message = error instanceof Error ? error.message : String(error ?? "");
   const code = readErrorCode(error);
+  const labels = readErrorLabels(error);
   const haystack = `${name} ${code ?? ""} ${message}`.toLowerCase();
 
   let kind: MongoFailureKind = "unknown";
@@ -142,7 +160,7 @@ export function describeMongoFailure(error: unknown): MongoFailureInfo {
     kind = "timeout";
   }
 
-  return { kind, name, code, hint: FAILURE_HINTS[kind] };
+  return { kind, name, code, labels, hint: FAILURE_HINTS[kind] };
 }
 
 function logMongoConfigOnce(uri: string, dbName: string) {
@@ -178,6 +196,7 @@ function logConnectionFailure(error: unknown, context: MongoFailureLogContext) {
     kind: failure.kind,
     name: failure.name,
     code: failure.code,
+    labels: failure.labels.length ? failure.labels : undefined,
     hint: failure.hint,
     dbName: context.dbName,
     uriScheme: getMongoUriScheme(normalizeMongoUri(process.env.MONGODB_URI)),

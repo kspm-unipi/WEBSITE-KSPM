@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed.ts",
     "db:report": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-report.ts",
+    "db:doctor": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-doctor.mjs",
     "periode:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/migrate-leadership-periods.ts",
     "admin:create": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-admin.ts"
   },

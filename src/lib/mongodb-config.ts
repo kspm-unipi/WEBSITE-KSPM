@@ -106,13 +106,53 @@ export function describeMongoUriTarget(raw: string | undefined): MongoUriTarget 
   }
 }
 
+// Token contoh yang lazim ikut tersalin dari dokumentasi/template
+// (mis. `.env.example`). Dibandingkan case-insensitive.
+const KNOWN_PLACEHOLDER_TOKENS = [
+  "<user>",
+  "<username>",
+  "<password>",
+  "<pass>",
+  "<pwd>",
+  "<cluster>",
+  "<host>",
+  "<dbname>",
+  "<database>",
+  "<db>",
+];
+
+/**
+ * Nama token placeholder yang terdeteksi pada URI. Aman dicatat karena hanya
+ * mengembalikan label seperti "<password>", bukan nilai rahasianya.
+ */
+export function findPlaceholderTokens(uri: string): string[] {
+  const lower = uri.toLowerCase();
+
+  const known = KNOWN_PLACEHOLDER_TOKENS.filter((token) => lower.includes(token));
+  if (known.length) return [...new Set(known)];
+
+  // Token generik apa pun berbentuk <...>.
+  const generic = uri.match(/<[a-z0-9_.-]+>/gi);
+  return generic ? [...new Set(generic.map((token) => token.toLowerCase()))] : [];
+}
+
 /** Daftar masalah nama/format variabel; hanya nama, tanpa nilai rahasia. */
 export function mongoUriIssues(raw: string | undefined = process.env.MONGODB_URI): string[] {
   const uri = normalizeMongoUri(raw);
 
   if (!uri) return ["MONGODB_URI"];
   if (!MONGO_URI_PATTERN.test(uri)) return ["MONGODB_URI (format tidak valid)"];
-  if (/[<>]/.test(uri)) return ["MONGODB_URI (masih berisi placeholder)"];
+
+  const placeholders = findPlaceholderTokens(uri);
+  if (placeholders.length) {
+    return [`MONGODB_URI (masih berisi placeholder: ${placeholders.join(", ")})`];
+  }
+
+  // Ada tanda < atau > tetapi bukan token placeholder yang dikenal: biasanya
+  // karakter pada username/password yang belum di-percent-encode.
+  if (/[<>]/.test(uri)) {
+    return ["MONGODB_URI (tanda < atau > pada kredensial belum di-encode)"];
+  }
 
   return [];
 }

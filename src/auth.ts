@@ -172,6 +172,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             kind: failure.kind,
             name: failure.name,
             code: failure.code,
+            labels: failure.labels.length ? failure.labels : undefined,
             hint: failure.hint,
             dbName: getMongoDbName(),
             mongoTarget: describeMongoUriTarget(process.env.MONGODB_URI),
