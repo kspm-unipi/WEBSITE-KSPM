@@ -32,6 +32,13 @@ class LoginSignInError extends CredentialsSignin {
   }
 }
 
+/** Mask email untuk log server: hanya awal nama + domain. Bukan rahasia. */
+function maskEmail(email: string): string {
+  const [name, domain] = email.split("@");
+  if (!domain) return email ? `${email.slice(0, 2)}***` : "(empty)";
+  return `${name.slice(0, 1)}***@${domain}`;
+}
+
 let envLogged = false;
 
 /** Log sekali per instance: hanya status ada/tidak, tanpa nilai rahasia. */
@@ -100,7 +107,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             .lean<AdminDoc>();
 
           if (!admin) {
+            // Jarak waktu kecil menyamakan profil waktu dengan kasus password
+            // salah agar tidak membocorkan keberadaan akun lewat timing.
             await new Promise((resolve) => setTimeout(resolve, 150));
+            console.warn("[auth] login ditolak", {
+              reason: "account_not_found",
+              email: maskEmail(email),
+              dbName: getMongoDbName(),
+            });
             await recordLoginFailure({
               email,
               ip,
@@ -117,6 +131,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           );
 
           if (!passwordValid) {
+            console.warn("[auth] login ditolak", {
+              reason: "password_mismatch",
+              email: maskEmail(email),
+              role: admin.role,
+              hashFormatValid: String(admin.passwordHash ?? "").startsWith("$2"),
+              dbName: getMongoDbName(),
+            });
             await recordLoginFailure({
               email,
               ip,
@@ -128,6 +149,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           }
 
           if (!admin.isActive || admin.status !== "published") {
+            console.warn("[auth] login ditolak", {
+              reason: "account_inactive",
+              email: maskEmail(email),
+              isActive: admin.isActive,
+              status: admin.status,
+              dbName: getMongoDbName(),
+            });
             await recordLoginFailure({
               email,
               ip,
