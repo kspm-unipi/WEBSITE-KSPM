@@ -29,12 +29,59 @@ export function hasDbNameInUri(uri: string): boolean {
   return /^mongodb(?:\+srv)?:\/\/[^/]+\/[^?]+/i.test(uri);
 }
 
+export function hasAuthSourceParam(uri: string): boolean {
+  try {
+    const parsed = new URL(uri.replace(/^mongodb(\+srv)?/i, "http"));
+    return Boolean(parsed.searchParams.get("authSource")?.trim());
+  } catch {
+    return false;
+  }
+}
+
 export function getMongoAuthSource(uri: string): string {
   try {
     const parsed = new URL(uri.replace(/^mongodb(\+srv)?/i, "http"));
     return parsed.searchParams.get("authSource")?.trim() || "default";
   } catch {
     return "default";
+  }
+}
+
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+/**
+ * Membangun ulang URI dengan username/password dalam bentuk percent-encoded.
+ * Mengembalikan null bila URI tidak berubah (kredensial sudah benar) atau
+ * tidak dapat diparsing. Dipakai hanya sebagai percobaan ulang setelah
+ * autentikasi gagal; pemanggil tidak pernah mencetak hasilnya.
+ */
+export function reencodeMongoCredentials(uri: string): string | null {
+  try {
+    const scheme = getMongoUriScheme(uri);
+    if (scheme === "unknown") return null;
+
+    const parsed = new URL(uri.replace(/^mongodb(\+srv)?/i, "http"));
+    if (!parsed.username && !parsed.password) return null;
+
+    const username = encodeURIComponent(safeDecode(parsed.username));
+    const password = encodeURIComponent(safeDecode(parsed.password));
+
+    if (username === parsed.username && password === parsed.password) {
+      return null;
+    }
+
+    const query = parsed.searchParams.toString();
+    return `${scheme}://${username}:${password}@${parsed.host}${parsed.pathname}${
+      query ? `?${query}` : ""
+    }`;
+  } catch {
+    return null;
   }
 }
 
@@ -53,6 +100,7 @@ export interface MongoUriTarget {
   passwordNeedsEncoding: boolean;
   database: string;
   authSource: string;
+  authSourceExplicit: boolean;
   paramKeys: string[];
   uriLength: number;
 }
@@ -67,6 +115,7 @@ const EMPTY_TARGET: MongoUriTarget = {
   passwordNeedsEncoding: false,
   database: "",
   authSource: "default",
+  authSourceExplicit: false,
   paramKeys: [],
   uriLength: 0,
 };
@@ -98,6 +147,7 @@ export function describeMongoUriTarget(raw: string | undefined): MongoUriTarget 
       passwordNeedsEncoding: /[@:/?#[\]%]/.test(password),
       database: parsed.pathname.replace(/^\//, "") || "",
       authSource: parsed.searchParams.get("authSource")?.trim() || "default",
+      authSourceExplicit: Boolean(parsed.searchParams.get("authSource")?.trim()),
       paramKeys: [...parsed.searchParams.keys()],
       uriLength: uri.length,
     };

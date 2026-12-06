@@ -4,9 +4,11 @@ import {
   describeMongoUriTarget,
   getMongoDbName,
   getMongoUriScheme,
+  hasAuthSourceParam,
   hasDbNameInUri,
   mongoUriIssues,
   normalizeMongoUri,
+  reencodeMongoCredentials,
   type MongoUriTarget,
 } from "@/lib/mongodb-config";
 
@@ -65,7 +67,7 @@ const FAILURE_HINTS: Record<MongoFailureKind, string> = {
     "Koneksi ke Atlas ditolak atau tidak terjangkau. Tambahkan IP keluar Netlify ke Atlas Network Access.",
   timeout:
     "Waktu seleksi server habis. Umumnya IP Netlify belum diizinkan di Atlas Network Access.",
-  auth: "Autentikasi database gagal (username/password). Periksa kredensial pada MONGODB_URI (tidak dicatat di log).",
+  auth: "Autentikasi database gagal. Periksa username/password pada MONGODB_URI (bentuk percent-encoded bila memuat karakter khusus) dan authSource database user.",
   authorization:
     "Login berhasil tetapi akses ditolak. Periksa peran database user pada Atlas dan nama database tujuan.",
   tls: "Negosiasi TLS/SSL dengan Atlas gagal. Periksa sertifikat dan opsi TLS pada connection string.",
@@ -205,6 +207,125 @@ function logConnectionFailure(error: unknown, context: MongoFailureLogContext) {
   });
 }
 
+type ConnectOptions = NonNullable<Parameters<typeof mongoose.connect>[1]>;
+
+function buildConnectOptions(
+  uri: string,
+  dbName: string,
+  authSourceEnv?: string,
+): ConnectOptions {
+  const options: ConnectOptions = {
+    dbName,
+    serverSelectionTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
+    connectTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
+    maxPoolSize: 10,
+    bufferCommands: false,
+  };
+
+  // Alternatif pengaturan authSource lewat environment, tanpa menyunting URI.
+  if (authSourceEnv && !hasAuthSourceParam(uri)) {
+    options.authSource = authSourceEnv;
+  }
+
+  return options;
+}
+
+interface ConnectAttempt {
+  label: string;
+  uri: string;
+  options: ConnectOptions;
+}
+
+function buildConnectAttempts(
+  uri: string,
+  dbName: string,
+  target: MongoUriTarget,
+  authSourceEnv?: string,
+): ConnectAttempt[] {
+  const baseOptions = buildConnectOptions(uri, dbName, authSourceEnv);
+  const effectiveAuthSource = authSourceEnv ?? target.authSource;
+  const canUseAdmin = effectiveAuthSource !== "admin";
+
+  const attempts: ConnectAttempt[] = [{ label: "uri as-is", uri, options: baseOptions }];
+
+  // Atlas membuat database user pada auth DB "admin" secara default. Bila URI
+  // memakai authSource lain (atau tidak eksplisit), kegagalan auth dicoba
+  // ulang dengan admin tanpa mengubah kredensial.
+  if (canUseAdmin) {
+    attempts.push({
+      label: "authSource=admin",
+      uri,
+      options: { ...baseOptions, authSource: "admin" },
+    });
+  }
+
+  // Password yang baru diganti sering memuat karakter khusus dan tersimpan
+  // mentah di dashboard hosting; driver lalu memparsingnya salah.
+  const reencoded = reencodeMongoCredentials(uri);
+  if (reencoded) {
+    attempts.push({ label: "kredensial percent-encoded", uri: reencoded, options: baseOptions });
+    if (canUseAdmin) {
+      attempts.push({
+        label: "encoded + authSource=admin",
+        uri: reencoded,
+        options: { ...baseOptions, authSource: "admin" },
+      });
+    }
+  }
+
+  return attempts;
+}
+
+/**
+ * Menghubungkan ke Atlas. Hanya kegagalan autentikasi yang dicoba ulang
+ * dengan varian konfigurasi turunan (authSource/encoding); DNS, network, dan
+ * timeout langsung dilaporkan. Tidak ada kredensial yang dicatat.
+ */
+async function connectWithAuthFallback(
+  uri: string,
+  dbName: string,
+  target: MongoUriTarget,
+  authSourceEnv?: string,
+): Promise<Mongoose> {
+  const attempts = buildConnectAttempts(uri, dbName, target, authSourceEnv);
+  const effectiveAuthSource = authSourceEnv ?? target.authSource;
+  let lastError: unknown;
+
+  for (let index = 0; index < attempts.length; index += 1) {
+    const attempt = attempts[index];
+
+    try {
+      const instance = await mongoose.connect(attempt.uri, attempt.options);
+      if (index > 0) {
+        console.info("[mongodb] koneksi berhasil setelah percobaan ulang", {
+          attempt: attempt.label,
+          originalAuthSource: effectiveAuthSource,
+          target,
+        });
+      }
+      return instance;
+    } catch (error) {
+      lastError = error;
+      const failure = describeMongoFailure(error);
+      const hasNext = index < attempts.length - 1;
+
+      if (failure.kind !== "auth" || !hasNext) break;
+
+      console.warn("[mongodb] autentikasi gagal, mencoba varian koneksi berikutnya", {
+        attempt: attempt.label,
+        next: attempts[index + 1].label,
+        code: failure.code,
+        originalAuthSource: effectiveAuthSource,
+        target,
+      });
+      await mongoose.disconnect().catch(() => undefined);
+    }
+  }
+
+  logConnectionFailure(lastError, { dbName, target });
+  throw lastError;
+}
+
 /**
  * Koneksi MongoDB untuk kode server-side (route handler, server action,
  * server component). Jangan dipanggil dari komponen client.
@@ -229,26 +350,22 @@ export async function connectToDatabase(): Promise<Mongoose> {
 
     logMongoConfigOnce(uri, dbName);
 
-    cached.promise = mongoose
-      .connect(uri, {
-        dbName,
-        serverSelectionTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
-        connectTimeoutMS: SERVER_SELECTION_TIMEOUT_MS,
-        maxPoolSize: 10,
-        bufferCommands: false,
-      })
-      .then((instance) => {
+    const authSourceEnv = process.env.MONGODB_AUTH_SOURCE?.trim() || undefined;
+
+    cached.promise = (async () => {
+      try {
+        const instance = await connectWithAuthFallback(uri, dbName, target, authSourceEnv);
         console.info("[mongodb] koneksi berhasil", {
           dbName,
           uriScheme: getMongoUriScheme(uri),
+          authSource: authSourceEnv ?? target.authSource,
         });
         return instance;
-      })
-      .catch((error: unknown) => {
+      } catch (error) {
         cached.promise = null;
-        logConnectionFailure(error, { dbName, target });
         throw error;
-      });
+      }
+    })();
   }
 
   try {
