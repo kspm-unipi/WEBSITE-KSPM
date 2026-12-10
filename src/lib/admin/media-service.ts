@@ -6,11 +6,14 @@ import type { Actor, AuditContext } from "@/lib/admin/content-service";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
   createCloudinaryFolder,
+  describeCloudinaryFailure,
   destroyAsset,
   isCloudinaryConfigured,
   listCloudinaryFolders,
   renameAsset,
+  sanitizeCloudinaryMessage,
   uploadImage,
+  type CloudinaryFailureKind,
 } from "@/lib/cloudinary";
 import { ArticleModel } from "@/models/Article";
 import { BannerModel } from "@/models/Banner";
@@ -415,6 +418,43 @@ export async function registerUpload(options: {
   return String(doc._id);
 }
 
+const CLOUDINARY_ERROR_MESSAGES: Record<CloudinaryFailureKind, string> = {
+  config:
+    "Cloudinary belum dikonfigurasi pada server. Isi CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di environment (scope Functions).",
+  auth: "Cloudinary menolak kredensial. Periksa CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di environment Netlify — nilainya berbeda dengan akun Cloudinary.",
+  signature:
+    "Cloudinary menolak tanda tangan unggah. CLOUDINARY_API_KEY atau CLOUDINARY_API_SECRET tidak cocok dengan cloud name yang dipakai di Netlify.",
+  rate_limit: "Cloudinary sedang membatasi permintaan unggahan. Coba lagi beberapa saat.",
+  network: "Server tidak dapat menghubungi Cloudinary. Periksa koneksi keluar server lalu coba lagi.",
+  unknown: "Cloudinary gagal memproses gambar.",
+};
+
+function cloudinaryUploadApiError(error: unknown): ApiError {
+  const failure = describeCloudinaryFailure(error);
+
+  console.error("[cloudinary] unggah gagal", {
+    kind: failure.kind,
+    httpCode: failure.httpCode,
+    name: failure.name,
+    message: sanitizeCloudinaryMessage(failure.message),
+  });
+
+  const status =
+    failure.kind === "network"
+      ? 504
+      : failure.kind === "config" || failure.kind === "rate_limit"
+        ? 503
+        : 502;
+  const suffix =
+    failure.kind === "unknown" && failure.httpCode ? ` (HTTP ${failure.httpCode})` : "";
+
+  return new ApiError(status, `${CLOUDINARY_ERROR_MESSAGES[failure.kind]}${suffix}`, {
+    provider: "cloudinary",
+    kind: failure.kind,
+    httpCode: failure.httpCode,
+  });
+}
+
 export async function uploadMediaFiles(options: {
   files: File[];
   folder: string;
@@ -465,8 +505,25 @@ export async function uploadMediaFiles(options: {
       originalName: file.name,
       // SVG disimpan sebagai PNG agar aman ditampilkan dan dioptimalkan Next.js.
       format: detected === "image/svg+xml" ? "png" : undefined,
+    }).catch((error: unknown) => {
+      throw cloudinaryUploadApiError(error);
     });
-    const id = await registerUpload({ actor: options.actor, file, asset });
+
+    let id: string;
+    try {
+      id = await registerUpload({ actor: options.actor, file, asset });
+    } catch (error) {
+      const code = (error as { code?: unknown })?.code;
+      console.error("[media] gagal mencatat media setelah unggah Cloudinary", {
+        name: error instanceof Error ? error.name : "UnknownError",
+        code: typeof code === "number" || typeof code === "string" ? String(code) : undefined,
+        publicId: asset.publicId,
+      });
+      throw new ApiError(
+        500,
+        "Gambar berhasil diunggah ke Cloudinary tetapi gagal dicatat di pustaka media. Periksa koneksi database lalu coba lagi.",
+      );
+    }
 
     uploaded.push({
       id,
@@ -493,6 +550,13 @@ export async function uploadMediaFiles(options: {
     metadata: { folder: options.folder, count: uploaded.length },
     ip: options.ctx?.ip,
     userAgent: options.ctx?.userAgent,
+  }).catch((error: unknown) => {
+    // Unggahan sudah berhasil dan tercatat; kegagalan audit tidak boleh
+    // membuat pengguna mengulang unggah dan menghasilkan duplikat.
+    console.warn(
+      "[media] gagal menulis activity log unggahan:",
+      error instanceof Error ? error.name : "unknown",
+    );
   });
 
   return uploaded;

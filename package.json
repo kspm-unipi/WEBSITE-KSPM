@@ -14,6 +14,7 @@
     "db:report": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-report.ts",
     "db:doctor": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-doctor.mjs",
     "db:auth-doctor": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/diagnose-mongo-auth.mjs",
+    "cloudinary:doctor": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cloudinary-doctor.mjs",
     "periode:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/migrate-leadership-periods.ts",
     "admin:create": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-admin.ts"
   },

@@ -3,10 +3,28 @@ import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
 
 let configured = false;
 
+/**
+ * Nilai dari dashboard hosting sering ter-paste dengan spasi, newline, atau
+ * tanda kutip. Nilai mentah semacam itu membuat cloud name tidak dikenal atau
+ * tanda tangan (signature) tidak valid.
+ */
+function readCredential(name: string): string {
+  const raw = process.env[name] ?? "";
+  return raw.trim().replace(/^['"]+|['"]+$/g, "").trim();
+}
+
+export function cloudinaryConfigIssues(): string[] {
+  const missing: string[] = [];
+  if (!readCredential("CLOUDINARY_CLOUD_NAME")) missing.push("CLOUDINARY_CLOUD_NAME");
+  if (!readCredential("CLOUDINARY_API_KEY")) missing.push("CLOUDINARY_API_KEY");
+  if (!readCredential("CLOUDINARY_API_SECRET")) missing.push("CLOUDINARY_API_SECRET");
+  return missing;
+}
+
 function ensureConfigured() {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  const cloudName = readCredential("CLOUDINARY_CLOUD_NAME");
+  const apiKey = readCredential("CLOUDINARY_API_KEY");
+  const apiSecret = readCredential("CLOUDINARY_API_SECRET");
 
   if (!cloudName || !apiKey || !apiSecret) {
     throw new Error("Cloudinary belum dikonfigurasi pada environment server.");
@@ -26,11 +44,97 @@ function ensureConfigured() {
 }
 
 export function isCloudinaryConfigured(): boolean {
-  return Boolean(
-    process.env.CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_SECRET,
-  );
+  return cloudinaryConfigIssues().length === 0;
+}
+
+export type CloudinaryFailureKind =
+  | "config"
+  | "auth"
+  | "signature"
+  | "rate_limit"
+  | "network"
+  | "unknown";
+
+export interface CloudinaryFailureInfo {
+  kind: CloudinaryFailureKind;
+  httpCode: number | null;
+  name: string;
+  message: string;
+}
+
+/**
+ * Klasifikasi error Cloudinary untuk pesan yang spesifik. Pesan asli hanya
+ * dipakai untuk log setelah kredensial disamarkan. SDK membungkus detail di
+ * `error.error` ({ message, http_code }), bukan di properti teratas.
+ */
+export function describeCloudinaryFailure(error: unknown): CloudinaryFailureInfo {
+  const record = (error ?? {}) as {
+    message?: unknown;
+    name?: unknown;
+    http_code?: unknown;
+    error?: { message?: unknown; http_code?: unknown };
+  };
+
+  const nestedMessage = record.error?.message;
+  const topMessage = record.message;
+  const message =
+    typeof topMessage === "string" && topMessage && topMessage !== "[object Object]"
+      ? topMessage
+      : typeof nestedMessage === "string"
+        ? nestedMessage
+        : error instanceof Error
+          ? error.message
+          : String(error ?? "");
+
+  const httpCode =
+    typeof record.http_code === "number"
+      ? record.http_code
+      : typeof record.error?.http_code === "number"
+        ? record.error.http_code
+        : null;
+
+  const name = typeof record.name === "string" ? record.name : "CloudinaryError";
+  const haystack = message.toLowerCase();
+
+  let kind: CloudinaryFailureKind = "unknown";
+
+  if (!isCloudinaryConfigured()) {
+    kind = "config";
+  } else if (/invalid signature/.test(haystack)) {
+    kind = "signature";
+  } else if (
+    httpCode === 401 ||
+    httpCode === 403 ||
+    /invalid credential|unknown api key|api.?key.*(invalid|disabled)|api_secret|api secret|cloud_name|must supply/.test(
+      haystack,
+    )
+  ) {
+    kind = "auth";
+  } else if (
+    httpCode === 420 ||
+    httpCode === 429 ||
+    /rate limit|too many requests/.test(haystack)
+  ) {
+    kind = "rate_limit";
+  } else if (
+    /econnrefused|econnreset|econnaborted|enotfound|eai_again|etimedout|socket hang up|network|timedout/.test(
+      haystack,
+    )
+  ) {
+    kind = "network";
+  }
+
+  return { kind, httpCode, name, message };
+}
+
+/** Samarkan nilai kredensial bila SDK/API memantulkannya pada pesan error. */
+export function sanitizeCloudinaryMessage(message: string): string {
+  let sanitized = message;
+  for (const key of ["CLOUDINARY_API_SECRET", "CLOUDINARY_API_KEY", "CLOUDINARY_CLOUD_NAME"]) {
+    const value = readCredential(key);
+    if (value) sanitized = sanitized.split(value).join("[redacted]");
+  }
+  return sanitized.split("\n")[0].slice(0, 240);
 }
 
 export function normalizeFolder(folder: string): string {
@@ -92,7 +196,9 @@ export async function uploadImage(options: {
       },
       (error, response) => {
         if (error || !response) {
-          reject(new Error(error?.message ?? "Unggah ke Cloudinary gagal."));
+          // Pertahankan objek error asli (http_code, name) agar bisa
+          // diklasifikasikan; jangan hanya mengambil message.
+          reject(error ?? new Error("Unggah ke Cloudinary gagal."));
           return;
         }
         resolve(response);

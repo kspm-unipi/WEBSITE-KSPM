@@ -115,10 +115,21 @@ export function apiError(error: unknown): NextResponse {
     );
   }
 
-  console.error(
-    "[api] kesalahan tak tertangani:",
-    error instanceof Error ? error.message : "unknown",
-  );
+  const fallback = error as {
+    name?: unknown;
+    code?: unknown;
+    cause?: { code?: unknown };
+  };
+  console.error("[api] kesalahan tak tertangani:", {
+    name: error instanceof Error ? error.name : typeof fallback?.name === "string" ? fallback.name : "UnknownError",
+    code:
+      typeof fallback?.code === "number" || typeof fallback?.code === "string"
+        ? String(fallback.code)
+        : typeof fallback?.cause?.code === "number" || typeof fallback?.cause?.code === "string"
+          ? String(fallback.cause.code)
+          : undefined,
+    message: error instanceof Error ? error.message : "unknown",
+  });
 
   return NextResponse.json(
     { ok: false, error: "Terjadi kesalahan server. Coba lagi." },

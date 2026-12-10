@@ -16,7 +16,18 @@ export async function POST(request: Request): Promise<Response> {
       throw new ApiError(415, "Gunakan formulir multipart untuk mengunggah berkas.");
     }
 
-    const form = await request.formData();
+    let form: FormData;
+    try {
+      form = await request.formData();
+    } catch {
+      // Body multipart terputus atau melebihi batas platform. Tanpa ini,
+      // pengguna hanya melihat pesan 500 generik.
+      throw new ApiError(
+        400,
+        "Berkas unggahan tidak dapat dibaca. Coba unggah ulang dengan ukuran lebih kecil (maksimal 8 MB per berkas).",
+      );
+    }
+
     const folder = String(form.get("folder") ?? "").trim().slice(0, 120);
     const files = form
       .getAll("files")
