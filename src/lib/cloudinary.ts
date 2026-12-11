@@ -1,50 +1,81 @@
 import "server-only";
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
+import {
+  resolveCloudinaryCredentials,
+  type CloudinaryCredentials,
+} from "./cloudinary-settings";
 
-let configured = false;
+let configuredFingerprint: string | null = null;
+
+function applyConfig(creds: CloudinaryCredentials) {
+  cloudinary.config({
+    cloud_name: creds.cloudName,
+    api_key: creds.apiKey,
+    api_secret: creds.apiSecret,
+    secure: true,
+  });
+  configuredFingerprint = `${creds.cloudName}|${creds.apiKey}|${creds.apiSecret}`;
+}
 
 /**
- * Nilai dari dashboard hosting sering ter-paste dengan spasi, newline, atau
- * tanda kutip. Nilai mentah semacam itu membuat cloud name tidak dikenal atau
- * tanda tangan (signature) tidak valid.
+ * Konfigurasi Cloudinary dinamis: database (Pengaturan Integrasi, terenkripsi)
+ * lebih diutamakan, lalu environment. Nilai di-cache per fingerprint agar
+ * perubahan dari dashboard langsung dipakai tanpa restart server.
  */
-function readCredential(name: string): string {
-  const raw = process.env[name] ?? "";
-  return raw.trim().replace(/^['"]+|['"]+$/g, "").trim();
-}
+async function ensureConfigured() {
+  const creds = await resolveCloudinaryCredentials();
 
-export function cloudinaryConfigIssues(): string[] {
-  const missing: string[] = [];
-  if (!readCredential("CLOUDINARY_CLOUD_NAME")) missing.push("CLOUDINARY_CLOUD_NAME");
-  if (!readCredential("CLOUDINARY_API_KEY")) missing.push("CLOUDINARY_API_KEY");
-  if (!readCredential("CLOUDINARY_API_SECRET")) missing.push("CLOUDINARY_API_SECRET");
-  return missing;
-}
-
-function ensureConfigured() {
-  const cloudName = readCredential("CLOUDINARY_CLOUD_NAME");
-  const apiKey = readCredential("CLOUDINARY_API_KEY");
-  const apiSecret = readCredential("CLOUDINARY_API_SECRET");
-
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Cloudinary belum dikonfigurasi pada environment server.");
+  if (!creds.cloudName || !creds.apiKey || !creds.apiSecret) {
+    throw new Error(
+      "Cloudinary belum dikonfigurasi. Isi kredensial pada menu Pengaturan Integrasi.",
+    );
   }
 
-  if (!configured) {
-    cloudinary.config({
-      cloud_name: cloudName,
-      api_key: apiKey,
-      api_secret: apiSecret,
-      secure: true,
-    });
-    configured = true;
-  }
+  const fingerprint = `${creds.cloudName}|${creds.apiKey}|${creds.apiSecret}`;
+  if (configuredFingerprint !== fingerprint) applyConfig(creds);
 
   return cloudinary;
 }
 
-export function isCloudinaryConfigured(): boolean {
-  return cloudinaryConfigIssues().length === 0;
+export async function hasCloudinaryConfig(): Promise<boolean> {
+  try {
+    const creds = await resolveCloudinaryCredentials();
+    return Boolean(creds.cloudName && creds.apiKey && creds.apiSecret);
+  } catch {
+    return false;
+  }
+}
+
+/** Ping Cloudinary dengan kredensial kandidat tanpa mengganggu konfigurasi aktif. */
+export async function testCloudinaryCredentials(
+  creds: CloudinaryCredentials,
+): Promise<void> {
+  const previous = cloudinary.config() as {
+    cloud_name?: string;
+    api_key?: string;
+    api_secret?: string;
+    secure?: boolean;
+  };
+
+  try {
+    cloudinary.config({
+      cloud_name: creds.cloudName,
+      api_key: creds.apiKey,
+      api_secret: creds.apiSecret,
+      secure: true,
+    });
+    await cloudinary.api.ping();
+  } finally {
+    if (previous.cloud_name) {
+      cloudinary.config({
+        cloud_name: previous.cloud_name,
+        api_key: previous.api_key,
+        api_secret: previous.api_secret,
+        secure: previous.secure ?? true,
+      });
+    }
+    configuredFingerprint = null;
+  }
 }
 
 export type CloudinaryFailureKind =
@@ -60,6 +91,31 @@ export interface CloudinaryFailureInfo {
   httpCode: number | null;
   name: string;
   message: string;
+}
+
+export const CLOUDINARY_FAILURE_MESSAGES: Record<CloudinaryFailureKind, string> = {
+  config:
+    "Konfigurasi Cloudinary belum lengkap. Isi Cloud Name, API Key, dan API Secret pada Pengaturan Integrasi.",
+  auth: "Kredensial Cloudinary ditolak (HTTP 401/403). Periksa API Key dan API Secret pada Pengaturan Integrasi.",
+  signature:
+    "Tanda tangan permintaan Cloudinary tidak valid. Periksa kembali API Key dan API Secret.",
+  rate_limit:
+    "Kuota atau batas permintaan Cloudinary tercapai. Coba lagi beberapa saat lagi.",
+  network: "Server tidak dapat menjangkau Cloudinary. Periksa koneksi jaringan.",
+  unknown: "Cloudinary menolak permintaan. Periksa konfigurasi integrasi.",
+};
+
+export function cloudinaryFailureStatus(kind: CloudinaryFailureKind): number {
+  switch (kind) {
+    case "config":
+      return 503;
+    case "rate_limit":
+      return 429;
+    case "network":
+      return 504;
+    default:
+      return 502;
+  }
 }
 
 /**
@@ -98,7 +154,7 @@ export function describeCloudinaryFailure(error: unknown): CloudinaryFailureInfo
 
   let kind: CloudinaryFailureKind = "unknown";
 
-  if (!isCloudinaryConfigured()) {
+  if (/belum dikonfigurasi/i.test(haystack)) {
     kind = "config";
   } else if (/invalid signature/.test(haystack)) {
     kind = "signature";
@@ -129,10 +185,23 @@ export function describeCloudinaryFailure(error: unknown): CloudinaryFailureInfo
 
 /** Samarkan nilai kredensial bila SDK/API memantulkannya pada pesan error. */
 export function sanitizeCloudinaryMessage(message: string): string {
+  const active = cloudinary.config() as {
+    cloud_name?: string;
+    api_key?: string;
+    api_secret?: string;
+  };
+  const values = [
+    process.env.CLOUDINARY_API_SECRET,
+    process.env.CLOUDINARY_API_KEY,
+    process.env.CLOUDINARY_CLOUD_NAME,
+    active.api_secret,
+    active.api_key,
+    active.cloud_name,
+  ];
+
   let sanitized = message;
-  for (const key of ["CLOUDINARY_API_SECRET", "CLOUDINARY_API_KEY", "CLOUDINARY_CLOUD_NAME"]) {
-    const value = readCredential(key);
-    if (value) sanitized = sanitized.split(value).join("[redacted]");
+  for (const value of values) {
+    if (value && value.length >= 3) sanitized = sanitized.split(value).join("[redacted]");
   }
   return sanitized.split("\n")[0].slice(0, 240);
 }
@@ -179,7 +248,7 @@ export async function uploadImage(options: {
   /** Konversi paksa saat unggah, mis. SVG menjadi PNG. */
   format?: "png";
 }): Promise<UploadedAsset> {
-  const api = ensureConfigured();
+  const api = await ensureConfigured();
   const folder = normalizeFolder(options.folder);
   const publicId = buildPublicId(folder, options.originalName);
 
@@ -221,7 +290,7 @@ export async function uploadImage(options: {
 }
 
 export async function destroyAsset(publicId: string): Promise<void> {
-  const api = ensureConfigured();
+  const api = await ensureConfigured();
   try {
     await api.uploader.destroy(publicId, { resource_type: "image", invalidate: true });
   } catch (error) {
@@ -267,7 +336,7 @@ export async function renameAsset(options: {
   folder: string;
   newName: string;
 }): Promise<{ publicId: string; secureUrl: string; filename: string }> {
-  const api = ensureConfigured();
+  const api = await ensureConfigured();
   const folder = normalizeFolder(options.folder);
   const base = options.newName
     .trim()
@@ -303,9 +372,9 @@ export async function renameAsset(options: {
 }
 
 export async function listCloudinaryFolders(): Promise<string[]> {
-  if (!isCloudinaryConfigured()) return [];
+  if (!(await hasCloudinaryConfig())) return [];
 
-  const api = ensureConfigured();
+  const api = await ensureConfigured();
 
   try {
     const root = (await api.api.root_folders()) as { folders?: { name: string }[] };
@@ -325,7 +394,7 @@ export async function listCloudinaryFolders(): Promise<string[]> {
 }
 
 export async function createCloudinaryFolder(folder: string): Promise<string> {
-  const api = ensureConfigured();
+  const api = await ensureConfigured();
   const normalized = normalizeFolder(folder);
 
   await api.api.create_folder(normalized).catch((error: unknown) => {

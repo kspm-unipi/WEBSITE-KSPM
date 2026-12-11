@@ -29,6 +29,7 @@ import {
   Navigation as NavigationIcon,
   Palette,
   PanelTop,
+  Plug,
   Settings,
   Tags,
   Users,
@@ -119,6 +120,12 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     label: "Sistem",
     items: [
       { label: "Pengguna", href: "/admin/pengguna", icon: UsersRound, permission: "users.manage" },
+      {
+        label: "Pengaturan Integrasi",
+        href: "/admin/integrasi",
+        icon: Plug,
+        permission: "integrations.manage",
+      },
     ],
   },
 ];
@@ -145,6 +152,7 @@ const segmentLabels: Record<string, string> = {
   pengaturan: "Pengaturan",
   media: "Media",
   pengguna: "Pengguna",
+  integrasi: "Pengaturan Integrasi",
   aktivitas: "Aktivitas",
   baru: "Baru",
   section: "Section",

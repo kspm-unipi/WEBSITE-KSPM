@@ -45,6 +45,7 @@ export interface SiteSettingsDoc extends AuditFields {
   labels: Record<string, string>;
   cta: Record<string, unknown>;
   seo: Record<string, unknown>;
+  integrations?: Record<string, unknown>;
   status: ContentStatus;
 }
 
@@ -88,6 +89,8 @@ const siteSettingsSchema = new Schema<SiteSettingsDoc>(
     labels: { type: Schema.Types.Mixed, default: {} },
     cta: { type: Schema.Types.Mixed, default: {} },
     seo: { type: Schema.Types.Mixed, default: {} },
+    // Kredensial integrasi disimpan terenkripsi (lihat lib/crypto/secret-box).
+    integrations: { type: Schema.Types.Mixed, default: {} },
     status: { ...workflowStatusField, default: "published" },
   },
   baseSchemaOptions,

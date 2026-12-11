@@ -19,6 +19,7 @@ export const permissions = [
   "theme.manage",
   "users.manage",
   "activity.read",
+  "integrations.manage",
 ] as const;
 
 export type Permission = (typeof permissions)[number];

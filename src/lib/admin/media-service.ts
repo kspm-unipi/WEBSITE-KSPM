@@ -5,15 +5,16 @@ import { logActivity } from "@/lib/auth/audit";
 import type { Actor, AuditContext } from "@/lib/admin/content-service";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
+  CLOUDINARY_FAILURE_MESSAGES,
+  cloudinaryFailureStatus,
   createCloudinaryFolder,
   describeCloudinaryFailure,
   destroyAsset,
-  isCloudinaryConfigured,
+  hasCloudinaryConfig,
   listCloudinaryFolders,
   renameAsset,
   sanitizeCloudinaryMessage,
   uploadImage,
-  type CloudinaryFailureKind,
 } from "@/lib/cloudinary";
 import { ArticleModel } from "@/models/Article";
 import { BannerModel } from "@/models/Banner";
@@ -194,8 +195,11 @@ export async function createFolder(
   actor?: Actor,
   ctx?: AuditContext,
 ): Promise<string> {
-  if (!isCloudinaryConfigured()) {
-    throw new ApiError(503, "Cloudinary belum dikonfigurasi.");
+  if (!(await hasCloudinaryConfig())) {
+    throw new ApiError(
+      503,
+      "Cloudinary belum dikonfigurasi. Isi kredensial pada menu Pengaturan Integrasi.",
+    );
   }
 
   const folder = await createCloudinaryFolder(name);
@@ -418,17 +422,6 @@ export async function registerUpload(options: {
   return String(doc._id);
 }
 
-const CLOUDINARY_ERROR_MESSAGES: Record<CloudinaryFailureKind, string> = {
-  config:
-    "Cloudinary belum dikonfigurasi pada server. Isi CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di environment (scope Functions).",
-  auth: "Cloudinary menolak kredensial. Periksa CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di environment Netlify — nilainya berbeda dengan akun Cloudinary.",
-  signature:
-    "Cloudinary menolak tanda tangan unggah. CLOUDINARY_API_KEY atau CLOUDINARY_API_SECRET tidak cocok dengan cloud name yang dipakai di Netlify.",
-  rate_limit: "Cloudinary sedang membatasi permintaan unggahan. Coba lagi beberapa saat.",
-  network: "Server tidak dapat menghubungi Cloudinary. Periksa koneksi keluar server lalu coba lagi.",
-  unknown: "Cloudinary gagal memproses gambar.",
-};
-
 function cloudinaryUploadApiError(error: unknown): ApiError {
   const failure = describeCloudinaryFailure(error);
 
@@ -439,20 +432,18 @@ function cloudinaryUploadApiError(error: unknown): ApiError {
     message: sanitizeCloudinaryMessage(failure.message),
   });
 
-  const status =
-    failure.kind === "network"
-      ? 504
-      : failure.kind === "config" || failure.kind === "rate_limit"
-        ? 503
-        : 502;
   const suffix =
     failure.kind === "unknown" && failure.httpCode ? ` (HTTP ${failure.httpCode})` : "";
 
-  return new ApiError(status, `${CLOUDINARY_ERROR_MESSAGES[failure.kind]}${suffix}`, {
-    provider: "cloudinary",
-    kind: failure.kind,
-    httpCode: failure.httpCode,
-  });
+  return new ApiError(
+    cloudinaryFailureStatus(failure.kind),
+    `${CLOUDINARY_FAILURE_MESSAGES[failure.kind]}${suffix}`,
+    {
+      provider: "cloudinary",
+      kind: failure.kind,
+      httpCode: failure.httpCode,
+    },
+  );
 }
 
 export async function uploadMediaFiles(options: {
@@ -461,8 +452,11 @@ export async function uploadMediaFiles(options: {
   actor: Actor;
   ctx?: AuditContext;
 }) {
-  if (!isCloudinaryConfigured()) {
-    throw new ApiError(503, "Cloudinary belum dikonfigurasi pada server.");
+  if (!(await hasCloudinaryConfig())) {
+    throw new ApiError(
+      503,
+      "Cloudinary belum dikonfigurasi. Isi kredensial pada menu Pengaturan Integrasi.",
+    );
   }
   if (options.files.length === 0) throw new ApiError(422, "Tidak ada berkas yang diunggah.");
   if (options.files.length > MAX_UPLOAD_FILES) {
