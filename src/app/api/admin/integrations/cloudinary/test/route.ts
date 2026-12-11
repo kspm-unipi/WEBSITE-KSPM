@@ -17,7 +17,10 @@ export async function POST(request: Request): Promise<Response> {
     await requireApiUser("integrations.manage");
     const body = await parseJson(request, cloudinaryIntegrationInputSchema);
 
-    const result = await testCloudinaryIntegration(body);
+    // Mode "stored" menguji konfigurasi database yang sama dengan jalur upload,
+    // sehingga hasil tes tidak bisa "berhasil" karena fallback environment.
+    const hasInput = Boolean(body.cloudName || body.apiKey || body.apiSecret);
+    const result = await testCloudinaryIntegration(body, hasInput ? "active" : "stored");
     return apiSuccess(result);
   } catch (error) {
     return apiError(error);

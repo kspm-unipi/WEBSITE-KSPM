@@ -15,6 +15,10 @@ import {
 import { useToast } from "@/components/admin/Toast";
 
 type ConfigSource = "database" | "environment" | "none";
+type DecryptIssue =
+  | "cloud_name_empty"
+  | "api_key_undecryptable"
+  | "api_secret_undecryptable";
 
 interface IntegrationState {
   cloudNameMasked: string;
@@ -22,7 +26,15 @@ interface IntegrationState {
   apiSecretSet: boolean;
   source: ConfigSource;
   updatedAt: string | null;
+  storedIssue: DecryptIssue | null;
 }
+
+const issueMessages: Record<DecryptIssue, string> = {
+  cloud_name_empty: "Cloud Name tersimpan kosong.",
+  api_key_undecryptable: "API Key tersimpan tidak dapat dibaca (kunci server berubah).",
+  api_secret_undecryptable:
+    "API Secret tersimpan tidak dapat dibaca (kunci server berubah).",
+};
 
 interface CloudinaryIntegrationManagerProps {
   initial: IntegrationState;
@@ -175,6 +187,20 @@ export function CloudinaryIntegrationManager({
           <p className="flex items-center gap-2 text-[11.5px] font-bold text-red-700">
             <AlertTriangle className="h-3.5 w-3.5" />
             {problem}
+          </p>
+        </div>
+      ) : null}
+
+      {state.storedIssue ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[11.5px] text-amber-800">
+          <p className="flex items-center gap-2 font-bold">
+            <AlertTriangle className="h-3.5 w-3.5" />
+            Konfigurasi tersimpan bermasalah
+          </p>
+          <p className="mt-1 leading-relaxed">
+            {issueMessages[state.storedIssue]} Sistem otomatis memakai kredensial environment
+            yang valid agar unggahan tetap berjalan. Isi ulang kredensial di bawah lalu klik{" "}
+            <strong>Simpan Konfigurasi</strong> untuk memperbaikinya.
           </p>
         </div>
       ) : null}
