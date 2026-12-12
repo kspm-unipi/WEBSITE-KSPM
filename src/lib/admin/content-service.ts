@@ -4,7 +4,11 @@ import { revalidatePath } from "next/cache";
 import { ApiError } from "@/lib/auth/api";
 import { logActivity } from "@/lib/auth/audit";
 import { can } from "@/lib/auth/permissions";
-import { cloudinaryPublicIdFromUrl, destroyAsset } from "@/lib/cloudinary";
+import {
+  cloudinaryPublicIdFromUrl,
+  destroyAsset,
+  sanitizeCloudinaryMessage,
+} from "@/lib/cloudinary";
 import { connectToDatabase } from "@/lib/mongodb";
 import { toPlainRecord } from "@/lib/plain";
 import { contentQuerySchema, type ContentQuery, type WorkflowAction } from "@/lib/validation/admin-content";
@@ -596,7 +600,7 @@ async function cleanupPartnerAsset(doc: Record<string, unknown>): Promise<void> 
   } catch (error) {
     console.warn(
       "[mitra] gagal membersihkan aset logo lama:",
-      error instanceof Error ? error.message : "unknown",
+      sanitizeCloudinaryMessage(error instanceof Error ? error.message : "unknown"),
     );
   }
 }

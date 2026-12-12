@@ -6,6 +6,7 @@ import {
 } from "./cloudinary-settings";
 
 let configuredFingerprint: string | null = null;
+let configLock: Promise<void> = Promise.resolve();
 
 function applyConfig(creds: CloudinaryCredentials) {
   cloudinary.config({
@@ -17,12 +18,7 @@ function applyConfig(creds: CloudinaryCredentials) {
   configuredFingerprint = `${creds.cloudName}|${creds.apiKey}|${creds.apiSecret}`;
 }
 
-/**
- * Konfigurasi Cloudinary terpusat: environment (CLOUDINARY_*) adalah sumber
- * kebenaran; record database terenkripsi hanya cadangan bila env belum lengkap.
- * Nilai di-cache per fingerprint agar perubahan env langsung dipakai.
- */
-async function ensureConfigured() {
+async function resolveCompleteCredentials(): Promise<CloudinaryCredentials> {
   const creds = await resolveCloudinaryCredentials();
 
   if (!creds.cloudName || !creds.apiKey || !creds.apiSecret) {
@@ -31,10 +27,43 @@ async function ensureConfigured() {
     );
   }
 
+  return creds;
+}
+
+/**
+ * Konfigurasi Cloudinary terpusat: environment (CLOUDINARY_*) adalah sumber
+ * kebenaran; record database terenkripsi hanya cadangan bila env belum lengkap.
+ * Nilai di-cache per fingerprint agar perubahan env langsung dipakai.
+ *
+ * SDK hanya punya satu konfigurasi global, jadi permintaan yang menandatangani
+ * upload/hapus/rename diserialkan lewat `configLock`. Tes Koneksi menulis
+ * konfigurasi sementara, dan tanpa lock itu bisa menimpa kredensial milik
+ * upload yang sedang berjalan (penyebab 401 acak di produksi).
+ */
+function withConfigLock<T>(task: () => Promise<T>): Promise<T> {
+  const run = configLock.then(task, task);
+  configLock = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
+async function ensureConfigured() {
+  const creds = await resolveCompleteCredentials();
   const fingerprint = `${creds.cloudName}|${creds.apiKey}|${creds.apiSecret}`;
   if (configuredFingerprint !== fingerprint) applyConfig(creds);
-
   return cloudinary;
+}
+
+/** Jalankan operasi SDK dengan kredensial terkunci agar tidak tertimpa tes. */
+export async function withCloudinary<T>(
+  task: (api: typeof cloudinary) => Promise<T>,
+): Promise<T> {
+  return withConfigLock(async () => {
+    const api = await ensureConfigured();
+    return task(api);
+  });
 }
 
 export async function hasCloudinaryConfig(): Promise<boolean> {
@@ -46,41 +75,81 @@ export async function hasCloudinaryConfig(): Promise<boolean> {
   }
 }
 
-/** Ping Cloudinary dengan kredensial kandidat tanpa mengganggu konfigurasi aktif. */
+/** PNG 1x1 minimal yang valid agar Cloudinary memeriksa izin `create`. */
+const PERMISSION_PROBE_PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==";
+
+/**
+ * Verifikasi izin upload tanpa membuat aset. Cloudinary mengecek izin `create`
+ * sebelum menyimpan; dengan PNG valid, akun tanpa izin mengembalikan 403
+ * "missing permissions (actions=[\"create\"])" dan tidak ada aset tercipta.
+ */
+async function assertUploadPermission(): Promise<void> {
+  const config = cloudinary.config();
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = "kspm-unipi/__permission_probe__";
+  const signature = cloudinary.utils.api_sign_request(
+    { timestamp, folder },
+    config.api_secret ?? "",
+  );
+  const form = new FormData();
+  form.set("file", `data:image/png;base64,${PERMISSION_PROBE_PNG}`);
+  form.set("api_key", config.api_key ?? "");
+  form.set("timestamp", String(timestamp));
+  form.set("signature", signature);
+  form.set("folder", folder);
+
+  const endpoint = `https://api.cloudinary.com/v1_1/${config.cloud_name}/image/upload`;
+  const response = await fetch(endpoint, { method: "POST", body: form });
+
+  // 2xx = unggahan sungguhan berhasil (izin ada). 403/401 = izin/kredensial
+  // ditolak. Status lain (mis. 400) tidak membuktikan izin; abaikan sebagai
+  // gangguan sementara agar tes tidak menghasilkan positif/negatif palsu.
+  if (response.ok || (response.status !== 401 && response.status !== 403)) return;
+
+  const payload = (await response.json().catch(() => null)) as
+    | { error?: { message?: string } }
+    | null;
+  const message = payload?.error?.message ?? "Cloudinary menolak permintaan.";
+  const error = new Error(message) as Error & {
+    http_code?: number;
+    error?: { message?: string; http_code?: number };
+  };
+  error.http_code = response.status;
+  error.error = { message, http_code: response.status };
+  throw error;
+}
+
+/**
+ * Ping Cloudinary dengan kredensial kandidat. Berjalan di bawah lock yang sama
+ * dengan upload sehingga kredensial sementara tidak pernah tertukar dengan
+ * permintaan lain; setelah selesai konfigurasi aktif selalu dipulihkan.
+ */
 export async function testCloudinaryCredentials(
   creds: CloudinaryCredentials,
 ): Promise<void> {
-  const previous = cloudinary.config() as {
-    cloud_name?: string;
-    api_key?: string;
-    api_secret?: string;
-    secure?: boolean;
-  };
-
-  try {
+  await withConfigLock(async () => {
     cloudinary.config({
       cloud_name: creds.cloudName,
       api_key: creds.apiKey,
       api_secret: creds.apiSecret,
       secure: true,
     });
-    await cloudinary.api.ping();
-  } finally {
-    if (previous.cloud_name) {
-      cloudinary.config({
-        cloud_name: previous.cloud_name,
-        api_key: previous.api_key,
-        api_secret: previous.api_secret,
-        secure: previous.secure ?? true,
-      });
+
+    try {
+      await cloudinary.api.ping();
+      await assertUploadPermission();
+    } finally {
+      // null memaksa applyConfig berikutnya menulis ulang kredensial aktif.
+      configuredFingerprint = null;
     }
-    configuredFingerprint = null;
-  }
+  });
 }
 
 export type CloudinaryFailureKind =
   | "config"
   | "auth"
+  | "permission"
   | "signature"
   | "rate_limit"
   | "network"
@@ -97,6 +166,8 @@ export const CLOUDINARY_FAILURE_MESSAGES: Record<CloudinaryFailureKind, string> 
   config:
     "Konfigurasi Cloudinary belum lengkap. Isi Cloud Name, API Key, dan API Secret pada Pengaturan Integrasi.",
   auth: "Kredensial Cloudinary ditolak (HTTP 401/403). Periksa API Key dan API Secret pada Pengaturan Integrasi.",
+  permission:
+    "Kredensial Cloudinary valid, tetapi API Key tidak punya izin yang dibutuhkan (upload butuh izin create). Periksa Cloudinary Console → Settings → Access Keys (izin/role API Key) atau pastikan akun masih aktif & tidak dibatasi.",
   signature:
     "Tanda tangan permintaan Cloudinary tidak valid. Periksa kembali API Key dan API Secret.",
   rate_limit:
@@ -108,6 +179,7 @@ export const CLOUDINARY_FAILURE_MESSAGES: Record<CloudinaryFailureKind, string> 
 export function cloudinaryFailureStatus(kind: CloudinaryFailureKind): number {
   switch (kind) {
     case "config":
+    case "permission":
       return 503;
     case "rate_limit":
       return 429;
@@ -156,16 +228,24 @@ export function describeCloudinaryFailure(error: unknown): CloudinaryFailureInfo
 
   if (/belum dikonfigurasi/i.test(haystack)) {
     kind = "config";
+  } else if (/missing permissions|not allowed|forbidden due to/.test(haystack)) {
+    // 403 izin (mis. action "create" untuk upload). Kredensial valid, jadi
+    // jangan disamakan dengan "API Key/Secret salah".
+    kind = "permission";
   } else if (/invalid signature/.test(haystack)) {
     kind = "signature";
   } else if (
     httpCode === 401 ||
-    httpCode === 403 ||
     /invalid credential|unknown api key|api.?key.*(invalid|disabled)|api_secret|api secret|cloud_name|must supply/.test(
       haystack,
     )
   ) {
     kind = "auth";
+  } else if (httpCode === 403) {
+    // 403 tanpa detail body (SDK menulis "Server returned unexpected status
+    // code - 403"). Kredensial sudah tervalidasi lewat ping, jadi penyebab
+    // paling mungkin adalah izin API Key, bukan kredensial salah.
+    kind = "permission";
   } else if (
     httpCode === 420 ||
     httpCode === 429 ||
@@ -248,34 +328,36 @@ export async function uploadImage(options: {
   /** Konversi paksa saat unggah, mis. SVG menjadi PNG. */
   format?: "png";
 }): Promise<UploadedAsset> {
-  const api = await ensureConfigured();
   const folder = normalizeFolder(options.folder);
   const publicId = buildPublicId(folder, options.originalName);
 
-  const result = await new Promise<UploadApiResponse>((resolve, reject) => {
-    const stream = api.uploader.upload_stream(
-      {
-        folder,
-        public_id: publicId.slice(folder.length + 1),
-        resource_type: "image",
-        quality: "auto:good",
-        fetch_format: "auto",
-        overwrite: false,
-        ...(options.format ? { format: options.format } : {}),
-      },
-      (error, response) => {
-        if (error || !response) {
-          // Pertahankan objek error asli (http_code, name) agar bisa
-          // diklasifikasikan; jangan hanya mengambil message.
-          reject(error ?? new Error("Unggah ke Cloudinary gagal."));
-          return;
-        }
-        resolve(response);
-      },
-    );
+  const result = await withCloudinary(
+    (api) =>
+      new Promise<UploadApiResponse>((resolve, reject) => {
+        const stream = api.uploader.upload_stream(
+          {
+            folder,
+            public_id: publicId.slice(folder.length + 1),
+            resource_type: "image",
+            quality: "auto:good",
+            fetch_format: "auto",
+            overwrite: false,
+            ...(options.format ? { format: options.format } : {}),
+          },
+          (error, response) => {
+            if (error || !response) {
+              // Pertahankan objek error asli (http_code, name) agar bisa
+              // diklasifikasikan; jangan hanya mengambil message.
+              reject(error ?? new Error("Unggah ke Cloudinary gagal."));
+              return;
+            }
+            resolve(response);
+          },
+        );
 
-    stream.end(options.buffer);
-  });
+        stream.end(options.buffer);
+      }),
+  );
 
   return {
     publicId: result.public_id,
@@ -290,9 +372,10 @@ export async function uploadImage(options: {
 }
 
 export async function destroyAsset(publicId: string): Promise<void> {
-  const api = await ensureConfigured();
   try {
-    await api.uploader.destroy(publicId, { resource_type: "image", invalidate: true });
+    await withCloudinary((api) =>
+      api.uploader.destroy(publicId, { resource_type: "image", invalidate: true }),
+    );
   } catch (error) {
     const failure = describeCloudinaryFailure(error);
     console.error("[cloudinary] gagal menghapus aset:", {
@@ -352,7 +435,6 @@ export async function renameAsset(options: {
   folder: string;
   newName: string;
 }): Promise<{ publicId: string; secureUrl: string; filename: string }> {
-  const api = await ensureConfigured();
   const folder = normalizeFolder(options.folder);
   const base = options.newName
     .trim()
@@ -374,13 +456,13 @@ export async function renameAsset(options: {
     };
   }
 
-  const result = await api.uploader
-    .rename(options.currentPublicId, target, {
+  const result = await withCloudinary((api) =>
+    api.uploader.rename(options.currentPublicId, target, {
       overwrite: false,
       invalidate: true,
       resource_type: "image",
-    })
-    .catch((error: unknown) => {
+    }),
+  ).catch((error: unknown) => {
       const failure = describeCloudinaryFailure(error);
       console.error("[cloudinary] gagal mengganti nama aset:", {
         kind: failure.kind,
@@ -410,16 +492,18 @@ export async function renameAsset(options: {
 export async function listCloudinaryFolders(): Promise<string[]> {
   if (!(await hasCloudinaryConfig())) return [];
 
-  const api = await ensureConfigured();
-
   try {
-    const root = (await api.api.root_folders()) as { folders?: { name: string }[] };
-    const rootNames = (root.folders ?? []).map((folder) => folder.name);
-    const container = rootNames.includes("kspm-unipi") ? "kspm-unipi" : rootNames[0];
-    if (!container) return [];
+    return await withCloudinary(async (api) => {
+      const root = (await api.api.root_folders()) as { folders?: { name: string }[] };
+      const rootNames = (root.folders ?? []).map((folder) => folder.name);
+      const container = rootNames.includes("kspm-unipi") ? "kspm-unipi" : rootNames[0];
+      if (!container) return [];
 
-    const sub = (await api.api.sub_folders(container)) as { folders?: { path: string }[] };
-    return [container, ...(sub.folders ?? []).map((folder) => folder.path)];
+      const sub = (await api.api.sub_folders(container)) as {
+        folders?: { path: string }[];
+      };
+      return [container, ...(sub.folders ?? []).map((folder) => folder.path)];
+    });
   } catch (error) {
     const failure = describeCloudinaryFailure(error);
     const message = sanitizeCloudinaryMessage(failure.message);
@@ -440,27 +524,28 @@ export async function listCloudinaryFolders(): Promise<string[]> {
 }
 
 export async function createCloudinaryFolder(folder: string): Promise<string> {
-  const api = await ensureConfigured();
   const normalized = normalizeFolder(folder);
 
-  await api.api.create_folder(normalized).catch((error: unknown) => {
-    const failure = describeCloudinaryFailure(error);
-    if (/already exists/i.test(failure.message)) return;
+  await withCloudinary((api) => api.api.create_folder(normalized)).catch(
+    (error: unknown) => {
+      const failure = describeCloudinaryFailure(error);
+      if (/already exists/i.test(failure.message)) return;
 
-    const message = sanitizeCloudinaryMessage(failure.message);
-    console.error("[cloudinary] gagal membuat folder:", {
-      kind: failure.kind,
-      httpCode: failure.httpCode,
-      message,
-    });
+      const message = sanitizeCloudinaryMessage(failure.message);
+      console.error("[cloudinary] gagal membuat folder:", {
+        kind: failure.kind,
+        httpCode: failure.httpCode,
+        message,
+      });
 
-    throw tagCloudinaryError(
-      failure.kind === "auth" || failure.kind === "signature" || failure.kind === "config"
-        ? CLOUDINARY_FAILURE_MESSAGES[failure.kind]
-        : "Gagal membuat folder di Cloudinary.",
-      failure,
-    );
-  });
+      throw tagCloudinaryError(
+        failure.kind === "auth" || failure.kind === "signature" || failure.kind === "config"
+          ? CLOUDINARY_FAILURE_MESSAGES[failure.kind]
+          : "Gagal membuat folder di Cloudinary.",
+        failure,
+      );
+    },
+  );
 
   return normalized;
 }
