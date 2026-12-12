@@ -186,7 +186,9 @@ export async function listAllFolders(): Promise<string[]> {
   await connectToDatabase();
   const dbFolders = ((await MediaModel.distinct("folder", { deletedAt: null })) as string[])
     .filter(Boolean);
-  const cloudFolders = await listCloudinaryFolders();
+  const cloudFolders = await listCloudinaryFolders().catch((error: unknown) => {
+    throw toCloudinaryApiError(error);
+  });
   return [...new Set([...dbFolders, ...cloudFolders])].sort();
 }
 
@@ -202,7 +204,9 @@ export async function createFolder(
     );
   }
 
-  const folder = await createCloudinaryFolder(name);
+  const folder = await createCloudinaryFolder(name).catch((error: unknown) => {
+    throw toCloudinaryApiError(error);
+  });
 
   if (actor) {
     await logActivity({
@@ -446,6 +450,38 @@ function cloudinaryUploadApiError(error: unknown): ApiError {
   );
 }
 
+/**
+ * Terjemahkan error jalur Cloudinary non-unggah (folder, rename, hapus) ke
+ * ApiError dengan pesan spesifik. Error yang sudah ber-tag `cloudinaryKind`
+ * dari lib/cloudinary tidak memuat nilai rahasia, jadi tidak dicatat ulang.
+ */
+function toCloudinaryApiError(error: unknown): ApiError {
+  const tagged = error as {
+    cloudinaryKind?: string;
+    cloudinaryStatus?: number;
+    httpCode?: number | null;
+    message?: unknown;
+  };
+
+  if (tagged && typeof tagged.cloudinaryStatus === "number") {
+    return new ApiError(
+      tagged.cloudinaryStatus,
+      tagged.message ? String(tagged.message) : "Permintaan Cloudinary tidak dapat diproses.",
+    );
+  }
+
+  if (tagged && typeof tagged.cloudinaryKind === "string") {
+    const kind = tagged.cloudinaryKind as keyof typeof CLOUDINARY_FAILURE_MESSAGES;
+    return new ApiError(
+      cloudinaryFailureStatus(kind),
+      tagged.message ? String(tagged.message) : CLOUDINARY_FAILURE_MESSAGES[kind],
+      { provider: "cloudinary", kind, httpCode: tagged.httpCode ?? null },
+    );
+  }
+
+  return cloudinaryUploadApiError(error);
+}
+
 export async function uploadMediaFiles(options: {
   files: File[];
   folder: string;
@@ -590,6 +626,8 @@ export async function updateMedia(
       currentPublicId: doc.publicId,
       folder: doc.folder || "kspm-unipi",
       newName: input.filename,
+    }).catch((error: unknown) => {
+      throw toCloudinaryApiError(error);
     });
 
     set.publicId = renamed.publicId;
@@ -649,7 +687,9 @@ export async function deleteMedia(
     );
   }
 
-  await destroyAsset(doc.publicId);
+  await destroyAsset(doc.publicId).catch((error: unknown) => {
+    throw toCloudinaryApiError(error);
+  });
 
   await MediaModel.deleteOne({ _id: id });
 

@@ -18,9 +18,9 @@ function applyConfig(creds: CloudinaryCredentials) {
 }
 
 /**
- * Konfigurasi Cloudinary dinamis: database (Pengaturan Integrasi, terenkripsi)
- * lebih diutamakan, lalu environment. Nilai di-cache per fingerprint agar
- * perubahan dari dashboard langsung dipakai tanpa restart server.
+ * Konfigurasi Cloudinary terpusat: environment (CLOUDINARY_*) adalah sumber
+ * kebenaran; record database terenkripsi hanya cadangan bila env belum lengkap.
+ * Nilai di-cache per fingerprint agar perubahan env langsung dipakai.
  */
 async function ensureConfigured() {
   const creds = await resolveCloudinaryCredentials();
@@ -294,12 +294,28 @@ export async function destroyAsset(publicId: string): Promise<void> {
   try {
     await api.uploader.destroy(publicId, { resource_type: "image", invalidate: true });
   } catch (error) {
-    console.warn(
-      "[cloudinary] gagal menghapus aset:",
-      error instanceof Error ? error.message : "unknown",
-    );
-    throw new Error("Gagal menghapus aset dari Cloudinary.");
+    const failure = describeCloudinaryFailure(error);
+    console.error("[cloudinary] gagal menghapus aset:", {
+      kind: failure.kind,
+      httpCode: failure.httpCode,
+      message: sanitizeCloudinaryMessage(failure.message),
+    });
+    throw tagCloudinaryError("Gagal menghapus aset dari Cloudinary.", failure);
   }
+}
+
+/** Error ber-tag agar lapisan atas bisa memetakan pesan/status tanpa nilai rahasia. */
+function tagCloudinaryError(
+  message: string,
+  failure: CloudinaryFailureInfo,
+): Error {
+  const err = new Error(message) as Error & {
+    cloudinaryKind?: CloudinaryFailureKind;
+    httpCode?: number | null;
+  };
+  err.cloudinaryKind = failure.kind;
+  err.httpCode = failure.httpCode;
+  return err;
 }
 
 /** Mengambil public ID dari URL Cloudinary milik akun ini. */
@@ -358,11 +374,31 @@ export async function renameAsset(options: {
     };
   }
 
-  const result = await api.uploader.rename(options.currentPublicId, target, {
-    overwrite: false,
-    invalidate: true,
-    resource_type: "image",
-  });
+  const result = await api.uploader
+    .rename(options.currentPublicId, target, {
+      overwrite: false,
+      invalidate: true,
+      resource_type: "image",
+    })
+    .catch((error: unknown) => {
+      const failure = describeCloudinaryFailure(error);
+      console.error("[cloudinary] gagal mengganti nama aset:", {
+        kind: failure.kind,
+        httpCode: failure.httpCode,
+        message: sanitizeCloudinaryMessage(failure.message),
+      });
+      if (failure.kind === "auth" || failure.kind === "signature" || failure.kind === "config") {
+        throw tagCloudinaryError(CLOUDINARY_FAILURE_MESSAGES[failure.kind], failure);
+      }
+      if (/already exists/i.test(failure.message)) {
+        const conflict = new Error(
+          "Nama berkas sudah dipakai aset lain. Gunakan nama berbeda.",
+        ) as Error & { cloudinaryStatus?: number };
+        conflict.cloudinaryStatus = 409;
+        throw conflict;
+      }
+      throw tagCloudinaryError("Gagal mengganti nama aset di Cloudinary.", failure);
+    });
 
   return {
     publicId: result.public_id,
@@ -385,10 +421,20 @@ export async function listCloudinaryFolders(): Promise<string[]> {
     const sub = (await api.api.sub_folders(container)) as { folders?: { path: string }[] };
     return [container, ...(sub.folders ?? []).map((folder) => folder.path)];
   } catch (error) {
-    console.warn(
-      "[cloudinary] gagal membaca folder:",
-      error instanceof Error ? error.message : "unknown",
-    );
+    const failure = describeCloudinaryFailure(error);
+    const message = sanitizeCloudinaryMessage(failure.message);
+    // Kesalahan autentikasi/kredensial harus terlihat (bukan disembunyikan
+    // sebagai daftar folder kosong); gangguan lain cukup dicatat.
+    if (failure.kind === "auth" || failure.kind === "signature" || failure.kind === "config") {
+      console.error("[cloudinary] gagal membaca folder (kredensial):", {
+        kind: failure.kind,
+        httpCode: failure.httpCode,
+        message,
+      });
+      throw tagCloudinaryError(CLOUDINARY_FAILURE_MESSAGES[failure.kind], failure);
+    }
+
+    console.warn("[cloudinary] gagal membaca folder:", { kind: failure.kind, message });
     return [];
   }
 }
@@ -398,8 +444,22 @@ export async function createCloudinaryFolder(folder: string): Promise<string> {
   const normalized = normalizeFolder(folder);
 
   await api.api.create_folder(normalized).catch((error: unknown) => {
-    const message = error instanceof Error ? error.message : "";
-    if (!/already exists/i.test(message)) throw new Error("Gagal membuat folder.");
+    const failure = describeCloudinaryFailure(error);
+    if (/already exists/i.test(failure.message)) return;
+
+    const message = sanitizeCloudinaryMessage(failure.message);
+    console.error("[cloudinary] gagal membuat folder:", {
+      kind: failure.kind,
+      httpCode: failure.httpCode,
+      message,
+    });
+
+    throw tagCloudinaryError(
+      failure.kind === "auth" || failure.kind === "signature" || failure.kind === "config"
+        ? CLOUDINARY_FAILURE_MESSAGES[failure.kind]
+        : "Gagal membuat folder di Cloudinary.",
+      failure,
+    );
   });
 
   return normalized;

@@ -27,6 +27,7 @@ interface IntegrationState {
   source: ConfigSource;
   updatedAt: string | null;
   storedIssue: DecryptIssue | null;
+  storedDiffersFromEnv: boolean;
 }
 
 const issueMessages: Record<DecryptIssue, string> = {
@@ -195,12 +196,25 @@ export function CloudinaryIntegrationManager({
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[11.5px] text-amber-800">
           <p className="flex items-center gap-2 font-bold">
             <AlertTriangle className="h-3.5 w-3.5" />
-            Konfigurasi tersimpan bermasalah
+            {state.source === "environment"
+              ? "Cadangan database perlu disegarkan"
+              : "Konfigurasi tersimpan bermasalah"}
           </p>
           <p className="mt-1 leading-relaxed">
-            {issueMessages[state.storedIssue]} Sistem otomatis memakai kredensial environment
-            yang valid agar unggahan tetap berjalan. Isi ulang kredensial di bawah lalu klik{" "}
-            <strong>Simpan Konfigurasi</strong> untuk memperbaikinya.
+            {issueMessages[state.storedIssue]}{" "}
+            {state.source === "environment"
+              ? "Sistem tetap memakai kredensial environment, jadi unggahan berjalan normal. Isi ulang kredensial lalu klik Simpan Konfigurasi untuk menyegarkan cadangan database."
+              : "Isi ulang kredensial di bawah lalu klik Simpan Konfigurasi agar sistem dapat memakai Cloudinary."}
+          </p>
+        </div>
+      ) : null}
+
+      {state.storedDiffersFromEnv ? (
+        <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-[11.5px] text-sky-800">
+          <p className="leading-relaxed">
+            Kredensial di database berbeda dari environment server. Sistem memakai{" "}
+            <strong>environment</strong> (sumber kebenaran). Simpan konfigurasi di bawah bila
+            ingin menyamakan cadangan database dengan kredensial terbaru.
           </p>
         </div>
       ) : null}
@@ -331,8 +345,8 @@ export function CloudinaryIntegrationManager({
           {state.source === "environment" ? (
             <p className="flex items-center gap-1.5 text-[10.5px] text-slate-500">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-              Sistem sedang memakai kredensial dari environment server. Simpan konfigurasi untuk
-              memindahkannya ke database agar bisa diubah dari dashboard.
+              Sistem memakai kredensial environment server sebagai sumber utama. Untuk mengganti
+              kredensial, perbarui variabel CLOUDINARY_* di Netlify lalu redeploy.
             </p>
           ) : null}
         </div>

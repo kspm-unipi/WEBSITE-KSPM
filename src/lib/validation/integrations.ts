@@ -18,6 +18,9 @@ const cloudNameField = z.preprocess(
       /^[a-z0-9][a-z0-9_-]*$/i,
       "Cloud name hanya boleh berisi huruf, angka, strip, dan garis bawah.",
     )
+    // Cloudinary menyimpan cloud_name huruf kecil; normalisasi agar konsisten
+    // dengan nilai environment dan URL res.cloudinary.com yang dihasilkan.
+    .transform((value) => value.toLowerCase())
     .optional(),
 );
 

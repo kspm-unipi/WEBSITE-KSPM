@@ -20,6 +20,8 @@ export interface CloudinaryIntegrationState {
   updatedAt: string | null;
   /** Ada record database yang tidak bisa dipakai (mis. gagal dekripsi). */
   storedIssue: CloudinaryDecryptIssue | null;
+  /** Ada record database yang berbeda dari environment (env tetap yang dipakai). */
+  storedDiffersFromEnv: boolean;
 }
 
 interface StoredCloudinaryIntegration {
@@ -98,65 +100,42 @@ function noteStoredIssue(issue: CloudinaryDecryptIssue | null): void {
   );
 }
 
-/**
- * Kredensial efektif. Cloudinary hanya menerima satu pasangan kunci, jadi
- * konfigurasi database dan environment tidak boleh dicampur per field.
- * - Konfigurasi database lengkap dan valid dipakai lebih dulu.
- * - Jika record database ada tetapi rusak (mis. dienkripsi dengan secret
- *   server lain sehingga gagal didekripsi), record itu TIDAK boleh dipakai;
- *   sistem jatuh ke environment yang utuh, bukan mencampur nilai.
- * - Health-check sistem dapat memakai database saja agar tidak ada fallback
- *   diam-diam (lihat resolveCloudinaryStatus).
- */
-async function resolveInternal(databaseOnly: boolean): Promise<{
-  credentials: CloudinaryCredentials;
-  issue: CloudinaryDecryptIssue | null;
-}> {
-  const stored = await readStored().catch(() => null);
-  const resolved = stored ? resolveStored(stored) : null;
-
-  if (resolved?.credentials) {
-    return { credentials: resolved.credentials, issue: null };
-  }
-
-  noteStoredIssue(resolved?.issue ?? null);
-
-  if (databaseOnly) {
-    return {
-      credentials: { cloudName: "", apiKey: "", apiSecret: "", source: "none" },
-      issue: resolved?.issue ?? null,
-    };
-  }
-
-  const cloudName = clean(process.env.CLOUDINARY_CLOUD_NAME);
+function environmentCredentials(): CloudinaryCredentials {
+  const cloudName = clean(process.env.CLOUDINARY_CLOUD_NAME).toLowerCase();
   const apiKey = clean(process.env.CLOUDINARY_API_KEY);
   const apiSecret = clean(process.env.CLOUDINARY_API_SECRET);
-
-  if (cloudName && apiKey && apiSecret) {
-    return {
-      credentials: { cloudName, apiKey, apiSecret, source: "environment" },
-      issue: null,
-    };
-  }
-
+  const complete = Boolean(cloudName && apiKey && apiSecret);
   return {
-    credentials: { cloudName: "", apiKey: "", apiSecret: "", source: "none" },
-    issue: resolved?.issue ?? null,
+    cloudName: complete ? cloudName : "",
+    apiKey: complete ? apiKey : "",
+    apiSecret: complete ? apiSecret : "",
+    source: complete ? "environment" : "none",
   };
 }
 
+/**
+ * Kredensial efektif. Cloudinary hanya menerima satu pasangan kunci, jadi
+ * database dan environment tidak boleh dicampur per field.
+ *
+ * Sumber kebenaran adalah environment (CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET
+ * di Netlify & .env.local): selama lengkap, nilai environment SELALU dipakai,
+ * sehingga kredensial terbaru langsung berlaku tanpa bisa tertimpa record lama.
+ * Record database hanya dipakai sebagai cadangan bila environment belum lengkap
+ * (mis. runtime tanpa env). Record yang tidak bisa didekripsi tidak pernah
+ * dipakai; hanya nama field yang dicatat di log (tanpa nilai).
+ */
 export async function resolveCloudinaryCredentials(): Promise<CloudinaryCredentials> {
-  return (await resolveInternal(false)).credentials;
-}
+  const fromEnv = environmentCredentials();
+  if (fromEnv.source === "environment") return fromEnv;
 
-export interface CloudinaryStatus {
-  credentials: CloudinaryCredentials;
-  issue: CloudinaryDecryptIssue | null;
-}
+  const stored = await readStored().catch(() => null);
+  const resolved = stored ? resolveStored(stored) : null;
 
-/** Kredensial "sumber kebenaran" untuk health-check (tanpa fallback diam-diam). */
-export async function resolveCloudinaryStatus(): Promise<CloudinaryStatus> {
-  return resolveInternal(true);
+  if (resolved?.credentials) return resolved.credentials;
+
+  noteStoredIssue(resolved?.issue ?? null);
+
+  return { cloudName: "", apiKey: "", apiSecret: "", source: "none" };
 }
 
 /** Data untuk halaman/API: hanya versi tersamarkan, tanpa nilai rahasia. */
@@ -167,6 +146,17 @@ export async function getCloudinaryIntegrationState(): Promise<CloudinaryIntegra
 
   const updatedAt = stored?.updatedAt ? new Date(stored.updatedAt as string | Date) : null;
 
+  const env = environmentCredentials();
+  const envComplete = env.source === "environment";
+  const storedCreds = resolved?.credentials ?? null;
+  const storedDiffersFromEnv = Boolean(
+    envComplete &&
+      storedCreds &&
+      (storedCreds.cloudName !== env.cloudName ||
+        storedCreds.apiKey !== env.apiKey ||
+        storedCreds.apiSecret !== env.apiSecret),
+  );
+
   return {
     cloudNameMasked: maskCredential(credentials.cloudName),
     apiKeyMasked: maskCredential(credentials.apiKey),
@@ -174,5 +164,6 @@ export async function getCloudinaryIntegrationState(): Promise<CloudinaryIntegra
     source: credentials.source,
     updatedAt: updatedAt && !Number.isNaN(updatedAt.getTime()) ? updatedAt.toISOString() : null,
     storedIssue: resolved?.issue ?? null,
+    storedDiffersFromEnv,
   };
 }

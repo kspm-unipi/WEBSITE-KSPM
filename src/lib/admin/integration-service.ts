@@ -16,9 +16,7 @@ import {
   getCloudinaryIntegrationState,
   maskCredential,
   resolveCloudinaryCredentials,
-  resolveCloudinaryStatus,
   type CloudinaryCredentials,
-  type CloudinaryDecryptIssue,
   type CloudinaryIntegrationState,
 } from "@/lib/cloudinary-settings";
 import {
@@ -35,18 +33,14 @@ const FIELD_LABELS = {
 type CredentialField = keyof typeof FIELD_LABELS;
 
 /**
- * Nilai input menimpa kredensial aktif. Mode "stored" memakai konfigurasi
- * database saja (tanpa fallback environment) supaya Tes Koneksi menguji
- * pasangan kredensial yang benar-benar dipakai unggahan tersimpan.
+ * Nilai input menimpa kredensial efektif (environment lebih dulu, DB sebagai
+ * cadangan) — persis jalur yang dipakai unggah media, sehingga Tes Koneksi
+ * selalu menguji kredensial yang benar-benar aktif.
  */
 async function resolveCandidate(
   input: CloudinaryIntegrationInput,
-  mode: "active" | "stored" = "active",
 ): Promise<CloudinaryCredentials> {
-  const current =
-    mode === "stored"
-      ? (await resolveCloudinaryStatus()).credentials
-      : await resolveCloudinaryCredentials();
+  const current = await resolveCloudinaryCredentials();
 
   return {
     cloudName: input.cloudName ?? current.cloudName,
@@ -54,10 +48,6 @@ async function resolveCandidate(
     apiSecret: input.apiSecret ?? current.apiSecret,
     source: current.source,
   };
-}
-
-async function getStoredIntegrationIssue(): Promise<CloudinaryDecryptIssue | null> {
-  return (await resolveCloudinaryStatus()).issue;
 }
 
 function missingFields(creds: CloudinaryCredentials): CredentialField[] {
@@ -149,19 +139,15 @@ export interface CloudinaryTestResult {
 
 export async function testCloudinaryIntegration(
   input: CloudinaryIntegrationInput,
-  mode: "active" | "stored" = "active",
 ): Promise<CloudinaryTestResult> {
   const parsed = parseData(cloudinaryIntegrationInputSchema, input);
-  const candidate = await resolveCandidate(parsed, mode);
+  const candidate = await resolveCandidate(parsed);
 
   if (!candidate.cloudName || !candidate.apiKey || !candidate.apiSecret) {
-    const storedIssue = mode === "stored" ? await getStoredIntegrationIssue() : null;
     throw new ApiError(
       422,
-      storedIssue === "api_key_undecryptable" || storedIssue === "api_secret_undecryptable"
-        ? "Konfigurasi Cloudinary tersimpan tidak dapat dibaca (kemungkinan kunci server berubah). Simpan ulang kredensial dari halaman Pengaturan Integrasi."
-        : "Belum ada konfigurasi Cloudinary tersimpan. Isi kredensial lalu klik Simpan Konfigurasi.",
-      { fieldErrors: {}, storedIssue },
+      "Kredensial Cloudinary belum lengkap. Isi Cloud Name, API Key, dan API Secret pada Pengaturan Integrasi (atau variabel environment CLOUDINARY_*).",
+      { fieldErrors: {} },
     );
   }
 

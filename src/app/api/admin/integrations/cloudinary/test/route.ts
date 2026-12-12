@@ -17,10 +17,10 @@ export async function POST(request: Request): Promise<Response> {
     await requireApiUser("integrations.manage");
     const body = await parseJson(request, cloudinaryIntegrationInputSchema);
 
-    // Mode "stored" menguji konfigurasi database yang sama dengan jalur upload,
-    // sehingga hasil tes tidak bisa "berhasil" karena fallback environment.
-    const hasInput = Boolean(body.cloudName || body.apiKey || body.apiSecret);
-    const result = await testCloudinaryIntegration(body, hasInput ? "active" : "stored");
+    // Tanpa input baru, uji kredensial efektif (environment lebih dulu) — persis
+    // jalur yang dipakai unggah media. Field yang diisi menimpa nilai tersebut,
+    // sehingga hasil tes selalu mencerminkan kredensial yang benar-benar aktif.
+    const result = await testCloudinaryIntegration(body);
     return apiSuccess(result);
   } catch (error) {
     return apiError(error);
